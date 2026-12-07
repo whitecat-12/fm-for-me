@@ -594,17 +594,35 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-ite
 }
 
 /* ============ COMPACT OVERRIDES ============ */
-.cats{display:flex;flex-wrap:wrap;gap:6px}
-.cat{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;
-  border-radius:999px;font-size:.72rem;font-weight:600;line-height:1;white-space:nowrap}
-.cat:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm,0 3px 10px rgba(0,0,0,.08))}
-.cat i,.cat:hover i{width:22px;height:22px;font-size:.66rem;transform:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.cat{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:18px 10px 16px;min-height:112px;border-radius:var(--r-xl);
+  background:linear-gradient(180deg,#fff 0%,var(--card2) 100%);
+  border:1px solid var(--bd);box-shadow:var(--shadow-sm);
+  font-size:.84rem;font-weight:700;line-height:1.25;text-align:center;color:var(--fg2);
+  white-space:normal;overflow:hidden;
+}
+.cat span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat::after{
+  content:"";position:absolute;right:-18px;top:-18px;width:54px;height:54px;border-radius:50%;
+  background:var(--pri-soft);opacity:.7;transition:transform .35s,opacity .25s;
+}
+.cat i,.cat:hover i{
+  position:relative;z-index:1;width:48px;height:48px;font-size:1.2rem;border-radius:16px;
+  background:linear-gradient(135deg,#ffe4ef,#ffc7de);color:var(--pri);
+  box-shadow:0 4px 10px var(--pri-glow);transform:none;transition:all .25s;
+}
+.cat:hover{transform:translateY(-4px);border-color:var(--pri);box-shadow:var(--shadow-lg);background:#fff;color:var(--pri2)}
+.cat:hover::after{transform:scale(2.4);opacity:.45}
+.cat:hover i{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;transform:rotate(-6deg) scale(1.06)}
+.cat:active{transform:scale(.97)}
 h2.sec .btn.sm{padding:5px 11px;font-size:.7rem;gap:4px;font-weight:700;box-shadow:0 3px 10px var(--pri-glow)}
 h2.sec .btn.sm i{font-size:.64rem}
 @media(max-width:480px){
-  .cats{gap:5px}
-  .cat{padding:4px 9px 4px 4px;font-size:.68rem;gap:5px}
-  .cat i,.cat:hover i{width:20px;height:20px;font-size:.6rem}
+  .cats{grid-template-columns:repeat(3,1fr);gap:10px}
+  .cat{padding:14px 6px 12px;min-height:98px;gap:8px;font-size:.74rem;border-radius:var(--r-lg)}
+  .cat i,.cat:hover i{width:42px;height:42px;font-size:1.05rem;border-radius:14px}
   h2.sec .btn.sm{padding:4px 10px;font-size:.66rem}
 }
 </style>
@@ -783,7 +801,7 @@ function vHome(){
     </div>
   </section>
   ${pm.length?`<div class="promos">${pm.map(x=>`<div class="pm"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${x.code?`Kode: <code>${esc(x.code)}</code> (${+x.percent||0}%)`:""}</div>`).join("")}</div>`:""}
-  ${L("categories").length?`<h2 class="sec">Kategori</h2><div class="cats">${L("categories").map(c=>`<a class="cat" href="#ready/${c.id}"><i class="fa-solid ${esc(c.icon||"fa-shirt")}"></i>${esc(c.name)}</a>`).join("")}</div>`:""}
+  ${L("categories").length?`<h2 class="sec">Kategori</h2><div class="cats">${L("categories").map(c=>`<a class="cat" href="#ready/${c.id}"><i class="fa-solid ${esc(c.icon||"fa-shirt")}"></i><span>${esc(c.name)}</span></a>`).join("")}</div>`:""}
   ${bs.length?`<h2 class="sec">Bundle Hemat</h2><div class="grid">${bs.map(bcard).join("")}</div>`:""}
   <h2 class="sec">Terbaru <a href="#ready">Lihat semua <i class="fa-solid fa-arrow-right"></i></a></h2>
   <div class="grid">${ps.length?ps.slice(0,8).map(card).join(""):noP}</div>
