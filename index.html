@@ -57,17 +57,17 @@ footer{margin-top:44px;background:var(--card);padding:28px 0;color:var(--mut);fo
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,doc,onSnapshot,setDoc,addDoc,deleteDoc,updateDoc,getDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,collection,doc,onSnapshot,setDoc,addDoc,deleteDoc,updateDoc,getDoc,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCBZj2f6w9-f6NX3nn5EieCsbsqjssELk4",authDomain:"fm-for-me.firebaseapp.com",databaseURL:"https://fm-for-me-default-rtdb.firebaseio.com",projectId:"fm-for-me",storageBucket:"fm-for-me.firebasestorage.app",messagingSenderId:"60625178381",appId:"1:60625178381:web:a1eee49da392c07084aa44"});
 const auth=getAuth(app),db=getFirestore(app);
-const CONFIG={worker:""}; // URL Worker, mis. https://teen-img.akunmu.workers.dev
+const CONFIG={worker:"https://teen-img.astrob379.workers.dev"}; // URL Worker, mis. https://teen-img.akunmu.workers.dev
 
 const $=s=>document.querySelector(s),rp=n=>"Rp"+(+n||0).toLocaleString("id-ID");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const D={categories:{},products:{},discounts:{},promos:{},bundles:{},settings:{},orders:{}};
 const L=k=>Object.entries(D[k]||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ts||0)-(b.ts||0));
 const catOf=id=>D.categories[id]||{};
-let user=null,isAdmin=false,cart=[],code="",pend=false,mode="in",seen=null,adm={tab:"orders",edit:null};
+let user=null,isAdmin=false,ownerExists=true,cart=[],code="",pend=false,mode="in",seen=null,adm={tab:"orders",edit:null};
 try{cart=JSON.parse(localStorage.getItem("to_cart")||"[]")}catch(e){}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2500)}
 function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},250)}catch(e){}}
@@ -112,19 +112,20 @@ function ready(){const l=L("products").reverse().filter(p=>(flt.c==="all"||(flt.
 function vProd(id){const p=D.products[id];if(!p)return `<p class="empty">Produk tidak ditemukan.</p>`;const d=pct(p),sz=(p.sizes||"").split(",").map(s=>s.trim()).filter(Boolean);
 return `<div class="det"><div class="img" data-im="${esc(p.img)}">${d?`<span class="tag">-${d}%</span>`:""}<i class="fa-solid ${esc(catOf(p.cat).icon||"fa-shirt")}"></i></div><div class="info"><span class="mu">${esc(catOf(p.cat).name||"")}</span><h1>${esc(p.name)}</h1><div class="price big">${rp(pr(p))}${d?`<s>${rp(p.price)}</s>`:""}</div><p>${esc(p.desc)}</p>${sz.length?`<select id="sz">${sz.map(s=>`<option>${esc(s)}</option>`).join("")}</select>`:""}<div class="row"><button class="add" data-a="add" data-i="${id}">Tambah ke keranjang</button><button class="sh" data-a="share" data-i="${id}"><i class="fa-solid fa-share-nodes"></i></button></div></div></div>`}
 function vAdmin(){if(!user)return `<p class="empty">Masuk dulu sebagai admin.<br><br><button class="btn fill" data-a="acct">Masuk</button></p>`;
-if(!isAdmin)return `<p class="empty">Akun ini bukan admin.<br>Tambahkan di Firestore: koleksi <code>admins</code>, Document ID <code>${user.uid}</code>, field <code>admin</code> = <code>true</code></p>`;
-return `<h2 class="sec">Dashboard Admin</h2><div class="tabs">${["orders","testimonials",...Object.keys(S)].map(t=>`<button class="chip ${t===adm.tab?"on":""}" data-a="tab" data-i="${t}">${t==="orders"?"Pesanan":t==="testimonials"?"Testimoni":S[t].t}</button>`).join("")}</div><div id="af"></div><div id="al"></div>`}
+if(!isAdmin)return `<p class="empty">Akun ini bukan admin.${ownerExists?`<br>Minta admin lain menambahkan akunmu di tab Admin.`:`<br>Belum ada admin. Klaim sekarang:<br><br><button class="btn fill" data-a="claim">Jadikan saya admin pertama</button>`}</p>`;
+return `<h2 class="sec">Dashboard Admin</h2><div class="tabs">${["orders","testimonials","admins",...Object.keys(S)].map(t=>`<button class="chip ${t===adm.tab?"on":""}" data-a="tab" data-i="${t}">${t==="orders"?"Pesanan":t==="testimonials"?"Testimoni":t==="admins"?"Admin":S[t].t}</button>`).join("")}</div><div id="af"></div><div id="al"></div>`}
 function fld([k,l,t],v){const n=`name="${k}"`;
 if(t==="area")return `<label>${l}<textarea ${n}>${esc(v)}</textarea></label>`;
 if(t==="chk")return `<label class="ck"><input type="checkbox" ${n} ${v!==false?"checked":""}> ${l}</label>`;
 if(t.startsWith("sel:")){const o=(t.includes("+all")?[{id:"all",name:"Semua produk"}]:[]).concat(L(t.slice(4).replace("+all","")));return `<label>${l}<select ${n}>${o.map(x=>`<option value="${x.id}" ${x.id===v?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}
 if(t.startsWith("multi:")){const vs=v||[];return `<label>${l}<select ${n} multiple size="4">${L(t.slice(6)).map(x=>`<option value="${x.id}" ${vs.includes(x.id)?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}
 return `<label>${l}<input ${n} type="${t}" value="${esc(v)}">${k==="img"?`<input type="file" accept="image/*" data-up="1">`:""}</label>`}
-function adminForm(){const t=adm.tab,el=$("#af");if(!el)return;if(t==="orders"||t==="testimonials"){el.innerHTML="";return}
+function adminForm(){const t=adm.tab,el=$("#af");if(!el)return;if(t==="orders"||t==="testimonials"||t==="admins"){el.innerHTML="";return}
 const v=t==="settings"?D.settings:(adm.edit?D[t][adm.edit]:{})||{};
 el.innerHTML=`<form class="f" id="fm"><b style="grid-column:1/-1">${adm.edit?"Edit":"Tambah"} ${S[t].t}</b>${S[t].f.map(f=>fld(f,v[f[0]])).join("")}<button class="btn fill">Simpan</button>${adm.edit?`<button type="button" class="chip" data-a="cancel">Batal</button>`:""}</form>`}
 function adminList(){const t=adm.tab,el=$("#al");if(!el)return;
 if(t==="orders"){const o=L("orders").sort((a,b)=>b.ts-a.ts);el.innerHTML=o.length?o.map(x=>`<div class="it"><span><b>${esc(x.name)}</b> · ${esc(x.phone)}<br><small>${new Date(x.ts).toLocaleString("id-ID")}${x.code?" · kode "+esc(x.code):""}</small><br>${(x.items||[]).map(i=>esc(i.name)+" "+rp(i.price)).join("<br>")}<br><b>${rp(x.total)}</b></span><select data-s="${x.id}">${["baru","diproses","dikirim","selesai"].map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<p class="empty">Belum ada pesanan.</p>`;return}
+if(t==="admins"){const us=L("users");el.innerHTML=us.length?us.map(x=>{const a=!!(D.admins||{})[x.id];return `<div class="it"><span><b>${esc(x.name||"-")}</b><br><small>${esc(x.email)} · ${a?"Admin":"Pembeli"}</small></span>${x.id===user.uid?"":`<button class="chip ${a?"on":""}" data-a="mkadm" data-i="${x.id}">${a?"Cabut admin":"Jadikan admin"}</button>`}</div>`}).join(""):`<p class="empty">Belum ada pengguna.</p>`;return}
 if(t==="testimonials"){const l=L("testimonials").sort((a,b)=>b.ts-a.ts);el.innerHTML=l.length?l.map(x=>`<div class="it"><span><b>${esc(x.name)}</b> <span class="st">${stars(x.rating)}</span><br>${esc(x.text)}<br><small>${x.ok?"Tampil":"Menunggu persetujuan"}</small></span><span><button data-a="ok" data-i="${x.id}"><i class="fa-solid ${x.ok?"fa-eye-slash":"fa-check"}"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join(""):`<p class="empty">Belum ada testimoni.</p>`;return}
 if(t==="settings"){el.innerHTML=`<button class="btn fill" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button>`;return}
 el.innerHTML=L(t).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small>${t==="products"||t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span><button data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join("")||`<p class="empty">Belum ada data.</p>`}
@@ -170,6 +171,8 @@ async shareC(){const s=D.settings,tx=`${s.shop||"TeenOutfit"}\n`+(s.wa?`WhatsApp
 tab(i){adm.tab=i;adm.edit=null;paint()},edit(i){adm.edit=i;adminForm();scrollTo(0,0)},cancel(){adm.edit=null;adminForm()},
 tw(){if(!user){toast("Masuk dulu untuk menulis testimoni");authModal();return}$("#md").classList.add("open");$("#mb").innerHTML=`<b>Tulis testimoni</b><form class="au" id="tf"><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${stars(n)}</option>`).join("")}</select><textarea name="text" placeholder="Ceritakan pengalaman belanjamu" maxlength="300" rows="4" required></textarea><button class="btn fill" style="justify-content:center">Kirim</button></form><button class="chip" data-a="closem">Batal</button>`},
 ok(i){updateDoc(doc(db,"testimonials",i),{ok:D.testimonials[i].ok!==true})},
+async claim(){try{const b=writeBatch(db);b.set(doc(db,"meta","owner"),{uid:user.uid,ts:Date.now()});b.set(doc(db,"admins",user.uid),{admin:true,email:user.email});await b.commit();isAdmin=true;ownerExists=true;$("#n-admin").hidden=false;watchOrders();paint();toast("Kamu sekarang admin")}catch(e){toast("Gagal: "+e.code)}},
+async mkadm(i){const u=D.users[i]||{};try{(D.admins||{})[i]?await deleteDoc(doc(db,"admins",i)):await setDoc(doc(db,"admins",i),{admin:true,email:u.email||""})}catch(e){toast("Gagal: "+e.code)}},
 async del(i){if(confirm("Hapus data ini?"))await deleteDoc(doc(db,adm.tab,i))}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){A[b.dataset.a]?.(b.dataset.i,b);if(isAdmin&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission()}
 const c=e.target.closest("#ch .chip");if(c){flt.c=c.dataset.c;ready()}});
@@ -189,10 +192,10 @@ user=auth.currentUser;$("#md").classList.remove("open");if(pend){pend=false;plac
 /* ---- Firebase listeners ---- */
 for(const k of ["categories","products","discounts","promos","bundles","settings","testimonials"])onSnapshot(collection(db,k),s=>{D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(k==="settings")D[k]=D[k].main||{};refresh()},()=>{});
 let watching=false;
-function watchOrders(){if(watching)return;watching=true;onSnapshot(collection(db,"orders"),s=>{D.orders=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));const ids=Object.keys(D.orders);
+function watchOrders(){if(watching)return;watching=true;for(const k of ["users","admins"])onSnapshot(collection(db,k),s=>{D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(location.hash==="#admin"&&adm.tab==="admins"&&$("#al"))adminList()},()=>{});onSnapshot(collection(db,"orders"),s=>{D.orders=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));const ids=Object.keys(D.orders);
 if(seen)ids.filter(i=>!seen.has(i)).forEach(i=>{const o=D.orders[i];toast(`Pesanan baru: ${o.name} ${rp(o.total)}`);beep();try{if(Notification.permission==="granted")new Notification("Pesanan baru",{body:`${o.name} - ${rp(o.total)}`})}catch(e){}});
 seen=new Set(ids);const n=ids.filter(i=>D.orders[i].status==="baru").length;$("#ob").textContent=n?`(${n})`:"";
 if(location.hash==="#admin"&&adm.tab==="orders"&&$("#al"))adminList()})}
-onAuthStateChanged(auth,async u=>{user=u;isAdmin=false;if(u){try{isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(e){}if(isAdmin)watchOrders()}$("#n-admin").hidden=!isAdmin;paint()});
+onAuthStateChanged(auth,async u=>{user=u;isAdmin=false;if(u){try{ownerExists=(await getDoc(doc(db,"meta","owner"))).exists()}catch(e){}try{isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(e){}if(isAdmin)watchOrders()}$("#n-admin").hidden=!isAdmin;paint()});
 paint();
 </script></body></html>
