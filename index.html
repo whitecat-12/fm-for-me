@@ -1,1100 +1,1494 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Me — Outfit Remaja</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-:root{
-  --bg:#fffafc;
-  --fg:#2b1724;
-  --fg2:#4a2a3d;
-  --mut:#9a7d8c;
-  --pri:#ff4d94;
-  --pri2:#d92b74;
-  --pri-soft:#ffe4ef;
-  --pri-glow:rgba(255,77,148,.28);
-  --card:#fff;
-  --card2:#fff4f9;
-  --bd:#f7dce8;
-  --bd2:#fbeef4;
-  --ok:#16a34a;
-  --shadow-sm:0 1px 3px rgba(58,31,45,.06),0 1px 2px rgba(58,31,45,.04);
-  --shadow-md:0 6px 20px rgba(255,77,148,.10),0 2px 6px rgba(58,31,45,.05);
-  --shadow-lg:0 18px 48px rgba(255,77,148,.16),0 8px 20px rgba(58,31,45,.06);
-  --shadow-xl:0 28px 70px rgba(255,77,148,.22),0 12px 28px rgba(58,31,45,.08);
-  --r-sm:10px;
-  --r-md:16px;
-  --r-lg:22px;
-  --r-xl:32px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% -10%, #ffe4ef 0%, transparent 60%),
-    var(--bg);
-  background-attachment:fixed;
-  color:var(--fg);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
-}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:transparent}
-img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-
-/* ============ HEADER ============ */
-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(255,250,252,.82);
-  backdrop-filter:saturate(180%) blur(16px);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid var(--bd2);
-}
-.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.logo{font-weight:800;font-size:1.2rem;display:flex;gap:10px;align-items:center;letter-spacing:-.02em}
-.logo i{
-  color:#fff;width:36px;height:36px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--pri),var(--pri2));
-  border-radius:11px;font-size:.95rem;
-  box-shadow:0 6px 16px var(--pri-glow);
-}
-nav{display:flex;gap:4px}
-nav a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--mut);transition:all .2s}
-nav a:hover{color:var(--pri);background:var(--pri-soft)}
-nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 14px var(--pri-glow)}
-.ibs{display:flex;gap:8px}
-.ib{
-  position:relative;background:var(--card);width:42px;height:42px;border-radius:50%;
-  display:grid;place-items:center;border:1px solid var(--bd);color:var(--fg2);
-  transition:all .2s;
-}
-.ib:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:var(--shadow-md)}
-.ib b{
-  position:absolute;top:-4px;right:-4px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;
-  font-size:.68rem;font-weight:800;border-radius:999px;min-width:18px;height:18px;
-  display:grid;place-items:center;border:2px solid var(--bg);padding:0 4px;
-}
-
-/* ============ HERO (premium) ============ */
-.hero{
-  margin:28px 0 24px;
-  border-radius:var(--r-xl);
-  padding:78px 52px;
-  color:#fff;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  background:
-    radial-gradient(circle at 15% 20%, #ff85b8 0%, transparent 45%),
-    linear-gradient(135deg, #ff5ba3 0%, #ff4d94 25%, #d92b74 65%, #a3195c 100%);
-  box-shadow:var(--shadow-xl);
-}
-
-/* ---- Foto samar pink duotone ---- */
-.hero-bg{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:var(--hero-img, url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80&auto=format&fit=crop'));
-  background-size:cover;
-  background-position:center 30%;
-  filter:grayscale(100%) contrast(1.08) brightness(1.05);
-  opacity:.5;
-  transition:opacity .4s;
-}
-/* tint pink via multiply → semua foto jadi nuansa pink */
-.hero-bg::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg, #ff7fb2 0%, #ff4d94 45%, #a3195c 100%);
-  mix-blend-mode:multiply;
-}
-
-/* gradient legibility (kiri gelap → kanan terang) */
-.hero::before{
-  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(90deg,
-      rgba(138,21,80,.55) 0%,
-      rgba(138,21,80,.18) 50%,
-      rgba(138,21,80,0) 100%),
-    linear-gradient(180deg,
-      rgba(138,21,80,.15) 0%,
-      transparent 30%,
-      transparent 65%,
-      rgba(90,10,50,.35) 100%);
-}
-
-/* orb dekoratif */
-.hero::after{
-  content:'';position:absolute;top:-140px;right:-120px;
-  width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);
-  z-index:1;pointer-events:none;
-}
-
-.hero-content{
-  position:relative;z-index:2;
-  display:grid;gap:22px;
-  max-width:640px;
-}
-
-.hero .eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:.76rem;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;
-  padding:9px 18px;
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.34);
-  border-radius:999px;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  width:fit-content;
-}
-.hero .eyebrow .dot{
-  width:8px;height:8px;background:#fff;border-radius:50%;
-  box-shadow:0 0 0 4px rgba(255,255,255,.35);
-  animation:pulse 2s infinite;
-}
-@keyframes pulse{
-  0%,100%{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
-  50%{box-shadow:0 0 0 9px rgba(255,255,255,.12)}
-}
-
-.hero h1{
-  font-size:clamp(2rem,5.2vw,3.5rem);
-  font-weight:800;line-height:1.04;
-  letter-spacing:-.035em;
-  text-shadow:0 4px 30px rgba(43,23,36,.4);
-}
-.hero h1 em{
-  font-style:normal;
-  background:linear-gradient(180deg, #ffffff 0%, #ffd6e6 100%);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-}
-
-.hero-sub{
-  font-size:1rem;line-height:1.65;
-  color:rgba(255,255,255,.9);
-  max-width:500px;
-}
-
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.hero .btn{padding:14px 28px;font-size:.95rem;font-weight:700}
-.hero .btn-ghost{
-  background:rgba(255,255,255,.12);
-  color:#fff;
-  border:1.5px solid rgba(255,255,255,.42);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  box-shadow:none;
-}
-.hero .btn-ghost:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
-
-.hero-badges{
-  display:flex;gap:20px;flex-wrap:wrap;
-  margin-top:10px;padding-top:22px;
-  border-top:1px solid rgba(255,255,255,.2);
-  font-size:.84rem;color:rgba(255,255,255,.92);
-  font-weight:600;
-}
-.hero-badges span{display:inline-flex;align-items:center;gap:8px}
-.hero-badges i{color:#ffd6e6}
-
-/* ============ BUTTONS ============ */
-.btn{
-  display:inline-flex;gap:8px;align-items:center;justify-content:center;
-  padding:12px 24px;border-radius:999px;font-weight:700;font-size:.9rem;
-  background:#fff;color:var(--pri);width:fit-content;
-  transition:all .2s;border:0;box-shadow:0 4px 14px rgba(0,0,0,.08);
-}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
-.btn.fill{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 22px var(--pri-glow)}
-.btn.fill:hover{filter:brightness(1.05)}
-
-/* ============ SECTIONS ============ */
-h2.sec{
-  margin:44px 0 18px;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-}
-h2.sec a{font-size:.82rem;color:var(--pri);font-weight:700;padding:7px 14px;
-  border-radius:999px;background:var(--pri-soft);transition:all .2s}
-h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
-
-/* ============ CATEGORIES ============ */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
-.cat{
-  background:var(--card);border-radius:var(--r-lg);padding:20px 12px;text-align:center;
-  font-weight:600;font-size:.85rem;border:1px solid var(--bd);
-  transition:all .25s;display:grid;gap:8px;justify-items:center;
-}
-.cat:hover{border-color:transparent;transform:translateY(-4px);box-shadow:var(--shadow-md);background:var(--pri-soft)}
-.cat i{
-  display:grid;place-items:center;width:48px;height:48px;font-size:1.3rem;
-  color:var(--pri);background:linear-gradient(135deg,#ffe4ef,#ffc7de);border-radius:50%;
-  transition:all .25s;
-}
-.cat:hover i{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;transform:rotate(-8deg) scale(1.05)}
-
-/* ============ PRODUCT GRID ============ */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.card{
-  background:var(--card);border-radius:var(--r-lg);overflow:hidden;
-  display:flex;flex-direction:column;border:1px solid var(--bd);
-  transition:all .25s;position:relative;
-}
-.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--pri)}
-
-.img{
-  aspect-ratio:3/4;
-  background:linear-gradient(135deg,#ffe2ee 0%,#ffc0da 55%,#ffb0cf 100%);
-  display:grid;place-items:center;color:#fff;font-size:2.4rem;
-  position:relative;overflow:hidden;isolation:isolate;
-}
-.img::before{
-  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.55), transparent 58%);
-  opacity:.9;transition:opacity .4s;
-}
-.img::after{
-  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,
-    rgba(43,23,36,.22) 0%,
-    rgba(43,23,36,0) 28%,
-    rgba(43,23,36,0) 52%,
-    rgba(43,23,36,.28) 82%,
-    rgba(217,43,116,.55) 100%);
-  opacity:.85;transition:opacity .4s;
-}
-.img img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
-  transition:transform .5s ease;
-}
-.card:hover .img img{transform:scale(1.06)}
-.card:hover .img::before{opacity:1}
-.card:hover .img::after{opacity:1}
-.img>i{position:relative;z-index:2}
-
-.tag{
-  position:absolute;top:12px;left:12px;z-index:4;
-  background:linear-gradient(135deg,var(--pri2),#a8165a);
-  color:#fff;font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:999px;
-  box-shadow:0 4px 12px rgba(217,43,116,.35);
-  letter-spacing:.02em;
-}
-.tag.bundle{background:linear-gradient(135deg,#8b5cf6,#db2777);box-shadow:0 4px 12px rgba(139,92,246,.35)}
-
-.info{padding:14px 14px 16px;display:grid;gap:6px;flex:1;align-content:start}
-.mu{font-size:.72rem;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.info b{
-  font-size:.92rem;font-weight:700;line-height:1.35;color:var(--fg);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.price{font-weight:800;color:var(--pri2);font-size:1.05rem;letter-spacing:-.01em}
-.price s{color:var(--mut);font-weight:400;font-size:.78rem;margin-left:6px}
-.row{display:flex;gap:6px;margin-top:8px}
-.add{
-  flex:1;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;
-  padding:10px;border-radius:var(--r-sm);
-  font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  transition:all .2s;
-}
-.add:hover{filter:brightness(1.06);box-shadow:0 6px 16px var(--pri-glow)}
-.sh{
-  background:var(--card2);border:1px solid var(--bd);width:42px;border-radius:var(--r-sm);
-  color:var(--pri);display:grid;place-items:center;transition:all .2s;
-}
-.sh:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
-
-/* ============ PROMOS ============ */
-.promos{
-  display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px;
-  scroll-snap-type:x mandatory;scrollbar-width:thin;
-}
-.promos::-webkit-scrollbar{height:6px}
-.promos::-webkit-scrollbar-thumb{background:var(--bd);border-radius:999px}
-.pm{
-  min-width:260px;background:linear-gradient(135deg,var(--card2),#fff);
-  border:1px dashed var(--pri);border-radius:var(--r-md);padding:16px;
-  display:grid;gap:6px;scroll-snap-align:start;
-}
-.pm b{color:var(--pri2);font-size:.92rem}
-.pm p{font-size:.82rem;color:var(--mut)}
-.pm code{
-  background:#fff;padding:3px 10px;border-radius:6px;font-weight:700;
-  color:var(--pri2);border:1px solid var(--bd);font-size:.78rem;
-}
-
-/* ============ CHIPS & SEARCH ============ */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.chip{
-  padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--bd);
-  font-weight:600;font-size:.83rem;color:var(--fg2);transition:all .2s;cursor:pointer;
-}
-.chip:hover{border-color:var(--pri);color:var(--pri)}
-.chip.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;box-shadow:0 4px 14px var(--pri-glow)}
-.q{
-  width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--bd);
-  background:var(--card);font-size:.9rem;transition:all .2s;
-}
-.q:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
-
-/* ============ PRODUCT DETAIL ============ */
-.det{
-  display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:36px;
-  margin:32px 0 20px;align-items:start;
-}
-@media(max-width:760px){.det{grid-template-columns:1fr;gap:24px}}
-.det>.img{
-  border-radius:var(--r-xl);
-  box-shadow:
-    0 30px 60px -20px rgba(217,43,116,.45),
-    0 0 0 1px var(--bd);
-}
-.det>.img::after{
-  background:linear-gradient(180deg,
-    rgba(43,23,36,.18) 0%,
-    rgba(43,23,36,0) 30%,
-    rgba(43,23,36,0) 55%,
-    rgba(217,43,116,.35) 85%,
-    rgba(184,31,95,.65) 100%);
-  opacity:1;
-}
-.det-info{display:grid;gap:16px;align-content:start}
-.det-info h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.big{
-  font-size:1.5rem;font-weight:800;letter-spacing:-.02em;
-  background:linear-gradient(135deg,var(--pri),var(--pri2));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.big s{color:var(--mut);font-weight:400;font-size:.9rem;-webkit-text-fill-color:var(--mut)}
-.det-info .desc{color:var(--fg2);font-size:.92rem;line-height:1.7}
-.size-picker{display:grid;gap:6px;font-size:.82rem;color:var(--mut);font-weight:600}
-.size-picker select{
-  padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--bd);
-  background:#fff;font-size:.9rem;
-}
-.det-info .row .add{padding:14px;font-size:.88rem}
-
-/* ============ INPUTS ============ */
-.info select,.f select,.f input,.f textarea,
-.au input,.au select,.au textarea{
-  padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--bd);
-  background:#fff;width:100%;font-size:.9rem;transition:all .2s;
-}
-.info select:focus,.f select:focus,.f input:focus,.f textarea:focus,
-.au input:focus,.au select:focus,.au textarea:focus{
-  outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft);
-}
-
-/* ============ EMPTY STATE ============ */
-.empty{
-  text-align:center;color:var(--mut);padding:50px 20px;grid-column:1/-1;
-  font-size:.9rem;display:grid;gap:10px;justify-items:center;
-}
-.empty i{
-  font-size:2rem;
-  background:linear-gradient(135deg,var(--pri),var(--pri2));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-
-/* ============ FOOTER ============ */
-footer{
-  margin-top:64px;background:linear-gradient(180deg,var(--card2),var(--bg));
-  padding:44px 0 36px;color:var(--mut);font-size:.88rem;
-  border-top:1px solid var(--bd2);
-}
-footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center}
-@media(max-width:720px){footer .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px}}
-.foot-brand b{color:var(--fg);font-size:1.15rem;letter-spacing:-.02em;display:block;margin-bottom:2px}
-.foot-brand p{color:var(--mut);font-size:.85rem}
-.soc{display:flex;gap:10px;font-size:1.05rem}
-.soc a{
-  width:42px;height:42px;display:grid;place-items:center;background:var(--card);
-  border-radius:50%;color:var(--fg2);border:1px solid var(--bd);transition:all .2s;
-}
-.soc a:hover{
-  background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;
-  border-color:transparent;transform:translateY(-3px);box-shadow:var(--shadow-md);
-}
-
-/* ============ CART DRAWER ============ */
-.drawer{
-  position:fixed;top:0;right:0;height:100%;width:min(410px,100%);
-  background:var(--bg);border-left:1px solid var(--bd);
-  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
-  z-index:40;display:flex;flex-direction:column;
-  box-shadow:-10px 0 40px rgba(58,31,45,.12);
-}
-.drawer.open{transform:none}
-.dh{
-  padding:20px;display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--bd2);font-weight:700;font-size:1.05rem;
-}
-.dh button{
-  background:var(--card);font-size:1rem;width:36px;height:36px;border-radius:50%;
-  display:grid;place-items:center;color:var(--fg2);transition:all .2s;border:1px solid var(--bd);
-}
-.dh button:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
-.items{flex:1;overflow:auto;padding:16px;display:grid;gap:10px;align-content:start}
-.df{padding:16px 20px 20px;border-top:1px solid var(--bd2);display:grid;gap:12px}
-.df .q{padding:11px 16px;font-size:.88rem}
-.df .btn.fill{width:100%;padding:14px;font-size:.92rem}
-.it{
-  display:flex;justify-content:space-between;gap:12px;background:var(--card);
-  padding:14px 16px;border-radius:var(--r-md);font-size:.88rem;align-items:center;
-  border:1px solid var(--bd2);
-}
-.it button{
-  background:var(--card2);color:var(--mut);padding:8px 10px;border-radius:8px;
-  transition:all .2s;
-}
-.it button:hover{background:#ffe0e8;color:#d00}
-.promo-line{
-  display:flex;align-items:center;gap:8px;padding:10px 14px;
-  background:linear-gradient(135deg,var(--pri-soft),#fff);
-  color:var(--pri2);border-radius:var(--r-sm);
-  font-size:.84rem;font-weight:600;border:1px solid var(--bd);
-}
-.total-line{
-  display:flex;justify-content:space-between;align-items:center;
-  font-weight:800;font-size:1.08rem;padding-top:2px;color:var(--fg);
-}
-.total-line span:last-child{
-  background:linear-gradient(135deg,var(--pri),var(--pri2));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-
-/* ============ MODAL ============ */
-.modal{
-  position:fixed;inset:0;background:rgba(43,23,36,.5);
-  backdrop-filter:blur(4px);z-index:60;display:none;place-items:center;padding:16px;
-  animation:fadeIn .2s ease;
-}
-.modal.open{display:grid}
-.mb{
-  background:#fff;border-radius:var(--r-lg);padding:28px;width:min(430px,100%);
-  display:grid;gap:14px;max-height:90vh;overflow:auto;box-shadow:var(--shadow-xl);
-  animation:slideUp .28s cubic-bezier(.4,0,.2,1);
-}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
-.au{display:grid;gap:10px}
-#er{color:#d00;font-size:.85rem;font-weight:600}
-#er:empty{display:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--bd2)}
-
-/* ============ ADMIN ============ */
-.f{
-  display:grid;gap:12px;background:var(--card);padding:20px;border-radius:var(--r-lg);
-  margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  border:1px solid var(--bd);box-shadow:var(--shadow-sm);
-}
-.f>b{grid-column:1/-1;font-size:1rem;font-weight:700;color:var(--fg);
-  padding-bottom:10px;border-bottom:1px solid var(--bd2);margin-bottom:2px}
-.f label{display:grid;gap:6px;font-size:.8rem;color:var(--mut);font-weight:600}
-.f .ck{display:flex;gap:8px;align-items:center;padding-top:24px}
-.f .ck input{width:auto}
-.f button{align-self:end;justify-self:start}
-.it select{
-  padding:6px 10px;border-radius:8px;border:1px solid var(--bd);
-  background:#fff;font-size:.8rem;font-weight:600;
-}
-
-/* ============ TOAST ============ */
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
-  background:linear-gradient(135deg,var(--fg),var(--fg2));color:#fff;
-  padding:14px 24px;border-radius:999px;
-  transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:70;font-size:.88rem;
-  font-weight:600;box-shadow:var(--shadow-lg);max-width:90vw;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* ============ TESTIMONIALS ============ */
-.tm{
-  background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);
-  padding:20px;display:grid;gap:10px;align-content:start;transition:all .2s;
-}
-.tm:hover{box-shadow:var(--shadow-md);border-color:var(--pri)}
-.st{
-  letter-spacing:3px;font-size:1rem;
-  background:linear-gradient(135deg,#f59e0b,#f5a623,#fbbf24);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.tm p{font-size:.9rem;line-height:1.65}
-.tm b{color:var(--pri2);font-size:.85rem}
-
-/* ============ RESPONSIVE ============ */
-@media(max-width:760px){
-  .hero{padding:56px 32px}
-  .hero h1{font-size:clamp(1.8rem,6vw,2.6rem)}
-}
-@media(max-width:600px){
-  .wrap{padding:0 14px}
-  .hero{padding:44px 24px;border-radius:var(--r-lg)}
-  .hero-content{gap:16px}
-  .hero h1{font-size:clamp(1.7rem,7vw,2.2rem)}
-  .hero-sub{font-size:.9rem}
-  .hero .btn{padding:12px 20px;font-size:.85rem;flex:1 1 auto;justify-content:center}
-  .hero-cta{gap:8px}
-  .hero-badges{gap:14px;font-size:.76rem;padding-top:16px;margin-top:4px}
-  .hero-bg{background-position:center 25%}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .cats{grid-template-columns:repeat(3,1fr);gap:10px}
-  .cat{padding:14px 6px;font-size:.78rem}
-  .cat i{width:40px;height:40px;font-size:1.1rem}
-  h2.sec{font-size:1.15rem;margin-top:36px}
-  .info{padding:12px 10px 14px;gap:4px}
-  .info b{font-size:.85rem}
-  .price{font-size:.95rem}
-  .add{font-size:.76rem;padding:9px 6px}
-  .sh{width:36px}
-  .mb{padding:22px;border-radius:var(--r-md)}
-  .dh{padding:16px}
-  .df{padding:14px 16px 16px}
-}
-@media(max-width:420px){
-  .hero-badges span:nth-child(3){display:none}
-}
-@media(max-width:480px){
-  .logo span{display:none}
-  nav a{padding:8px 12px;font-size:.8rem}
-  .bar{height:60px}
-  .ib{width:38px;height:38px}
-}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap bar">
-    <a href="#home" class="logo"><i class="fa-solid fa-heart"></i><span>For Me</span></a>
-    <nav>
-      <a href="#home" id="n-home">Home</a>
-      <a href="#ready" id="n-ready">Ready</a>
-      <a href="#admin" id="n-admin" hidden>Admin <span id="ob"></span></a>
-    </nav>
-    <div class="ibs">
-      <button class="ib" data-a="acct" aria-label="Akun"><i class="fa-solid fa-user"></i></button>
-      <button class="ib" data-a="cart" aria-label="Keranjang"><i class="fa-solid fa-bag-shopping"></i><b id="cnt">0</b></button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap" id="app"></main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-brand"><b id="shop">For Me</b><p>Style remaja yang bikin kamu beda.</p></div>
-    <div class="soc" id="soc"></div>
-    <button class="btn fill" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button>
-  </div>
-</footer>
-
-<aside class="drawer" id="dr">
-  <div class="dh">
-    <span><i class="fa-solid fa-bag-shopping"></i> Keranjang</span>
-    <button data-a="cartx" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="items" id="items"></div>
-  <div class="df">
-    <input class="q" id="cd" placeholder="Kode promo">
-    <div id="sm"></div>
-    <button class="btn fill" data-a="checkout"><i class="fa-solid fa-bag-shopping"></i> Belanja Sekarang</button>
-  </div>
-</aside>
-
-<div class="modal" id="md"><div class="mb" id="mb"></div></div>
-<div class="toast" id="toast"></div>
-
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,doc,onSnapshot,setDoc,addDoc,deleteDoc,updateDoc,getDoc,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const app=initializeApp({apiKey:"AIzaSyCBZj2f6w9-f6NX3nn5EieCsbsqjssELk4",authDomain:"fm-for-me.firebaseapp.com",databaseURL:"https://fm-for-me-default-rtdb.firebaseio.com",projectId:"fm-for-me",storageBucket:"fm-for-me.firebasestorage.app",messagingSenderId:"60625178381",appId:"1:60625178381:web:a1eee49da392c07084aa44"});
-const auth=getAuth(app),db=getFirestore(app);
-const CONFIG={worker:"https://teen-img.astrob379.workers.dev"};
-
-/* Foto hero default — duotone pink otomatis diterapkan via CSS */
-const DEFAULT_HERO="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80&auto=format&fit=crop";
-
-/* Nomor WhatsApp toko — dipakai bila settings.wa kosong */
-const DEFAULT_WA="6281116636893";
-
-const $=s=>document.querySelector(s),rp=n=>"Rp"+(+n||0).toLocaleString("id-ID");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const D={categories:{},products:{},discounts:{},promos:{},bundles:{},settings:{},orders:{}};
-const L=k=>Object.entries(D[k]||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ts||0)-(b.ts||0));
-const catOf=id=>D.categories[id]||{};
-let user=null,isAdmin=false,ownerExists=true,cart=[],code="",pend=false,mode="in",seen=null,adm={tab:"orders",edit:null};
-try{cart=JSON.parse(localStorage.getItem("to_cart")||"[]")}catch(e){}
-
-function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2500)}
-function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},250)}catch(e){}}
-
-/* ---- Skema form admin ---- */
-const S={
-categories:{t:"Kategori",f:[["name","Nama","text"],["icon","Ikon FA (mis. fa-shirt)","text"]]},
-products:{t:"Produk",f:[["name","Nama","text"],["cat","Kategori","sel:categories"],["price","Harga","number"],["sizes","Ukuran (pisah koma)","text"],["img","Foto (pilih file atau tempel URL)","text"],["desc","Deskripsi","area"]]},
-discounts:{t:"Diskon",f:[["name","Nama","text"],["percent","Persen","number"],["target","Berlaku untuk","sel:categories+all"],["on","Aktif","chk"]]},
-promos:{t:"Promo",f:[["title","Judul","text"],["text","Isi","text"],["code","Kode promo","text"],["percent","Potongan %","number"]]},
-bundles:{t:"Bundle",f:[["name","Nama","text"],["items","Produk (tahan Ctrl/Cmd)","multi:products"],["price","Harga bundle","number"],["img","Foto (pilih file atau tempel URL)","text"]]},
-settings:{t:"Kontak",f:[["shop","Nama toko","text"],["wa","WhatsApp (62...)","text"],["ig","Instagram (username)","text"],["tg","Telegram (username)","text"],["hero","Foto hero (URL atau upload) — otomatis di-tint pink","text"]]}
-};
-
-/* ---- Harga & diskon ---- */
-const pct=p=>Math.max(0,...L("discounts").filter(d=>d.on!==false&&(d.target==="all"||d.target===p.cat)).map(d=>+d.percent||0));
-const pr=p=>Math.round(p.price*(1-pct(p)/100));
-
-/* ---- Image server ---- */
-async function tgUrl(v){
-  if(/^(https?:|data:)/.test(v))return v;
-  return CONFIG.worker?CONFIG.worker+"/img/"+encodeURIComponent(v):null;
-}
-async function upload(inp){
-  const f=inp.files[0];if(!f)return;
-  if(!CONFIG.worker)return toast("Isi CONFIG.worker dulu");
-  const fd=new FormData();fd.append("file",f);toast("Mengunggah...");
-  try{
-    const r=await fetch(CONFIG.worker+"/upload/admin",{method:"POST",headers:{Authorization:"Bearer "+await user.getIdToken()},body:fd}),
-    j=await r.json();if(!r.ok)throw new Error(j.error);
-    inp.previousElementSibling.value=j.file_id;toast("Foto terunggah");
-  }catch(e){toast("Gagal: "+e.message)}
-}
-function hydrate(){
-  document.querySelectorAll(".img[data-im]").forEach(async b=>{
-    if(!b.dataset.im)return;
-    const u=await tgUrl(b.dataset.im);if(!u)return;
-    const i=new Image();i.onload=()=>b.prepend(i);i.src=u;
-  });
-}
-
-/* ---- Set foto samar hero (dipanggil tiap paint) ---- */
-async function updateHeroBg(){
-  const v=(D.settings&&D.settings.hero)||DEFAULT_HERO;
-  let u=v;
-  if(!/^(https?:|data:)/.test(v)){
-    u=CONFIG.worker?CONFIG.worker+"/img/"+encodeURIComponent(v):DEFAULT_HERO;
-  }
-  const safe=String(u).replace(/'/g,"%27");
-  document.documentElement.style.setProperty("--hero-img",`url('${safe}')`);
-}
-
-/* ---- Tampilan ---- */
-const card=p=>{
-  const d=pct(p),c=catOf(p.cat);
-  return `<article class="card">
-    <a href="#p/${p.id}" class="img" data-im="${esc(p.img)}">
-      ${d?`<span class="tag">-${d}%</span>`:""}
-      <i class="fa-solid ${esc(c.icon||"fa-shirt")}"></i>
-    </a>
-    <div class="info">
-      <span class="mu">${esc(c.name||"")}</span>
-      <b>${esc(p.name)}</b>
-      <div class="price">${rp(pr(p))}${d?`<s>${rp(p.price)}</s>`:""}</div>
-      <div class="row">
-        <button class="add" data-a="add" data-i="${p.id}"><i class="fa-solid fa-cart-plus"></i> Tambah</button>
-        <button class="sh" data-a="share" data-i="${p.id}" aria-label="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
-      </div>
-    </div>
-  </article>`;
-};
-const bcard=b=>`<article class="card">
-  <div class="img" data-im="${esc(b.img)}">
-    <span class="tag bundle">Bundle</span>
-    <i class="fa-solid fa-box-open"></i>
-  </div>
-  <div class="info">
-    <b>${esc(b.name)}</b>
-    <span class="mu">${(b.items||[]).map(i=>esc((D.products[i]||{}).name||"")).join(", ")}</span>
-    <div class="price">${rp(b.price)}</div>
-    <div class="row"><button class="add" data-a="addb" data-i="${b.id}"><i class="fa-solid fa-cart-plus"></i> Tambah</button></div>
-  </div>
-</article>`;
-
-const noP=`<div class="empty"><i class="fa-solid fa-box-open"></i><p>Belum ada produk. Admin bisa menambahkannya di dashboard.</p></div>`;
-
-function vHome(){
-  const ps=L("products").reverse(),pm=L("promos"),bs=L("bundles");
-  return `
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-content">
-      <span class="eyebrow"><span class="dot"></span> New Collection 2025</span>
-      <h1>Outfit remaja<br><em>yang bikin kamu beda.</em></h1>
-      <p class="hero-sub">Tampil pede dengan gaya yang nggak pasaran. Koleksi terbaru, kualitas pilihan, harga bersahabat.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#ready">Belanja Sekarang <i class="fa-solid fa-arrow-right"></i></a>
-        <a class="btn btn-ghost" href="#ready">Lihat Koleksi</a>
-      </div>
-      <div class="hero-badges">
-        <span><i class="fa-solid fa-truck-fast"></i> Gratis ongkir</span>
-        <span><i class="fa-solid fa-shield-heart"></i> Kualitas terjamin</span>
-        <span><i class="fa-solid fa-bolt"></i> Ready stock</span>
-      </div>
-    </div>
-  </section>
-  ${pm.length?`<div class="promos">${pm.map(x=>`<div class="pm"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${x.code?`Kode: <code>${esc(x.code)}</code> (${+x.percent||0}%)`:""}</div>`).join("")}</div>`:""}
-  ${L("categories").length?`<h2 class="sec">Kategori</h2><div class="cats">${L("categories").map(c=>`<a class="cat" href="#ready/${c.id}"><i class="fa-solid ${esc(c.icon||"fa-shirt")}"></i>${esc(c.name)}</a>`).join("")}</div>`:""}
-  ${bs.length?`<h2 class="sec">Bundle Hemat</h2><div class="grid">${bs.map(bcard).join("")}</div>`:""}
-  <h2 class="sec">Terbaru <a href="#ready">Lihat semua <i class="fa-solid fa-arrow-right"></i></a></h2>
-  <div class="grid">${ps.length?ps.slice(0,8).map(card).join(""):noP}</div>
-  ${vTesti()}`;
-}
-
-const stars=n=>{n=Math.min(5,Math.max(1,Math.round(+n)||5));return "★".repeat(n)+"☆".repeat(5-n)};
-function vTesti(){
-  const t=L("testimonials").filter(x=>x.ok===true).sort((a,b)=>b.ts-a.ts).slice(0,9);
-  return `<h2 class="sec">Testimoni <button class="btn fill" data-a="tw"><i class="fa-solid fa-pen"></i> Tulis testimoni</button></h2>
-  ${t.length?`<div class="grid">${t.map(x=>`<div class="tm"><div class="st">${stars(x.rating)}</div><p>${esc(x.text)}</p><b>${esc(x.name)}</b></div>`).join("")}</div>`:`<div class="empty"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni. Jadilah yang pertama!</p></div>`}`;
-}
-
-let flt={c:"all",q:""};
-function vReady(c){
-  flt.c=c||"all";
-  return `<h2 class="sec">Ready Stock</h2>
-  <input class="q" id="q" placeholder="Cari produk..." value="${esc(flt.q)}">
-  <div class="chips" id="ch">
-    <button class="chip" data-c="all">Semua</button>
-    ${L("categories").map(x=>`<button class="chip" data-c="${x.id}">${esc(x.name)}</button>`).join("")}
-    <button class="chip" data-c="sale">Sale</button>
-  </div>
-  <div class="grid" id="ls"></div>`;
-}
-function ready(){
-  const l=L("products").reverse().filter(p=>(flt.c==="all"||(flt.c==="sale"?pct(p)>0:p.cat===flt.c))&&(p.name||"").toLowerCase().includes(flt.q.toLowerCase()));
-  $("#ls").innerHTML=l.length?l.map(card).join(""):noP;
-  document.querySelectorAll("#ch .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===flt.c));
-  hydrate();
-}
-
-function vProd(id){
-  const p=D.products[id];if(!p)return `<div class="empty"><i class="fa-solid fa-circle-question"></i><p>Produk tidak ditemukan.</p></div>`;
-  const d=pct(p),sz=(p.sizes||"").split(",").map(s=>s.trim()).filter(Boolean);
-  return `<div class="det">
-    <div class="img" data-im="${esc(p.img)}">
-      ${d?`<span class="tag">-${d}%</span>`:""}
-      <i class="fa-solid ${esc(catOf(p.cat).icon||"fa-shirt")}"></i>
-    </div>
-    <div class="det-info">
-      <span class="mu">${esc(catOf(p.cat).name||"")}</span>
-      <h1>${esc(p.name)}</h1>
-      <div class="price big">${rp(pr(p))}${d?`<s>${rp(p.price)}</s>`:""}</div>
-      <p class="desc">${esc(p.desc)}</p>
-      ${sz.length?`<label class="size-picker">Pilih ukuran<select id="sz">${sz.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>`:""}
-      <div class="row">
-        <button class="add" data-a="add" data-i="${id}"><i class="fa-solid fa-cart-plus"></i> Tambah ke keranjang</button>
-        <button class="sh" data-a="share" data-i="${id}"><i class="fa-solid fa-share-nodes"></i></button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function vAdmin(){
-  if(!user)return `<div class="empty"><i class="fa-solid fa-lock"></i><p>Masuk dulu sebagai admin.</p><button class="btn fill" data-a="acct">Masuk</button></div>`;
-  if(!isAdmin)return `<div class="empty"><i class="fa-solid fa-shield-halved"></i><p>Akun ini bukan admin.${ownerExists?`<br>Minta admin lain menambahkan akunmu di tab Admin.`:`<br>Belum ada admin. Klaim sekarang:`}</p>${ownerExists?"":`<button class="btn fill" data-a="claim">Jadikan saya admin pertama</button>`}</div>`;
-  return `<h2 class="sec">Dashboard Admin</h2>
-  <div class="tabs">${["orders","testimonials","admins",...Object.keys(S)].map(t=>`<button class="chip ${t===adm.tab?"on":""}" data-a="tab" data-i="${t}">${t==="orders"?"Pesanan":t==="testimonials"?"Testimoni":t==="admins"?"Admin":S[t].t}</button>`).join("")}</div>
-  <div id="af"></div><div id="al"></div>`;
-}
-
-function fld([k,l,t],v){
-  const n=`name="${k}"`;
-  if(t==="area")return `<label>${l}<textarea ${n}>${esc(v)}</textarea></label>`;
-  if(t==="chk")return `<label class="ck"><input type="checkbox" ${n} ${v!==false?"checked":""}> ${l}</label>`;
-  if(t.startsWith("sel:")){
-    const o=(t.includes("+all")?[{id:"all",name:"Semua produk"}]:[]).concat(L(t.slice(4).replace("+all","")));
-    return `<label>${l}<select ${n}>${o.map(x=>`<option value="${x.id}" ${x.id===v?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
-  }
-  if(t.startsWith("multi:")){
-    const vs=v||[];
-    return `<label>${l}<select ${n} multiple size="4">${L(t.slice(6)).map(x=>`<option value="${x.id}" ${vs.includes(x.id)?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
-  }
-  const showUpload = k==="img" || k==="hero";
-  return `<label>${l}<input ${n} type="${t}" value="${esc(v)}">${showUpload?`<input type="file" accept="image/*" data-up="1">`:""}</label>`;
-}
-
-function adminForm(){
-  const t=adm.tab,el=$("#af");if(!el)return;
-  if(t==="orders"||t==="testimonials"||t==="admins"){el.innerHTML="";return}
-  const v=t==="settings"?D.settings:(adm.edit?D[t][adm.edit]:{})||{};
-  el.innerHTML=`<form class="f" id="fm">
-    <b>${adm.edit?"Edit":"Tambah"} ${S[t].t}</b>
-    ${S[t].f.map(f=>fld(f,v[f[0]])).join("")}
-    <button class="btn fill">Simpan</button>
-    ${adm.edit?`<button type="button" class="chip" data-a="cancel">Batal</button>`:""}
-  </form>`;
-}
-
-function adminList(){
-  const t=adm.tab,el=$("#al");if(!el)return;
-  if(t==="orders"){
-    const o=L("orders").sort((a,b)=>b.ts-a.ts);
-    el.innerHTML=o.length?o.map(x=>`<div class="it">
-      <span><b>${esc(x.name)}</b> · ${esc(x.phone)}<br>
-      <small style="color:var(--mut)">${new Date(x.ts).toLocaleString("id-ID")}${x.code?" · kode "+esc(x.code):""}</small><br>
-      ${(x.items||[]).map(i=>esc(i.name)+" "+rp(i.price)).join("<br>")}<br>
-      <b style="color:var(--pri2)">${rp(x.total)}</b></span>
-      <select data-s="${x.id}">${["baru","diproses","dikirim","selesai"].map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select>
-    </div>`).join(""):`<div class="empty"><i class="fa-solid fa-receipt"></i><p>Belum ada pesanan.</p></div>`;
-    return;
-  }
-  if(t==="admins"){
-    const us=L("users");
-    el.innerHTML=us.length?us.map(x=>{
-      const a=!!(D.admins||{})[x.id];
-      return `<div class="it"><span><b>${esc(x.name||"-")}</b><br><small style="color:var(--mut)">${esc(x.email)} · ${a?"Admin":"Pembeli"}</small></span>${x.id===user.uid?"":`<button class="chip ${a?"on":""}" data-a="mkadm" data-i="${x.id}">${a?"Cabut admin":"Jadikan admin"}</button>`}</div>`;
-    }).join(""):`<div class="empty"><i class="fa-solid fa-users"></i><p>Belum ada pengguna.</p></div>`;
-    return;
-  }
-  if(t==="testimonials"){
-    const l=L("testimonials").sort((a,b)=>b.ts-a.ts);
-    el.innerHTML=l.length?l.map(x=>`<div class="it"><span><b>${esc(x.name)}</b> <span class="st">${stars(x.rating)}</span><br>${esc(x.text)}<br><small style="color:var(--mut)">${x.ok?"Tampil":"Menunggu persetujuan"}</small></span><span><button data-a="ok" data-i="${x.id}"><i class="fa-solid ${x.ok?"fa-eye-slash":"fa-check"}"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join(""):`<div class="empty"><i class="fa-solid fa-comment-slash"></i><p>Belum ada testimoni.</p></div>`;
-    return;
-  }
-  if(t==="settings"){
-    el.innerHTML=`<button class="btn fill" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button>`;
-    return;
-  }
-  el.innerHTML=L(t).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small style="color:var(--mut)">${t==="products"||t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span><button data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join("")||`<div class="empty"><i class="fa-solid fa-inbox"></i><p>Belum ada data.</p></div>`;
-}
-
-/* ---- Router ---- */
-function paint(){
-  const [pg,sub]=(location.hash.slice(1)||"home").split("/"),a=$("#app");
-  $("#n-home").classList.toggle("on",pg==="home");
-  $("#n-ready").classList.toggle("on",pg==="ready");
-  $("#n-admin").classList.toggle("on",pg==="admin");
-  a.innerHTML=pg==="ready"?vReady(sub):pg==="p"?vProd(sub):pg==="admin"?vAdmin():vHome();
-  if(pg==="ready")ready();
-  if(pg==="admin"&&isAdmin){adminForm();adminList()}
-  hydrate();
-  updateHeroBg();
-  const s=D.settings;
-  const wa=s.wa||DEFAULT_WA;
-  $("#shop").textContent=s.shop||"For Me";
-  $("#soc").innerHTML=(wa?`<a href="https://wa.me/${esc(wa)}" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>`:"")
-    +(s.ig?`<a href="https://instagram.com/${esc(s.ig)}" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>`:"")
-    +(s.tg?`<a href="https://t.me/${esc(s.tg)}" target="_blank" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>`:"");
-  renderCart();
-}
-const refresh=()=>{const adminOpen=location.hash==="#admin"&&$("#al");adminOpen?adminList():paint()};
-addEventListener("hashchange",()=>{scrollTo(0,0);paint()});
-
-/* ---- Keranjang & checkout ---- */
-function lines(){return cart.map((c,i)=>{if(c.t==="b"){const b=D.bundles[c.id];return b&&{name:"Bundle: "+b.name,price:+b.price,i}}const p=D.products[c.id];return p&&{name:p.name+(c.s?` (${c.s})`:""),price:pr(p),i}}).filter(Boolean)}
-function totals(){
-  const l=lines(),sub=l.reduce((s,x)=>s+x.price,0),
-  pm=L("promos").find(x=>code&&x.code&&x.code.toLowerCase()===code.toLowerCase()),
-  dc=pm?Math.round(sub*(+pm.percent||0)/100):0;
-  return {l,sub,dc,total:sub-dc,pm};
-}
-function renderCart(){
-  try{localStorage.setItem("to_cart",JSON.stringify(cart))}catch(e){}
-  const t=totals();
-  $("#cnt").textContent=cart.length;
-  $("#items").innerHTML=t.l.length
-    ?t.l.map(x=>`<div class="it"><span>${esc(x.name)}<br><b style="color:var(--pri2)">${rp(x.price)}</b></span><button data-a="rm" data-i="${x.i}"><i class="fa-solid fa-trash"></i></button></div>`).join("")
-    :`<div class="empty"><i class="fa-solid fa-bag-shopping"></i><p>Keranjang masih kosong.</p></div>`;
-  $("#sm").innerHTML=
-    (t.dc?`<div class="promo-line"><i class="fa-solid fa-tag"></i> Promo <b>${esc(t.pm.code)}</b> · -${rp(t.dc)}</div>`:"")
-    +`<div class="total-line"><span>Total</span><span>${rp(t.total)}</span></div>`;
-}
-async function placeOrder(){
-  const t=totals();if(!t.l.length||!user)return;
-  let pf={};try{pf=(await getDoc(doc(db,"users",user.uid))).data()||{}}catch(e){}
-  const o={uid:user.uid,name:pf.name||user.displayName||user.email,phone:pf.phone||"",email:user.email,
-    items:t.l.map(x=>({name:x.name,price:x.price})),total:t.total,code:t.pm?t.pm.code:"",status:"baru",ts:Date.now()};
-  try{await addDoc(collection(db,"orders"),o)}catch(e){toast("Gagal mengirim pesanan: "+e.code);return}
-  cart=[];code="";$("#cd").value="";renderCart();
-  $("#dr").classList.remove("open");toast("Pesanan terkirim!");
-  const wa=(D.settings&&D.settings.wa)||DEFAULT_WA;
-  if(wa)open(`https://wa.me/${wa}?text=${encodeURIComponent("Halo, saya "+o.name+" baru pesan:\n"+o.items.map(i=>"- "+i.name+" "+rp(i.price)).join("\n")+"\nTotal: "+rp(o.total))}`,"_blank");
-}
-function authModal(){
-  const m=$("#mb");$("#md").classList.add("open");
-  if(user){
-    m.innerHTML=`<b style="font-size:1.05rem">${esc(user.displayName||user.email)}</b>
-      <span class="mu">${esc(user.email)}</span>
-      ${isAdmin?`<a class="btn fill" href="#admin" data-a="closem" style="width:100%">Dashboard Admin</a>`:""}
-      <button class="chip" data-a="out">Keluar</button>
-      <button class="chip" data-a="closem">Tutup</button>`;
-    return;
-  }
-  m.innerHTML=`<b style="font-size:1.05rem">${pend?"Login atau daftar dulu untuk menyelesaikan belanja":"Akun"}</b>
-    <div class="tabs">
-      <button class="chip ${mode==="in"?"on":""}" data-a="mode" data-i="in">Masuk</button>
-      <button class="chip ${mode==="up"?"on":""}" data-a="mode" data-i="up">Daftar</button>
-    </div>
-    <form class="au" id="au">
-      ${mode==="up"?`<input name="name" placeholder="Nama" required><input name="phone" placeholder="No. WhatsApp" required>`:""}
-      <input name="email" type="email" placeholder="Email" required>
-      <input name="pw" type="password" placeholder="Password (min. 6)" minlength="6" required>
-      <div id="er"></div>
-      <button class="btn fill" style="width:100%">${mode==="up"?"Daftar":"Masuk"}</button>
-    </form>
-    <button class="chip" data-a="closem">Batal</button>`;
-}
-
-/* ---- Aksi ---- */
-const A={
-cart(){$("#dr").classList.add("open")},
-cartx(){$("#dr").classList.remove("open")},
-acct(){authModal()},
-closem(){pend=false;$("#md").classList.remove("open")},
-mode(i){mode=i;authModal()},
-async out(){await signOut(auth);$("#md").classList.remove("open")},
-add(i){
-  const p=D.products[i];
-  cart.push({t:"p",id:i,s:($("#sz")||{}).value||(p.sizes||"").split(",")[0].trim()});
-  renderCart();toast("Ditambahkan ke keranjang");
-},
-addb(i){cart.push({t:"b",id:i});renderCart();toast("Bundle ditambahkan")},
-rm(i){cart.splice(+i,1);renderCart()},
-checkout(){if(!totals().l.length)return toast("Keranjang kosong");if(!user){pend=true;authModal();return}placeOrder()},
-async share(i){
-  const p=D.products[i],d={title:p.name,text:`${p.name} - ${rp(pr(p))}`,url:location.href.split("#")[0]+"#p/"+i};
-  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast("Link produk disalin")}}catch(e){}
-},
-async shareC(){
-  const s=D.settings,wa=s.wa||DEFAULT_WA,tx=`${s.shop||"For Me"}\n`
-    +(wa?`WhatsApp: https://wa.me/${wa}\n`:"")
-    +(s.ig?`Instagram: https://instagram.com/${s.ig}\n`:"")
-    +(s.tg?`Telegram: https://t.me/${s.tg}`:"");
-  try{if(navigator.share)await navigator.share({title:s.shop||"For Me",text:tx});else{await navigator.clipboard.writeText(tx);toast("Kontak disalin")}}catch(e){}
-},
-tab(i){adm.tab=i;adm.edit=null;paint()},
-edit(i){adm.edit=i;adminForm();scrollTo(0,0)},
-cancel(){adm.edit=null;adminForm()},
-tw(){
-  if(!user){toast("Masuk dulu untuk menulis testimoni");authModal();return}
-  $("#md").classList.add("open");
-  $("#mb").innerHTML=`<b style="font-size:1.05rem">Tulis testimoni</b>
-    <form class="au" id="tf">
-      <select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${stars(n)}</option>`).join("")}</select>
-      <textarea name="text" placeholder="Ceritakan pengalaman belanjamu" maxlength="300" rows="4" required></textarea>
-      <button class="btn fill" style="width:100%">Kirim</button>
-    </form>
-    <button class="chip" data-a="closem">Batal</button>`;
-},
-ok(i){updateDoc(doc(db,"testimonials",i),{ok:D.testimonials[i].ok!==true})},
-async claim(){
-  try{
-    const b=writeBatch(db);
-    b.set(doc(db,"meta","owner"),{uid:user.uid,ts:Date.now()});
-    b.set(doc(db,"admins",user.uid),{admin:true,email:user.email});
-    await b.commit();
-    isAdmin=true;ownerExists=true;$("#n-admin").hidden=false;watchOrders();paint();
-    toast("Kamu sekarang admin");
-  }catch(e){toast("Gagal: "+e.code)}
-},
-async mkadm(i){
-  const u=D.users[i]||{};
-  try{(D.admins||{})[i]?await deleteDoc(doc(db,"admins",i)):await setDoc(doc(db,"admins",i),{admin:true,email:u.email||""})}
-  catch(e){toast("Gagal: "+e.code)}
-},
-async del(i){if(confirm("Hapus data ini?"))await deleteDoc(doc(db,adm.tab,i))}
-};
-
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-a]");
-  if(b){A[b.dataset.a]?.(b.dataset.i,b);
-    if(isAdmin&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission();
-  }
-  const c=e.target.closest("#ch .chip");
-  if(c){flt.c=c.dataset.c;ready()}
-});
-document.addEventListener("input",e=>{if(e.target.id==="q"){flt.q=e.target.value;ready()}});
-document.addEventListener("change",e=>{
-  if(e.target.dataset.up)upload(e.target);
-  if(e.target.id==="cd"){code=e.target.value.trim();renderCart()}
-  if(e.target.dataset.s)updateDoc(doc(db,"orders",e.target.dataset.s),{status:e.target.value});
-});
-document.addEventListener("submit",async e=>{
-  e.preventDefault();const f=e.target;
-  if(f.id==="tf"){
-    const v=Object.fromEntries(new FormData(f));
-    let pf={};try{pf=(await getDoc(doc(db,"users",user.uid))).data()||{}}catch(e){}
-    try{
-      await addDoc(collection(db,"testimonials"),{uid:user.uid,name:pf.name||user.displayName||"Pembeli",rating:+v.rating,text:v.text.trim(),ok:false,ts:Date.now()});
-      $("#md").classList.remove("open");toast("Terima kasih! Testimoni tampil setelah disetujui admin.");
-    }catch(err){toast("Gagal: "+err.code)}
-  }
-  if(f.id==="fm"){
-    const t=adm.tab,o={};
-    for(const [k,,ty] of S[t].f){
-      const el=f.elements[k];
-      o[k]=ty==="number"?+el.value:ty==="chk"?el.checked:ty.startsWith("multi")?[...el.selectedOptions].map(x=>x.value):el.value.trim();
+  liveUpdateTimer = setInterval(() => {
+    if (!currentTrackOrderId || !$("#mapOverlay").classList.contains("show")) {
+      stopLiveTimer();
+      return;
     }
-    try{
-      await setDoc(t==="settings"?doc(db,"settings","main"):adm.edit?doc(db,t,adm.edit):doc(collection(db,t)),t==="settings"?o:{...o,ts:((adm.edit&&D[t][adm.edit])||{}).ts||Date.now()});
-      adm.edit=null;adminForm();
-      if(t==="settings")updateHeroBg();
-      toast("Tersimpan");
-    }catch(err){toast("Gagal: "+err.code)}
-  }
-  if(f.id==="au"){
-    const v=Object.fromEntries(new FormData(f));
-    try{
-      if(mode==="up"){
-        const c=await createUserWithEmailAndPassword(auth,v.email,v.pw);
-        await updateProfile(c.user,{displayName:v.name});
-        await setDoc(doc(db,"users",c.user.uid),{name:v.name,phone:v.phone,email:v.email});
-      }else await signInWithEmailAndPassword(auth,v.email,v.pw);
-      user=auth.currentUser;$("#md").classList.remove("open");
-      if(pend){pend=false;placeOrder()}
-    }catch(err){$("#er").textContent=err.code}
-  }
-});
+    const o = allOrders.find(x => x.id === currentTrackOrderId);
+    if (o) updateTrackingLiveStatus(o);
+  }, 1000);
+}
+function stopLiveTimer() { if (liveUpdateTimer) { clearInterval(liveUpdateTimer); liveUpdateTimer = null; } }
 
-/* ---- Firebase listeners ---- */
-for(const k of ["categories","products","discounts","promos","bundles","settings","testimonials"])
-  onSnapshot(collection(db,k),s=>{
-    D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
-    if(k==="settings")D[k]=D[k].main||{};
-    refresh();
-  },()=>{});
+async function openTrackingMap(order) {
+  currentTrackOrderId = order.id;
+  $("#mapOverlay").classList.add("show");
+  $("#mapPkgTitle").textContent = order.courierName ? (isCourierLive(order) ? `Kurir LIVE: ${order.courierName}` : `Kurir: ${order.courierName}`) : (isCourierLive(order) ? "Posisi Kurir (LIVE)" : "Posisi Paket");
+  $("#mapPkgDesc").textContent = statusLabel(order.status);
+  $("#mapDestText").textContent = order.alamat || "Alamat pengiriman";
+  $("#routeInfo").innerHTML = '<div class="route-info-loading"><i class="fas fa-spinner fa-spin"></i> Menghitung rute jalan...</div>';
+  updateTrackingLiveStatus(order);
+  startLiveTimer();
+  setTimeout(async () => {
+    if (currentTrackOrderId !== order.id) return;
+    if (trackingMapInstance) { trackingMapInstance.remove(); trackingMapInstance = null; packageMarkerRef = null; }
+    const from = [KOPERASI_LAT, KOPERASI_LNG];
+    const dest = getDestination(order);
+    trackingMapInstance = L.map('trackingMap').setView([from[0], from[1]], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(trackingMapInstance);
+    let cur;
+    const route = await getOSRMRoute(from, dest);
+    if (route) {
+      trackingRouteCoords = route.coords;
+      L.polyline(route.coords, { color: '#DC2626', weight: 5, opacity: 0.82 }).addTo(trackingMapInstance);
+      cur = getPackagePosition(order, route.coords);
+      $("#routeInfo").innerHTML = `<div class="route-info-item"><i class="fas fa-route"></i><div><div class="lbl">Jarak Rute</div><div class="val">${formatDistance(route.distance)}</div></div></div><div class="route-info-item"><i class="fas fa-clock"></i><div><div class="lbl">Estimasi</div><div class="val">${formatDuration(route.duration)}</div></div></div>`;
+    } else {
+      L.polyline([from, dest], { color: '#DC2626', weight: 4, opacity: 0.6, dashArray: '10, 8' }).addTo(trackingMapInstance);
+      cur = getPackagePosition(order);
+      $("#routeInfo").innerHTML = '<div class="route-info-loading">Rute tidak tersedia</div>';
+    }
+    L.marker(from, { icon: L.divIcon({ html:'<div class="map-marker koperasi"><i class="fas fa-store"></i></div>', className:'custom-map-marker', iconSize:[36,36], iconAnchor:[18,36] }) }).addTo(trackingMapInstance);
+    L.marker(dest, { icon: L.divIcon({ html:'<div class="map-marker dest"><i class="fas fa-location-dot"></i></div>', className:'custom-map-marker', iconSize:[36,36], iconAnchor:[18,36] }) }).addTo(trackingMapInstance);
+    if (cur) {
+      const iconHTML = isCourierLive(order) ? '<div class="map-marker courier"><i class="fas fa-motorcycle"></i></div>' : '<div class="map-marker package"><i class="fas fa-truck-fast"></i></div>';
+      packageMarkerRef = L.marker(cur, { icon: L.divIcon({ html: iconHTML, className:'custom-map-marker', iconSize:[44,44], iconAnchor:[22,44] }) }).addTo(trackingMapInstance);
+    }
+    const bounds = L.latLngBounds([from, dest].concat(cur ? [cur] : []));
+    trackingMapInstance.fitBounds(bounds, { padding: [40, 40] });
+    setTimeout(() => trackingMapInstance && trackingMapInstance.invalidateSize(), 250);
+  }, 150);
+}
 
-let watching=false;
-function watchOrders(){
-  if(watching)return;watching=true;
-  for(const k of ["users","admins"])
-    onSnapshot(collection(db,k),s=>{
-      D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
-      if(location.hash==="#admin"&&adm.tab==="admins"&&$("#al"))adminList();
-    },()=>{});
-  onSnapshot(collection(db,"orders"),s=>{
-    D.orders=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
-    const ids=Object.keys(D.orders);
-    if(seen)ids.filter(i=>!seen.has(i)).forEach(i=>{
-      const o=D.orders[i];
-      toast(`Pesanan baru: ${o.name} ${rp(o.total)}`);beep();
-      try{if(Notification.permission==="granted")new Notification("Pesanan baru",{body:`${o.name} - ${rp(o.total)}`})}catch(e){}
-    });
-    seen=new Set(ids);
-    const n=ids.filter(i=>D.orders[i].status==="baru").length;
-    $("#ob").textContent=n?`(${n})`:"";
-    if(location.hash==="#admin"&&adm.tab==="orders"&&$("#al"))adminList();
+async function openPickerMap(orderId) {
+  currentPickerOrderId = orderId;
+  const order = allOrders.find(o => o.id === orderId);
+  if (!order) return;
+  $("#pickerOverlay").classList.add("show");
+  const from = [KOPERASI_LAT, KOPERASI_LNG];
+  const dest = getDestination(order);
+  setTimeout(async () => {
+    if (pickerMapInstance) { pickerMapInstance.remove(); pickerMapInstance = null; }
+    pickerMapInstance = L.map('pickerMap').setView([from[0], from[1]], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(pickerMapInstance);
+    const route = await getOSRMRoute(from, dest);
+    if (route) L.polyline(route.coords, { color: '#DC2626', weight: 4, opacity: 0.6 }).addTo(pickerMapInstance);
+    else L.polyline([from, dest], { color: '#DC2626', weight: 3, opacity: 0.5, dashArray: '8, 6' }).addTo(pickerMapInstance);
+    L.marker(from, { icon: L.divIcon({ html:'<div class="map-marker koperasi"><i class="fas fa-store"></i></div>', className:'custom-map-marker', iconSize:[36,36], iconAnchor:[18,36] }) }).addTo(pickerMapInstance);
+    L.marker(dest, { icon: L.divIcon({ html:'<div class="map-marker dest"><i class="fas fa-location-dot"></i></div>', className:'custom-map-marker', iconSize:[36,36], iconAnchor:[18,36] }) }).addTo(pickerMapInstance);
+    const cur = getPackagePosition(order, route?.coords);
+    pickerMarker = L.marker(cur, { icon: L.divIcon({ html:'<div class="map-marker package"><i class="fas fa-truck-fast"></i></div>', className:'custom-map-marker', iconSize:[42,42], iconAnchor:[21,42] }), draggable: true }).addTo(pickerMapInstance);
+    pickerMapInstance.on('click', e => { pickerMarker.setLatLng(e.latlng); });
+    const bounds = L.latLngBounds([from, dest, cur]);
+    pickerMapInstance.fitBounds(bounds, { padding: [40, 40] });
+    setTimeout(() => pickerMapInstance && pickerMapInstance.invalidateSize(), 250);
+  }, 150);
+}
+
+async function savePickerLocation() {
+  if (!currentPickerOrderId || !pickerMarker) return;
+  const pos = pickerMarker.getLatLng();
+  const btn = $("#btnSaveLokasi");
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    await updateDoc(doc(db, "orders", currentPickerOrderId), { currentLat: pos.lat, currentLng: pos.lng, locationUpdatedAt: serverTimestamp() });
+    toast("Lokasi paket diperbarui ✓", "ok");
+    $("#pickerOverlay").classList.remove("show");
+  } catch (err) { toast("Gagal menyimpan: " + err.message, "err"); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-floppy-disk"></i> Simpan Posisi'; }
+}
+
+/* ================= CLOUDINARY ================= */
+let cloudinaryWidget = null;
+let uploadSuccessCallback = null;
+function initCloudinaryWidget() {
+  if (typeof cloudinary === "undefined") return;
+  cloudinaryWidget = cloudinary.createUploadWidget({
+    cloudName: CLOUDINARY_CLOUD_NAME, uploadPreset: CLOUDINARY_UPLOAD_PRESET, folder: CLOUDINARY_FOLDER,
+    sources: ["local", "camera", "url"], multiple: false, maxFileSize: 5000000,
+    clientAllowedFormats: ["jpg","jpeg","png","webp","gif"], cropping: false, language: "id"
+  }, (error, result) => {
+    if (error) { toast("Upload gagal: " + (error.message || "coba lagi"), "err"); return; }
+    if (result.event === "success") {
+      const url = result.info.secure_url;
+      if (uploadSuccessCallback) { const cb = uploadSuccessCallback; uploadSuccessCallback = null; cb(url); }
+      else { addFormImage(url); toast("Foto berhasil diupload ✓", "ok"); }
+    }
   });
 }
-onAuthStateChanged(auth,async u=>{
-  user=u;isAdmin=false;
-  if(u){
-    try{ownerExists=(await getDoc(doc(db,"meta","owner"))).exists}catch(e){}
-    try{isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists}catch(e){}
-    if(isAdmin)watchOrders();
+function openCloudinaryWidget(cb) {
+  if (!cloudinaryWidget) initCloudinaryWidget();
+  if (!cloudinaryWidget) { toast("Cloudinary belum siap.", "err"); return; }
+  uploadSuccessCallback = cb || null;
+  cloudinaryWidget.open();
+}
+function renderFormImages() {
+  const grid = document.getElementById('imgUploadGrid');
+  if (!grid) return;
+  const thumbs = formImages.map((url, i) => `
+    <div class="img-thumb ${i === 0 ? 'main' : ''}">
+      <img src="${esc(url)}" onerror="this.src='${PLACEHOLDER}'">
+      <button type="button" class="img-del" data-img-del="${i}"><i class="fas fa-xmark"></i></button>
+    </div>`).join("");
+  const addBtn = `<button type="button" class="img-add-btn" id="imgAddBtn"><i class="fas fa-cloud-arrow-up"></i><span>Upload</span></button>`;
+  grid.innerHTML = thumbs + addBtn;
+  grid.querySelector('#imgAddBtn').addEventListener('click', () => openCloudinaryWidget());
+  grid.querySelectorAll('[data-img-del]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); const idx = Number(btn.dataset.imgDel); formImages.splice(idx, 1); renderFormImages(); });
+  });
+}
+function addFormImage(url) { if (!url) return; formImages.push(url); renderFormImages(); }
+
+/* ================= REVENUE RESET & EXPORT ================= */
+function getOrderCompletionTime(o) {
+  if (!o) return null;
+  const t = o.completedAt || o.updatedAt;
+  if (!t) return null;
+  if (typeof t.toDate === "function") return t.toDate();
+  return new Date(t);
+}
+
+function isAfterRevenueReset(o) {
+  if (!revenueResetAt) return true;
+  const resetTs = revenueResetAt.toDate ? revenueResetAt.toDate() : new Date(revenueResetAt);
+  const compTs = getOrderCompletionTime(o);
+  if (!compTs || isNaN(compTs.getTime())) return false;
+  return compTs.getTime() > resetTs.getTime();
+}
+
+function listenRevenueReset() {
+  if (unsubRevenueReset) return;
+  unsubRevenueReset = onSnapshot(doc(db, "settings", "revenue"), snap => {
+    revenueResetAt = snap.exists() ? (snap.data().resetAt || null) : null;
+    renderStats();
+  }, err => console.warn("revenue reset listener:", err));
+}
+
+async function resetRevenue() {
+  if (!confirm(
+    "⚠️ Reset Pendapatan?\n\n" +
+    "Hitungan pendapatan di dashboard akan kembali ke Rp 0.\n\n" +
+    "• Data pesanan TIDAK dihapus\n" +
+    "• Total pendapatan lama tetap tersimpan di riwayat pesanan\n" +
+    "• Hanya counter dashboard yang direset\n\n" +
+    "Lanjutkan?"
+  )) return;
+  try {
+    await setDoc(doc(db, "settings", "revenue"), {
+      resetAt: serverTimestamp(),
+      resetBy: currentUser.uid,
+      resetByEmail: currentUser.email || "",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    toast("✅ Pendapatan berhasil direset", "ok");
+  } catch (e) {
+    toast("Gagal reset: " + e.message, "err");
   }
-  $("#n-admin").hidden=!isAdmin;
-  paint();
+}
+
+function buildExportData() {
+  const rows = [];
+  const completed = allOrders.filter(o => o.status === "selesai");
+  completed.sort((a, b) => {
+    const ta = getOrderCompletionTime(a)?.getTime() || 0;
+    const tb = getOrderCompletionTime(b)?.getTime() || 0;
+    return ta - tb;
+  });
+
+  let rowNum = 0;
+  for (const o of completed) {
+    const soldDate = getOrderCompletionTime(o);
+    const dateStr = soldDate
+      ? soldDate.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })
+      : "-";
+    const orderIdShort = (o.id || "").slice(0, 8).toUpperCase();
+    const pembeli = o.nama || o.namaPembeli || "-";
+
+    for (const item of (o.items || [])) {
+      rowNum++;
+      const product = allProducts.find(x => x.id === item.id);
+      const harga = Number(item.harga ?? item.hargaFinal ?? product?.harga ?? 0);
+      const qty = Number(item.qty || 0);
+      const bundleQty = Number(item.bundleQty || 1);
+
+      let jenis = "Reguler";
+      if (product?.subsidi || item.isSubsidi) jenis = "Subsidi";
+      else if (item.isBundle || (Number(product?.diskon) || 0) > 0) jenis = "Promo";
+
+      let namaProduk = item.nama || product?.nama || "-";
+      if (item.isBundle && bundleQty > 1) namaProduk += ` (Bundel ×${bundleQty})`;
+
+      rows.push({
+        no: rowNum,
+        tanggal: dateStr,
+        orderId: orderIdShort,
+        namaProduk,
+        jenis,
+        qty,
+        harga,
+        subtotal: harga * qty,
+        pembeli
+      });
+    }
+  }
+  return rows;
+}
+
+async function exportPDF() {
+  const rows = buildExportData();
+  if (!rows.length) { toast("Belum ada data penjualan (pesanan selesai)", "err"); return; }
+  if (typeof window.jspdf === "undefined") { toast("Library PDF belum siap, coba lagi", "err"); return; }
+
+  const btn = $("#btnExportPdf");
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat PDF...';
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const totalRevenue = rows.reduce((s, r) => s + r.subtotal, 0);
+    const totalQty = rows.reduce((s, r) => s + r.qty, 0);
+
+    doc.setFillColor(220, 38, 38);
+    doc.rect(0, 0, 297, 22, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(16);
+    doc.setFont(undefined, "bold");
+    doc.text("Laporan Penjualan — Kopdesku Merah Putih", 14, 12);
+    doc.setFontSize(9);
+    doc.setFont(undefined, "normal");
+    doc.text("Kunduran, Blora — Panel Admin", 14, 18);
+    doc.text(`Dicetak: ${new Date().toLocaleString("id-ID")}`, 200, 12);
+
+    doc.setTextColor(24, 24, 27);
+    doc.setFontSize(10);
+    doc.setFont(undefined, "bold");
+    doc.text("Ringkasan:", 14, 30);
+    doc.setFont(undefined, "normal");
+    doc.text(`Total Item Terjual : ${totalQty} pcs`, 14, 36);
+    doc.text(`Total Transaksi    : ${rows.length} baris`, 14, 41);
+    doc.text(`Total Pendapatan   : Rp ${totalRevenue.toLocaleString("id-ID")}`, 14, 46);
+
+    doc.autoTable({
+      startY: 52,
+      head: [["No", "Tanggal", "Order ID", "Nama Produk", "Jenis", "Qty", "Harga Satuan", "Subtotal", "Pembeli"]],
+      body: rows.map(r => [
+        r.no,
+        r.tanggal,
+        r.orderId,
+        r.namaProduk,
+        r.jenis,
+        r.qty,
+        `Rp ${r.harga.toLocaleString("id-ID")}`,
+        `Rp ${r.subtotal.toLocaleString("id-ID")}`,
+        r.pembeli
+      ]),
+      styles: { fontSize: 8, cellPadding: 2.2, overflow: "linebreak", valign: "middle" },
+      headStyles: { fillColor: [220, 38, 38], textColor: 255, fontStyle: "bold", halign: "center" },
+      alternateRowStyles: { fillColor: [254, 242, 242] },
+      columnStyles: {
+        0: { cellWidth: 10, halign: "center" },
+        1: { cellWidth: 22, halign: "center" },
+        2: { cellWidth: 22, halign: "center" },
+        3: { cellWidth: 60 },
+        4: { cellWidth: 20, halign: "center" },
+        5: { cellWidth: 12, halign: "center" },
+        6: { cellWidth: 28, halign: "right" },
+        7: { cellWidth: 28, halign: "right" },
+        8: { cellWidth: "auto" }
+      },
+      didParseCell: (data) => {
+        if (data.section === "body" && data.column.index === 4) {
+          const v = String(data.cell.raw || "");
+          if (v === "Subsidi") data.cell.styles.textColor = [29, 78, 216];
+          else if (v === "Promo") data.cell.styles.textColor = [194, 65, 12];
+          data.cell.styles.fontStyle = "bold";
+        }
+      }
+    });
+
+    const finalY = doc.lastAutoTable.finalY + 8;
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 120);
+    doc.text("© Kopdesku Merah Putih — Dari Desa untuk Indonesia", 14, finalY);
+
+    doc.save(`Laporan-Penjualan-${new Date().toISOString().slice(0, 10)}.pdf`);
+    toast("PDF berhasil diunduh ✓", "ok");
+  } catch (e) {
+    toast("Gagal export PDF: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }
+}
+
+function exportExcel() {
+  const rows = buildExportData();
+  if (!rows.length) { toast("Belum ada data penjualan (pesanan selesai)", "err"); return; }
+  if (typeof XLSX === "undefined") { toast("Library Excel belum siap, coba lagi", "err"); return; }
+
+  const btn = $("#btnExportExcel");
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat Excel...';
+
+  try {
+    const totalRevenue = rows.reduce((s, r) => s + r.subtotal, 0);
+    const totalQty = rows.reduce((s, r) => s + r.qty, 0);
+
+    const data = rows.map(r => ({
+      "No": r.no,
+      "Tanggal Terjual": r.tanggal,
+      "Order ID": r.orderId,
+      "Nama Produk": r.namaProduk,
+      "Jenis Produk": r.jenis,
+      "Qty": r.qty,
+      "Harga Satuan": r.harga,
+      "Subtotal": r.subtotal,
+      "Pembeli": r.pembeli
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(data);
+    ws["!cols"] = [
+      { wch: 5 }, { wch: 16 }, { wch: 12 }, { wch: 40 },
+      { wch: 14 }, { wch: 8 }, { wch: 15 }, { wch: 15 }, { wch: 22 }
+    ];
+    const range = XLSX.utils.decode_range(ws["!ref"]);
+    for (let r = 1; r <= range.e.r; r++) {
+      const cellH = ws[XLSX.utils.encode_cell({ r, c: 6 })];
+      const cellS = ws[XLSX.utils.encode_cell({ r, c: 7 })];
+      if (cellH) cellH.z = "#,##0";
+      if (cellS) cellS.z = "#,##0";
+    }
+
+    const summary = [
+      ["LAPORAN PENJUALAN — KOPDESKU MERAH PUTIH"],
+      [],
+      ["Dicetak", new Date().toLocaleString("id-ID")],
+      ["Total Baris Transaksi", rows.length],
+      ["Total Item Terjual", totalQty + " pcs"],
+      ["Total Pendapatan", totalRevenue],
+      [],
+      ["Rincian per Jenis Produk"],
+      ["Jenis", "Jumlah Item", "Total Nilai"],
+    ];
+    ["Subsidi", "Promo", "Reguler"].forEach(j => {
+      const filtered = rows.filter(r => r.jenis === j);
+      const q = filtered.reduce((s, r) => s + r.qty, 0);
+      const v = filtered.reduce((s, r) => s + r.subtotal, 0);
+      summary.push([j, q, v]);
+    });
+    const wsSum = XLSX.utils.aoa_to_sheet(summary);
+    wsSum["!cols"] = [{ wch: 28 }, { wch: 18 }, { wch: 18 }];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Data Penjualan");
+    XLSX.utils.book_append_sheet(wb, wsSum, "Ringkasan");
+
+    XLSX.writeFile(wb, `Laporan-Penjualan-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    toast("Excel berhasil diunduh ✓", "ok");
+  } catch (e) {
+    toast("Gagal export Excel: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }
+}
+
+/* ================= EXPORT ONGKIR PDF (FITUR BARU) ================= */
+async function exportOngkirPDF() {
+  const orders = allOrders.filter(o => o.status !== "dibatalkan");
+  if (!orders.length) {
+    toast("Belum ada data pesanan untuk dilaporkan", "err");
+    return;
+  }
+  if (typeof window.jspdf === "undefined") {
+    toast("Library PDF belum siap, coba lagi", "err");
+    return;
+  }
+
+  const btn = $("#btnExportOngkir");
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat PDF...';
+
+  try {
+    orders.sort((a, b) => {
+      const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+      const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+      return ta - tb;
+    });
+
+    const rows = orders.map((o, i) => {
+      const date = o.createdAt?.toDate
+        ? o.createdAt.toDate()
+        : new Date(o.createdAt || Date.now());
+      const tanggal = date.toLocaleDateString("id-ID", {
+        day: "2-digit", month: "2-digit", year: "numeric"
+      });
+      const jam = date.toLocaleTimeString("id-ID", {
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      let jarakStr = "-";
+      let jarakMeter = 0;
+      if (o.destLat != null && o.destLng != null) {
+        jarakMeter = haversineDistance(
+          [KOPERASI_LAT, KOPERASI_LNG],
+          [Number(o.destLat), Number(o.destLng)]
+        );
+        jarakStr = formatDistance(jarakMeter);
+      }
+
+      const ongkirVal = Number(o.ongkir) || 0;
+      const ongkirText = o.ongkirFree ? "GRATIS" : rupiah(ongkirVal);
+
+      return {
+        no: i + 1,
+        tanggal: `${tanggal}\n${jam}`,
+        orderId: (o.id || "").slice(0, 8).toUpperCase(),
+        pembeli: o.nama || o.namaPembeli || "-",
+        telepon: o.telepon || "-",
+        alamat: o.alamat || "-",
+        jarak: jarakStr,
+        jarakMeter,
+        kurir: o.courierName || "(belum ditugaskan)",
+        kurirPhone: o.courierPhone || "-",
+        status: o.status || "-",
+        ongkir: ongkirText,
+        ongkirRaw: o.ongkirFree ? 0 : ongkirVal
+      };
+    });
+
+    const totalOngkir    = rows.reduce((s, r) => s + r.ongkirRaw, 0);
+    const totalGratis    = rows.filter(r => r.ongkir === "GRATIS").length;
+    const totalBerbayar  = rows.length - totalGratis;
+    const totalJarak     = rows.reduce((s, r) => s + r.jarakMeter, 0);
+    const totalKurir     = [...new Set(rows.map(r => r.kurir).filter(k => k && k !== "(belum ditugaskan)"))].length;
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+    doc.setFillColor(217, 119, 6);
+    doc.rect(0, 0, 297, 22, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(16);
+    doc.setFont(undefined, "bold");
+    doc.text("Laporan Ongkir & Pengiriman — Kopdesku Merah Putih", 14, 12);
+    doc.setFontSize(9);
+    doc.setFont(undefined, "normal");
+    doc.text("Kunduran, Blora — Panel Admin", 14, 18);
+    doc.text(`Dicetak: ${new Date().toLocaleString("id-ID")}`, 200, 12);
+
+    doc.setTextColor(24, 24, 27);
+    doc.setFontSize(10);
+    doc.setFont(undefined, "bold");
+    doc.text("Ringkasan Pengiriman:", 14, 30);
+    doc.setFont(undefined, "normal");
+    doc.text(`Total Pesanan           : ${rows.length}`, 14, 36);
+    doc.text(`Total Ongkir Terkumpul  : Rp ${totalOngkir.toLocaleString("id-ID")}`, 14, 41);
+    doc.text(`Pesanan Gratis Ongkir   : ${totalGratis}`, 14, 46);
+    doc.text(`Pesanan Berbayar        : ${totalBerbayar}`, 80, 36);
+    doc.text(`Total Jarak Tempuh      : ${formatDistance(totalJarak)}`, 80, 41);
+    doc.text(`Jumlah Kurir Terlibat   : ${totalKurir} orang`, 80, 46);
+
+    doc.autoTable({
+      startY: 52,
+      head: [[
+        "No", "Tanggal / Jam", "Order ID", "Pembeli", "Telepon",
+        "Alamat Rumah", "Jarak", "Kurir", "Status", "Ongkir"
+      ]],
+      body: rows.map(r => [
+        r.no,
+        r.tanggal,
+        r.orderId,
+        r.pembeli,
+        r.telepon,
+        r.alamat,
+        r.jarak,
+        r.kurir,
+        r.status,
+        r.ongkir
+      ]),
+      styles: { fontSize: 7.5, cellPadding: 2, overflow: "linebreak", valign: "middle" },
+      headStyles: { fillColor: [217, 119, 6], textColor: 255, fontStyle: "bold", halign: "center", fontSize: 7.5 },
+      alternateRowStyles: { fillColor: [254, 243, 199] },
+      columnStyles: {
+        0: { cellWidth: 8,  halign: "center" },
+        1: { cellWidth: 22, halign: "center" },
+        2: { cellWidth: 18, halign: "center" },
+        3: { cellWidth: 28 },
+        4: { cellWidth: 22 },
+        5: { cellWidth: 60 },
+        6: { cellWidth: 16, halign: "center" },
+        7: { cellWidth: 30 },
+        8: { cellWidth: 18, halign: "center" },
+        9: { cellWidth: 22, halign: "right" }
+      },
+      didParseCell: (data) => {
+        if (data.section === "body") {
+          if (data.column.index === 8) {
+            const v = String(data.cell.raw || "").toLowerCase();
+            if (v === "selesai")       data.cell.styles.textColor = [4, 120, 87];
+            else if (v === "dikirim")  data.cell.styles.textColor = [220, 38, 38];
+            else if (v === "pending")  data.cell.styles.textColor = [180, 83, 9];
+            data.cell.styles.fontStyle = "bold";
+          }
+          if (data.column.index === 9) {
+            const v = String(data.cell.raw || "");
+            if (v === "GRATIS") {
+              data.cell.styles.textColor = [5, 150, 105];
+              data.cell.styles.fontStyle = "bold";
+            }
+          }
+        }
+      }
+    });
+
+    const finalY = doc.lastAutoTable.finalY + 8;
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 120);
+    doc.text("© Kopdesku Merah Putih — Dari Desa untuk Indonesia", 14, finalY);
+
+    doc.save(`Laporan-Ongkir-${new Date().toISOString().slice(0, 10)}.pdf`);
+    toast("PDF Ongkir berhasil diunduh ✓", "ok");
+
+  } catch (e) {
+    console.error(e);
+    toast("Gagal export PDF Ongkir: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }
+}
+
+/* ================= ADMIN ================= */
+function initAdmin() {
+  showScreen("adminScreen");
+  $("#adminWelcome").textContent = "Halo, " + (currentUser.nama || "Admin") + " 👋";
+  const sbName = document.getElementById("sidebarUserName");
+  const sbEmail = document.getElementById("sidebarUserEmail");
+  const sbAvatar = document.getElementById("sidebarAvatar");
+  if (sbName) sbName.textContent = currentUser.nama || "Admin";
+  if (sbEmail) sbEmail.textContent = currentUser.email || "-";
+  if (sbAvatar) sbAvatar.textContent = initials(currentUser.nama || currentUser.email);
+
+  attachAdminEvents();
+  listenAdminProducts();
+  listenAdminOrders();
+  listenCustomers();
+  listenPaymentSettings();
+  listenOngkirSettings();
+  listenPromoCards();
+  listenTraffic();
+  listenRevenueReset();
+  switchAdminView("dashboard");
+  initCloudinaryWidget();
+  setTimeout(() => renderTrafficStats(), 300);
+}
+
+let adminEventsAttached = false;
+function attachAdminEvents() {
+  if (adminEventsAttached) return;
+  adminEventsAttached = true;
+  document.querySelectorAll("#adminScreen .admin-nav button[data-aview]").forEach(btn => btn.addEventListener("click", () => switchAdminView(btn.dataset.aview)));
+  $("#btnAddProduct").addEventListener("click", () => openProductForm());
+  $("#productClose").addEventListener("click", () => $("#productOverlay").classList.remove("show"));
+  $("#productOverlay").addEventListener("click", e => { if (e.target === $("#productOverlay")) $("#productOverlay").classList.remove("show"); });
+  $("#btnSaveProduct").addEventListener("click", saveProduct);
+  $("#pKategori").addEventListener("change", e => { const isUmkm = e.target.value === UMKM_CAT; $("#wrapUmkm").style.display = isUmkm ? "flex" : "none"; });
+  $("#pHarga").addEventListener("input", updateDiscountPreview);
+  $("#pDiskon").addEventListener("input", updateDiscountPreview);
+  $("#adminProductSearch")?.addEventListener("input", e => { adminProductSearch = e.target.value; renderAdminProducts(); });
+  $("#adminCustomerSearch")?.addEventListener("input", e => { adminCustomerSearch = e.target.value; renderAdminCustomers(); });
+  $("#btnAddBundle")?.addEventListener("click", () => addBundleRow());
+  $("#pSubsidi")?.addEventListener("change", e => { const wrap = document.getElementById("wrapBundle"); if (wrap) wrap.style.display = e.target.checked ? "none" : "flex"; });
+  $("#btnSaveSettings")?.addEventListener("click", savePaymentSettings);
+  $("#btnSaveOngkir")?.addEventListener("click", saveOngkirSettings);
+  $("#btnSavePromoCards")?.addEventListener("click", savePromoCards);
+  $("#btnResetRevenue")?.addEventListener("click", resetRevenue);
+  $("#btnExportPdf")?.addEventListener("click", exportPDF);
+  $("#btnExportExcel")?.addEventListener("click", exportExcel);
+  // ✅ FITUR BARU: Event listener untuk Export Ongkir PDF
+  $("#btnExportOngkir")?.addEventListener("click", exportOngkirPDF);
+
+  $("#btnAddUrl")?.addEventListener('click', () => {
+    const input = document.getElementById('pGambarUrl');
+    const url = (input?.value || '').trim();
+    if (!url) return toast('Masukkan URL gambar', 'err');
+    addFormImage(url);
+    if (input) input.value = '';
+    toast('URL gambar ditambahkan ✓', 'ok');
+  });
+
+  ["togglePayCod", "togglePayQris", "togglePayDana", "togglePayGopay"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("change", () => {
+      const row = el.closest(".pay-toggle-row");
+      if (row) row.classList.toggle("off", !el.checked);
+    });
+  });
+
+  $("#btnUploadQris")?.addEventListener("click", () => {
+    openCloudinaryWidget((url) => {
+      currentQrisImage = url;
+      const preview = document.getElementById("qrisPreviewImg");
+      if (preview) { preview.src = url; preview.style.opacity = "1"; }
+      const meta = document.getElementById("qrisPreviewMeta");
+      if (meta) meta.textContent = "Menggunakan gambar QRIS kustom";
+      toast("QRIS berhasil diupload ✓", "ok");
+    });
+  });
+  $("#btnClearQris")?.addEventListener("click", () => {
+    currentQrisImage = "";
+    const preview = document.getElementById("qrisPreviewImg");
+    if (preview) { preview.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=KOPDESKU-MERAH-PUTIH-QRIS"; preview.style.opacity = "1"; }
+    const meta = document.getElementById("qrisPreviewMeta");
+    if (meta) meta.textContent = "Menggunakan QR otomatis (default)";
+    toast("QRIS di-reset ke default");
+  });
+  $("#btnApplyQrisUrl")?.addEventListener("click", () => {
+    const inp = document.getElementById("qrisUrlInput");
+    const url = (inp?.value || "").trim();
+    if (!url) return toast("Masukkan URL gambar QRIS", "err");
+    currentQrisImage = url;
+    const preview = document.getElementById("qrisPreviewImg");
+    if (preview) { preview.src = url; preview.style.opacity = "1"; }
+    const meta = document.getElementById("qrisPreviewMeta");
+    if (meta) meta.textContent = "Menggunakan gambar QRIS kustom";
+    if (inp) inp.value = "";
+    toast("URL QRIS diterapkan ✓", "ok");
+  });
+
+  $("#adminProductList").addEventListener("click", e => {
+    const edit = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if (edit) openProductForm(edit.dataset.edit);
+    if (del) deleteProduct(del.dataset.del);
+  });
+  $("#adminOrderList").addEventListener("change", e => { const sel = e.target.closest("[data-order]"); if (sel) updateOrderStatus(sel.dataset.order, sel.value); });
+  $("#adminOrderList").addEventListener("click", async e => {
+    const courierBtn = e.target.closest("[data-courier]");
+    if (courierBtn) { e.stopPropagation(); openCourierMode(courierBtn.dataset.courier); return; }
+    const mapBtn = e.target.closest("[data-map-order]");
+    if (mapBtn) { const o = allOrders.find(x => x.id === mapBtn.dataset.mapOrder); if (o) openTrackingMap(o); return; }
+    const kirim = e.target.closest("[data-kirim]");
+    const selesai = e.target.closest("[data-selesai]");
+    const lokasi = e.target.closest("[data-lokasi]");
+    if (lokasi) { openPickerMap(lokasi.dataset.lokasi); return; }
+    if (kirim) {
+      const id = kirim.dataset.kirim;
+      kirim.disabled = true; kirim.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+      await updateOrderStatus(id, "dikirim");
+      toast("✅ Pesanan ditandai DIKIRIM!", "ok");
+    }
+    if (selesai) {
+      const id = selesai.dataset.selesai;
+      selesai.disabled = true; selesai.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Proses...';
+      await updateOrderStatus(id, "selesai");
+      toast("Pesanan selesai ✓", "ok");
+    }
+  });
+
+  document.getElementById("adminCustomerList")?.addEventListener("change", e => {
+    const sel = e.target.closest("[data-user-role]");
+    if (!sel) return;
+    const userId = sel.dataset.userRole;
+    const userName = sel.dataset.userName;
+    const newRole = sel.value;
+    changeUserRole(userId, newRole, userName);
+  });
+
+  document.getElementById("btnRefreshTraffic")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.classList.add("spinning");
+    try {
+      const snap = await getDoc(doc(db, "analytics", "traffic"));
+      if (snap.exists()) {
+        const d = snap.data();
+        trafficStats = { totalVisits: Number(d.totalVisits) || 0, dailyVisits: d.dailyVisits || {}, lastVisitAt: d.lastVisitAt || null };
+      }
+      const snapUsers = await getDocs(collection(db, "analytics_users"));
+      trafficUniqueCount = snapUsers.size;
+      renderTrafficStats();
+      toast("Statistik diperbarui ✓", "ok");
+    } catch (err) { toast("Gagal refresh: " + err.message, "err"); }
+    finally { setTimeout(() => btn.classList.remove("spinning"), 400); }
+  });
+}
+
+function switchAdminView(v) {
+  document.querySelectorAll("#adminScreen .admin-view").forEach(s => s.classList.remove("active"));
+  document.querySelector("#adminScreen #aview" + v.charAt(0).toUpperCase() + v.slice(1))?.classList.add("active");
+  document.querySelectorAll("#adminScreen .admin-nav button[data-aview]").forEach(b => b.classList.toggle("active", b.dataset.aview === v));
+  const am = document.querySelector("#adminScreen .admin-main");
+  if (am) am.scrollTop = 0;
+  if (v === "pengaturan") { fillSettingsForm(); fillOngkirForm(); fillPromoCardsForm(); }
+}
+
+async function changeUserRole(userId, newRole, userName) {
+  if (userId === currentUser.uid) return toast("Anda tidak bisa mengubah role akun sendiri", "err");
+  const roleLabels = { customer: "Pelanggan", kurir: "Kurir", admin: "Admin" };
+  const ok = confirm(`Ubah role "${userName || "pengguna"}" menjadi "${roleLabels[newRole] || newRole}"?\n\n• User harus LOGIN ULANG agar perubahan berlaku.`);
+  if (!ok) return;
+  try {
+    await updateDoc(doc(db, "users", userId), { role: newRole, roleUpdatedAt: serverTimestamp(), roleUpdatedBy: currentUser.uid });
+    toast(`✅ Role berhasil diubah menjadi ${roleLabels[newRole] || newRole}`, "ok");
+  } catch (e) { toast("Gagal mengubah role: " + e.message, "err"); }
+}
+
+function listenAdminProducts() {
+  unsubProducts = onSnapshot(collection(db, "products"), snap => {
+    allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.nama || "").localeCompare(b.nama || ""));
+    renderAdminProducts(); renderStats();
+  }, err => console.error(err));
+}
+function renderAdminProducts() {
+  const el = $("#adminProductList");
+  const search = (adminProductSearch || "").trim().toLowerCase();
+  let list = allProducts;
+  if (search) list = allProducts.filter(p => (p.nama || "").toLowerCase().includes(search) || (p.kategori || "").toLowerCase().includes(search) || (p.umkm || "").toLowerCase().includes(search));
+  if (!list.length) {
+    el.innerHTML = search ? `<div class="empty-state"><i class="fas fa-search"></i>Tidak ada produk cocok</div>` : `<div class="empty-state"><i class="fas fa-box-open"></i>Belum ada produk</div>`;
+    return;
+  }
+  el.innerHTML = list.map(p => {
+    const diskon = Number(p.diskon) || 0;
+    const stok = Number(p.stok) || 0;
+    const isUmkm = p.kategori === UMKM_CAT;
+    const isSubsidi = !!p.subsidi;
+    const umkmStore = (p.umkm || "").trim();
+    const images = getProductImages(p);
+    const imgCount = images.length;
+    const bundleCount = Array.isArray(p.bundles) ? p.bundles.length : 0;
+    const hargaFinal = hargaSetelahDiskon(p.harga, diskon);
+    return `<div class="adm-card ${isUmkm ? "is-umkm" : ""}"><div class="adm-prod-top"><img src="${esc(images[0])}" class="adm-img" onerror="this.src='${PLACEHOLDER}'"><div class="adm-prod-info"><h4>${esc(p.nama)}${isUmkm ? `<span class="adm-umkm-tag"><i class="fas fa-store"></i>UMKM</span>` : ""}${isSubsidi ? `<span class="adm-subsidi-tag"><i class="fas fa-hand-holding-heart"></i>SUBSIDI</span>` : ""}</h4><span class="adm-sub">${esc(p.kategori || "-")} · Stok <b style="color:${stok > 0 ? "#047857" : "#DC2626"}">${stok}</b>${isUmkm && umkmStore ? ` · ${esc(umkmStore)}` : ""} · ${imgCount} foto${bundleCount > 0 ? ` · ${bundleCount} bundel` : ""}</span><div class="adm-price-row"><span class="adm-price">${rupiah(hargaFinal)}</span>${diskon > 0 ? `<span style="font-size:10px;color:var(--text-mute);text-decoration:line-through;font-weight:500">${rupiah(p.harga)}</span><span style="background:#FEF3C7;color:#B45309;font-size:9px;font-weight:800;padding:2.5px 6px;border-radius:5px">-${diskon}%</span>` : ""}<span class="adm-terjual">${p.terjual || 0} terjual</span></div></div><div class="adm-prod-actions"><button class="icon-btn edit" data-edit="${p.id}"><i class="fas fa-pen"></i></button><button class="icon-btn del" data-del="${p.id}"><i class="fas fa-trash"></i></button></div></div></div>`;
+  }).join("");
+}
+
+function addBundleRow(qty = "", price = "") {
+  const list = document.getElementById("bundleList");
+  if (!list) return;
+  const row = document.createElement("div");
+  row.className = "bundle-row";
+  row.innerHTML = `
+    <div class="input-group" style="flex:1"><i class="fas fa-cubes"></i><input type="number" class="bundle-qty" placeholder="Qty (min 2)" min="2" value="${qty}"></div>
+    <div class="input-group" style="flex:1.3"><i class="fas fa-money-bill-wave"></i><input type="number" class="bundle-price" placeholder="Harga total (Rp)" min="0" value="${price}"></div>
+    <button type="button" class="icon-btn del" title="Hapus"><i class="fas fa-trash"></i></button>
+  `;
+  row.querySelector(".icon-btn.del").addEventListener("click", () => row.remove());
+  list.appendChild(row);
+}
+
+function updateDiscountPreview() {
+  const preview = document.getElementById('discountPreview');
+  if (!preview) return;
+  const harga = Number(document.getElementById('pHarga').value) || 0;
+  const diskon = Number(document.getElementById('pDiskon').value) || 0;
+  if (harga > 0 && diskon > 0 && diskon <= 100) {
+    const finalPrice = hargaSetelahDiskon(harga, diskon);
+    const saving = harga - finalPrice;
+    document.getElementById('dpOriginal').textContent = rupiah(harga);
+    document.getElementById('dpFinal').textContent = rupiah(finalPrice);
+    document.getElementById('dpSaving').innerHTML = `<i class="fas fa-tag"></i> -${rupiah(saving)} (${diskon}%)`;
+    preview.classList.add('show');
+  } else preview.classList.remove('show');
+}
+
+function openProductForm(id = null) {
+  const p = id ? allProducts.find(x => x.id === id) : null;
+  $("#productFormTitle").innerHTML = p ? '<i class="fas fa-pen"></i> Edit Produk' : '<i class="fas fa-box"></i> Tambah Produk';
+  $("#pId").value = p?.id || "";
+  $("#pNama").value = p?.nama || "";
+  $("#pKategori").value = p?.kategori || "Sembako";
+  $("#pHarga").value = p?.harga ?? "";
+  $("#pDiskon").value = p?.diskon ?? 0;
+  $("#pStok").value = p?.stok ?? "";
+  $("#pDeskripsi").value = p?.deskripsi || "";
+  $("#pUmkm").value = p?.umkm || "";
+  $("#pGambarUrl").value = "";
+  $("#pSubsidi").checked = !!p?.subsidi;
+  $("#wrapUmkm").style.display = ($("#pKategori").value === UMKM_CAT) ? "flex" : "none";
+  formImages = getProductImages(p).filter(u => u && u !== PLACEHOLDER);
+  if (p && !formImages.length && p.gambar) formImages = [p.gambar];
+  renderFormImages();
+  updateDiscountPreview();
+  const bundleList = document.getElementById("bundleList");
+  if (bundleList) {
+    bundleList.innerHTML = "";
+    if (Array.isArray(p?.bundles) && p.bundles.length) p.bundles.forEach(b => addBundleRow(b.qty, b.price));
+    const wrap = document.getElementById("wrapBundle");
+    if (wrap) wrap.style.display = $("#pSubsidi").checked ? "none" : "flex";
+  }
+  $("#productOverlay").classList.add("show");
+}
+
+async function saveProduct() {
+  const id = $("#pId").value, nama = $("#pNama").value.trim();
+  const kategori = $("#pKategori").value;
+  const harga = Number($("#pHarga").value), diskon = Number($("#pDiskon").value) || 0;
+  const stok = Number($("#pStok").value);
+  const umkm = $("#pUmkm").value.trim();
+  const subsidi = !!$("#pSubsidi").checked;
+  if (!nama) return toast("Nama produk wajib diisi", "err");
+  if (isNaN(harga) || harga < 0) return toast("Harga tidak valid", "err");
+  if (diskon < 0 || diskon > 100) return toast("Diskon harus 0-100%", "err");
+  if (isNaN(stok) || stok < 0) return toast("Stok tidak valid", "err");
+  if (kategori === UMKM_CAT && !umkm) return toast("Isi nama UMKM", "err");
+  if (!formImages.length) return toast("Tambahkan minimal 1 foto", "err");
+  const gambarList = formImages.filter(Boolean);
+  const gambar = gambarList[0] || PLACEHOLDER;
+  const bundles = [];
+  if (!subsidi) {
+    const hargaFinal = hargaSetelahDiskon(harga, diskon);
+    const rows = document.querySelectorAll("#bundleList .bundle-row");
+    for (const row of rows) {
+      const q = Number(row.querySelector(".bundle-qty").value);
+      const pr = Number(row.querySelector(".bundle-price").value);
+      if (!q && !pr) continue;
+      if (q < 2) return toast("Qty bundel minimal 2 pcs", "err");
+      if (pr <= 0) return toast("Harga bundel harus lebih dari 0", "err");
+      const normalTotal = hargaFinal * q;
+      if (pr >= normalTotal) return toast(`Harga bundel ${q} pcs harus lebih murah dari harga normal`, "err");
+      bundles.push({ qty: q, price: pr });
+    }
+  }
+  const data = { nama, kategori, harga, diskon, stok, gambar, gambarList, deskripsi: $("#pDeskripsi").value.trim(), umkm: kategori === UMKM_CAT ? umkm : "", subsidi, bundles, updatedAt: serverTimestamp() };
+  const btn = $("#btnSaveProduct");
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    if (id) { await updateDoc(doc(db, "products", id), data); toast("Produk diperbarui", "ok"); }
+    else { await addDoc(collection(db, "products"), { ...data, terjual: 0, createdAt: serverTimestamp() }); toast("Produk ditambahkan", "ok"); }
+    $("#productOverlay").classList.remove("show");
+    formImages = [];
+  } catch (err) { toast("Gagal menyimpan: " + err.message, "err"); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-floppy-disk"></i> Simpan Produk'; }
+}
+async function deleteProduct(id) {
+  const p = allProducts.find(x => x.id === id);
+  if (!confirm(`Hapus produk "${p?.nama || id}"?`)) return;
+  try { await deleteDoc(doc(db, "products", id)); toast("Produk dihapus", "ok"); }
+  catch (err) { toast("Gagal menghapus: " + err.message, "err"); }
+}
+
+function listenAdminOrders() {
+  unsubAdminOrders = onSnapshot(collection(db, "orders"), snap => {
+    allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    renderAdminOrders(); renderStats(); updateAdminOrderBadge();
+    if (!adminOrdersReady) {
+      snap.docs.forEach(d => adminOrderIds.add(d.id));
+      adminOrdersReady = true;
+      const pendingCount = allOrders.filter(o => o.status === "pending").length;
+      if (pendingCount > 0) setTimeout(() => playNotifSound(), 600);
+    } else {
+      let hasNew = false;
+      snap.docs.forEach(d => { if (!adminOrderIds.has(d.id)) { adminOrderIds.add(d.id); hasNew = true; } });
+      if (hasNew) playNotifSound();
+    }
+  }, err => console.error(err));
+}
+function updateAdminOrderBadge(){
+  const btn = document.querySelector('#adminScreen .admin-nav button[data-aview="pesanan"]');
+  if (!btn) return;
+  const pendingCount = allOrders.filter(o => o.status === "pending").length;
+  if (pendingCount > 0) {
+    btn.classList.add("has-new-dot");
+    btn.setAttribute("data-count", pendingCount > 99 ? "99+" : String(pendingCount));
+  } else {
+    btn.classList.remove("has-new-dot");
+    btn.removeAttribute("data-count");
+  }
+}
+function renderAdminOrders() {
+  const el = $("#adminOrderList");
+  if (!allOrders.length) { el.innerHTML = `<div class="empty-state"><i class="fas fa-receipt"></i>Belum ada pesanan masuk</div>`; return; }
+  const statuses = ["pending", "diproses", "dikirim", "selesai", "dibatalkan"];
+  el.innerHTML = allOrders.map(o => {
+    let aksiCepat = "";
+    if (o.status === "pending" || o.status === "diproses") aksiCepat = `<button class="btn-kirim" data-kirim="${o.id}"><i class="fas fa-truck-fast"></i> Tandai Dikirim</button>`;
+    else if (o.status === "dikirim") aksiCepat = `<button class="btn-kirim selesai" data-selesai="${o.id}"><i class="fas fa-check"></i> Tandai Selesai</button>`;
+    const pay = o.payment || "cod";
+    const payInfo = PAY_INFO[pay] || PAY_INFO.cod;
+    const live = isCourierLive(o);
+    const showCourierBtn = (o.status === "diproses" || o.status === "dikirim");
+    const courierBtnClass = live ? "btn-courier active" : "btn-courier";
+    const courierBtnText = live ? "🔴 Kurir LIVE" : "Mode Kurir (Admin)";
+    const courierBtnIcon = live ? "fa-satellite-dish" : "fa-motorcycle";
+    const isCancelled = o.status === "dibatalkan";
+    const cancelledNote = isCancelled && o.cancelledBy === "customer" ? `<div class="adm-line" style="color:#B91C1C"><i class="fas fa-circle-xmark" style="color:#DC2626"></i><span><b>Dibatalkan oleh Pelanggan</b>${o.cancelledAt ? ` · ${timeAgo(o.cancelledAt)}` : ""}</span></div>` : "";
+    const courierNote = o.courierName ? `<div class="adm-line" style="color:#1D4ED8"><i class="fas fa-motorcycle"></i><span>Kurir: <b>${esc(o.courierName)}</b>${o.courierPhone ? ` · ${waPhoneHTML(o.courierPhone, o.courierName, o.id)}` : ""}</span></div>` : "";
+    const subsidiDoc = o.subsidiDocUrl ? `<div style="background:#EFF6FF;padding:9px 11px;border-radius:9px;border:1.5px solid #BFDBFE;margin-top:6px;display:flex;align-items:flex-start;gap:9px"><i class="fas fa-file-shield" style="font-size:14px;margin-top:1px;color:#2563EB"></i><div style="flex:1;min-width:0"><b style="font-size:11.5px;display:block;margin-bottom:4px;color:#1E40AF">📄 Dokumen Pendukung Subsidi</b><a href="${esc(o.subsidiDocUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;background:#fff;color:#2563EB;padding:5px 10px;border-radius:7px;text-decoration:none;font-size:10.5px;font-weight:800;border:1px solid #BFDBFE"><i class="fas fa-eye"></i> Lihat Dokumen</a></div></div>` : "";
+    return `<div class="adm-card ${live ? "is-courier-active" : ""} ${isCancelled ? "is-cancelled" : ""}"><div class="adm-card-head"><span class="order-id" style="font-size:10.5px;color:var(--text-mute);font-weight:700;">#${o.id.slice(0, 8).toUpperCase()} · ${timeAgo(o.createdAt)}</span><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${live ? '<span class="live-badge">LIVE</span>' : ''}<span class="badge ${o.status}">${o.status}</span></div></div><div class="adm-line"><i class="fas fa-user"></i><span><b>${esc(o.nama || o.namaPembeli || "-")}</b> · ${waPhoneHTML(o.telepon, o.nama || o.namaPembeli, o.id)}</span></div><div class="adm-line"><i class="fas fa-location-dot"></i><span>${esc(o.alamat || "-")}</span></div>${o.catatan ? `<div class="adm-line"><i class="fas fa-note-sticky"></i><span>${esc(o.catatan)}</span></div>` : ""}${courierNote}${cancelledNote}${subsidiDoc}<div class="adm-items">${(o.items || []).map(i => { const prod = allProducts.find(x => x.id === i.id); const isSub = !!prod?.subsidi; const isBundle = !!i.isBundle; return `<div class="adm-item-row"><img src="${esc(i.gambar || PLACEHOLDER)}" class="adm-item-img" onerror="this.src='${PLACEHOLDER}'"><span class="adm-item-name">${esc(i.nama)} × ${i.qty}${isSub ? ' <span style="display:inline-block;background:#DBEAFE;color:#1D4ED8;font-size:8.5px;font-weight:800;padding:1.5px 5px;border-radius:4px;margin-left:5px">SUBSIDI</span>' : ''}${isBundle ? ` <span style="display:inline-block;background:#FFEDD5;color:#C2410C;font-size:8.5px;font-weight:800;padding:1.5px 5px;border-radius:4px;margin-left:5px">BUNDEL ×${i.bundleQty}</span>` : ''}</span></div>`; }).join("")}</div><div class="adm-card-foot"><div><span class="adm-total">${rupiah(o.total)}</span>${(o.ongkir > 0 || o.subtotal != null) ? `<div style="font-size:9.5px;color:var(--text-soft);font-weight:600;margin-top:3px;line-height:1.4">Subtotal ${rupiah(o.subtotal != null ? o.subtotal : (o.total - (o.ongkir||0)))}${o.ongkir > 0 ? ` · Ongkir ${rupiah(o.ongkir)}` : ''}${o.ongkirFree ? ' · <b style="color:#059669">GRATIS</b>' : ''}</div>` : ''}</div><span class="pay-badge ${pay}"><i class="fas ${payInfo.icon}"></i> ${payInfo.label}</span></div><div class="adm-card-actions"><select class="status-select" data-order="${o.id}">${statuses.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>${aksiCepat}</div>${showCourierBtn ? `<div class="adm-card-actions"><button class="${courierBtnClass}" data-courier="${o.id}"><i class="fas ${courierBtnIcon}"></i> ${courierBtnText}</button><button class="btn-lokasi" data-lokasi="${o.id}"><i class="fas fa-map-marker-alt"></i> Set Manual</button><button class="btn-lokasi" data-map-order="${o.id}" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED);box-shadow:0 5px 12px rgba(124,58,237,.26)"><i class="fas fa-map-location-dot"></i> Lacak</button></div>` : `<div class="adm-card-actions"><button class="btn-lokasi" data-map-order="${o.id}" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED);box-shadow:0 5px 12px rgba(124,58,237,.26)"><i class="fas fa-map-location-dot"></i> Lacak Posisi</button></div>`}</div>`;
+  }).join("");
+}
+
+async function updateOrderStatus(id, status) {
+  try {
+    const order = allOrders.find(o => o.id === id);
+    if (status === "dibatalkan" && order && order.status !== "dibatalkan") {
+      for (const item of (order.items || [])) {
+        try {
+          const stockQty = (item.qty || 0) * (item.bundleQty || 1);
+          await updateDoc(doc(db, "products", item.id), { stok: increment(stockQty), terjual: increment(-stockQty) });
+        } catch (e) {}
+      }
+    }
+    const updateData = { status, updatedAt: serverTimestamp() };
+    if (status === "selesai" && order && order.status !== "selesai") {
+      updateData.completedAt = serverTimestamp();
+    }
+    if (status === "dibatalkan") {
+      updateData.cancelledAt = serverTimestamp();
+      updateData.cancelledBy = order?.cancelledBy || "admin";
+    }
+    await updateDoc(doc(db, "orders", id), updateData);
+    if (status !== "dikirim" && status !== "selesai") toast("Status pesanan → " + status, "ok");
+  } catch (err) { toast("Gagal memperbarui: " + err.message, "err"); }
+}
+
+/* ================= CUSTOMERS (dengan search) ================= */
+function listenCustomers() {
+  unsubCustomers = onSnapshot(collection(db, "users"), snap => {
+    allCustomers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAdminCustomers();
+  }, err => console.error(err));
+}
+
+function renderAdminCustomers() {
+  const el = $("#adminCustomerList");
+  if (!el) return;
+
+  const search = (adminCustomerSearch || "").trim().toLowerCase();
+
+  const sorted = allCustomers.slice().sort((a, b) => {
+    if (a.id === currentUser.uid) return -1;
+    if (b.id === currentUser.uid) return 1;
+    const roleOrder = { customer: 0, kurir: 1, admin: 2 };
+    return (roleOrder[a.role] ?? 3) - (roleOrder[b.role] ?? 3);
+  });
+
+  let list = sorted;
+  if (search) {
+    list = sorted.filter(u => {
+      const hay = [u.nama, u.email, u.telepon, u.alamat, u.role]
+        .filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(search);
+    });
+  }
+
+  if (!sorted.length) {
+    el.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i>Belum ada pengguna</div>`;
+    return;
+  }
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i>Tidak ada pengguna cocok dengan "${esc(adminCustomerSearch)}"</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(u => {
+    const isKurir = u.role === "kurir";
+    const isAdmin = u.role === "admin";
+    const isSelf = u.id === currentUser.uid;
+    const roleClass = `role-${u.role || "customer"}`;
+    const roleSelect = `<div class="cust-role-row"><label><i class="fas fa-user-shield" style="margin-right:4px"></i>Role</label><select class="role-select-mini ${roleClass}" data-user-role="${u.id}" data-user-name="${esc(u.nama || u.email || "")}" ${isSelf ? 'disabled title="Tidak bisa mengubah role sendiri"' : ''}><option value="customer" ${u.role === "customer" ? "selected" : ""}>🛒 Pelanggan</option><option value="kurir" ${u.role === "kurir" ? "selected" : ""}>🏍️ Kurir</option><option value="admin" ${u.role === "admin" ? "selected" : ""}>🛡️ Admin</option></select></div>`;
+    return `<div class="cust-card ${isSelf ? 'self-user' : ''}"><div class="cust-avatar ${isKurir ? "kurir" : ""}" style="${isAdmin ? 'background:#FEE2E2;color:#B91C1C' : ''}">${esc(initials(u.nama || u.email))}</div><div class="cust-info"><h4>${esc(u.nama || "-")}${isKurir ? `<span class="adm-kurir-tag"><i class="fas fa-motorcycle"></i>KURIR</span>` : ""}${isAdmin && !isSelf ? `<span class="adm-subsidi-tag" style="background:#FEE2E2;color:#B91C1C"><i class="fas fa-user-shield"></i>ADMIN</span>` : ""}</h4><p><i class="fas fa-envelope" style="color:${isKurir ? "#2563EB" : "var(--red)"};font-size:9px"></i> ${esc(u.email || "-")}</p><p><i class="fas fa-phone" style="color:${isKurir ? "#2563EB" : "var(--red)"};font-size:9px"></i> ${u.telepon ? waPhoneHTML(u.telepon, u.nama, null) : "-"}</p>${!isKurir && !isAdmin ? `<p><i class="fas fa-location-dot" style="color:var(--red);font-size:9px"></i> ${esc(u.alamat || "-")}</p>` : ""}${roleSelect}</div></div>`;
+  }).join("");
+}
+
+function getOrderDate(o) {
+  if (o && o.createdAt) { if (typeof o.createdAt.toDate === "function") return o.createdAt.toDate(); return new Date(o.createdAt); }
+  return new Date();
+}
+function dayKey(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function formatDayLabel(date) {
+  const now = new Date();
+  const d = new Date(date);
+  const startOf = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diffDays = Math.round((startOf(now) - startOf(d)) / 86400000);
+  if (diffDays === 0) return "Hari Ini";
+  if (diffDays === 1) return "Kemarin";
+  return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+function groupOrdersByDay(orders, maxDays = 5, maxPerDay = 5) {
+  const map = new Map();
+  orders.forEach(o => {
+    const d = getOrderDate(o);
+    const key = dayKey(d);
+    if (!map.has(key)) map.set(key, { date: d, orders: [] });
+    map.get(key).orders.push(o);
+  });
+  return Array.from(map.entries()).sort((a, b) => b[0].localeCompare(a[0])).slice(0, maxDays).map(([key, g]) => {
+    const sorted = g.orders.slice().sort((a, b) => {
+      const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+      const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+      return tb - ta;
+    });
+    return { key, date: g.date, totalCount: sorted.length, totalSum: sorted.reduce((s, o) => s + Number(o.total || 0), 0), orders: sorted.slice(0, maxPerDay), remaining: Math.max(0, sorted.length - maxPerDay) };
+  });
+}
+
+function renderStats() {
+  const pending = allOrders.filter(o => o.status === "pending").length;
+  const income = allOrders.filter(o => o.status === "selesai" && isAfterRevenueReset(o)).reduce((s, o) => s + Number(o.total || 0), 0);
+  const lowStock = allProducts.filter(p => Number(p.stok || 0) <= 5).length;
+  $("#statProduk").textContent = allProducts.length;
+  $("#statPending").textContent = pending;
+  $("#statPendapatan").textContent = rupiah(income);
+  $("#statStok").textContent = lowStock;
+  const groups = groupOrdersByDay(allOrders, 5, 5);
+  if (!groups.length) { $("#dashOrders").innerHTML = `<div class="empty-state" style="padding:26px 10px"><i class="fas fa-receipt"></i>Belum ada pesanan</div>`; return; }
+  $("#dashOrders").innerHTML = groups.map(g => `<div class="dash-day-group"><div class="dash-day-head"><span><i class="fas fa-calendar-day"></i> ${esc(formatDayLabel(g.date))}</span><span class="dash-day-meta">${g.totalCount} pesanan · ${rupiah(g.totalSum)}</span></div>${g.orders.map(o => `<div class="dash-order"><div class="dash-order-left"><strong>${esc(o.nama || o.namaPembeli || "-")}</strong><span>${timeAgo(o.createdAt)}</span></div><div class="dash-order-right"><span class="dash-total">${rupiah(o.total)}</span><span class="badge ${o.status}">${o.status}</span></div></div>`).join("")}${g.remaining > 0 ? `<div class="dash-day-more">+${g.remaining} pesanan lainnya</div>` : ""}</div>`).join("");
+}
+
+/* ================= TRAFFIC ================= */
+function listenTraffic() {
+  if (unsubTraffic) return;
+  unsubTraffic = onSnapshot(doc(db, "analytics", "traffic"), snap => {
+    if (snap.exists()) {
+      const d = snap.data();
+      trafficStats = { totalVisits: Number(d.totalVisits) || 0, dailyVisits: d.dailyVisits || {}, lastVisitAt: d.lastVisitAt || null };
+    } else { trafficStats = { totalVisits: 0, dailyVisits: {}, lastVisitAt: null }; }
+    renderTrafficStats();
+  }, err => { console.warn("traffic listener error:", err); renderTrafficStats(); });
+  unsubAnalyticsUsers = onSnapshot(collection(db, "analytics_users"), snap => {
+    trafficUniqueCount = snap.size;
+    renderTrafficStats();
+  }, err => console.warn("analytics users listener error:", err));
+}
+function renderTrafficStats() {
+  const elTotal = document.getElementById("statTotalVisits");
+  if (!elTotal) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const todayVisits = Number(trafficStats.dailyVisits?.[today]) || 0;
+  let weekVisits = 0;
+  const todayDate = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(todayDate);
+    d.setDate(d.getDate() - i);
+    const k = d.toISOString().slice(0, 10);
+    weekVisits += Number(trafficStats.dailyVisits?.[k]) || 0;
+  }
+  elTotal.textContent = (trafficStats.totalVisits || 0).toLocaleString("id-ID");
+  document.getElementById("statTodayVisits").textContent = todayVisits.toLocaleString("id-ID");
+  document.getElementById("statUniqueUsers").textContent = (trafficUniqueCount || 0).toLocaleString("id-ID");
+  document.getElementById("statWeekVisits").textContent = weekVisits.toLocaleString("id-ID");
+  const chartEl = document.getElementById("trafficChart");
+  if (chartEl) {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(todayDate);
+      d.setDate(d.getDate() - i);
+      const k = d.toISOString().slice(0, 10);
+      days.push({ key: k, label: d.toLocaleDateString("id-ID", { weekday: "short" }), count: Number(trafficStats.dailyVisits?.[k]) || 0 });
+    }
+    const maxCount = Math.max(1, ...days.map(d => d.count));
+    chartEl.innerHTML = `
+      <div style="background:rgba(255,255,255,.85);border:1.5px solid #DDD6FE;border-radius:12px;padding:14px 16px;backdrop-filter:blur(6px);position:relative;z-index:1">
+        <div style="font-size:10.5px;font-weight:800;color:#6D28D9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-calendar-week"></i> Aktivitas 7 Hari Terakhir</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:80px">
+          ${days.map(d => {
+            const h = Math.max(4, Math.round((d.count / maxCount) * 70));
+            const isToday = d.key === today;
+            return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0"><span style="font-size:10px;font-weight:800;color:${isToday ? '#6D28D9' : '#71717A'};line-height:1">${d.count}</span><div style="width:100%;max-width:30px;height:${h}px;background:${isToday ? 'linear-gradient(180deg,#8B5CF6,#6D28D9)' : 'linear-gradient(180deg,#C4B5FD,#A78BFA)'};border-radius:5px 5px 2px 2px;box-shadow:0 2px 6px rgba(139,92,246,${isToday ? '.4' : '.2'})"></div><span style="font-size:9px;font-weight:700;color:${isToday ? '#6D28D9' : '#A1A1AA'};text-transform:uppercase;line-height:1">${d.label}</span></div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+}
+
+/* ================= PAYMENT SETTINGS ================= */
+function listenPaymentSettings() {
+  if (unsubSettings) return;
+  unsubSettings = onSnapshot(doc(db, "settings", "payment"), snap => {
+    if (snap.exists()) {
+      const d = snap.data();
+      const em = d.enabledMethods || {};
+      const enabledMethods = { cod: em.cod !== false, qris: em.qris !== false, dana: em.dana !== false, gopay: em.gopay !== false };
+      if (!enabledMethods.cod && !enabledMethods.qris && !enabledMethods.dana && !enabledMethods.gopay) {
+        enabledMethods.cod = enabledMethods.qris = enabledMethods.dana = enabledMethods.gopay = true;
+      }
+      paymentSettings = {
+        qrisImageUrl: d.qrisImageUrl || "", qrisNmid: d.qrisNmid || "",
+        danaNumber: d.danaNumber || "", danaName: d.danaName || "Kopdesku Merah Putih",
+        gopayNumber: d.gopayNumber || "", gopayName: d.gopayName || "Kopdesku Merah Putih",
+        enabledMethods
+      };
+    }
+    if ($("#aviewPengaturan")?.classList.contains("active")) fillSettingsForm();
+  }, err => console.warn("settings listener:", err));
+}
+function fillSettingsForm() {
+  const elNmid = document.getElementById("setQrisNmid");
+  if (!elNmid) return;
+  elNmid.value = paymentSettings.qrisNmid || "";
+  document.getElementById("setDanaNumber").value = paymentSettings.danaNumber || "";
+  document.getElementById("setDanaName").value = paymentSettings.danaName || "Kopdesku Merah Putih";
+  document.getElementById("setGopayNumber").value = paymentSettings.gopayNumber || "";
+  document.getElementById("setGopayName").value = paymentSettings.gopayName || "Kopdesku Merah Putih";
+  const urlInp = document.getElementById("qrisUrlInput");
+  if (urlInp) urlInp.value = "";
+  currentQrisImage = paymentSettings.qrisImageUrl || "";
+  const preview = document.getElementById("qrisPreviewImg");
+  if (preview) { preview.src = paymentSettings.qrisImageUrl || "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=KOPDESKU-MERAH-PUTIH-QRIS"; preview.style.opacity = "1"; }
+  const meta = document.getElementById("qrisPreviewMeta");
+  if (meta) meta.textContent = paymentSettings.qrisImageUrl ? "Menggunakan gambar QRIS kustom" : "Menggunakan QR otomatis (default)";
+  const em = paymentSettings.enabledMethods || {};
+  const setToggle = (id, rowPay, val) => {
+    const cb = document.getElementById(id);
+    if (cb) cb.checked = val !== false;
+    const row = document.querySelector(`[data-pay-row="${rowPay}"]`);
+    if (row) row.classList.toggle("off", val === false);
+  };
+  setToggle("togglePayCod",   "cod",   em.cod);
+  setToggle("togglePayQris",  "qris",  em.qris);
+  setToggle("togglePayDana",  "dana",  em.dana);
+  setToggle("togglePayGopay", "gopay", em.gopay);
+}
+async function savePaymentSettings() {
+  const btn = $("#btnSaveSettings");
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    const enabledMethods = {
+      cod:   !!$("#togglePayCod").checked,
+      qris:  !!$("#togglePayQris").checked,
+      dana:  !!$("#togglePayDana").checked,
+      gopay: !!$("#togglePayGopay").checked
+    };
+    if (!enabledMethods.cod && !enabledMethods.qris && !enabledMethods.dana && !enabledMethods.gopay) {
+      toast("Minimal satu metode pembayaran harus aktif", "err");
+      return;
+    }
+    const data = {
+      qrisImageUrl: currentQrisImage || "",
+      qrisNmid: $("#setQrisNmid").value.trim(),
+      danaNumber: $("#setDanaNumber").value.trim(),
+      danaName: $("#setDanaName").value.trim() || "Kopdesku Merah Putih",
+      gopayNumber: $("#setGopayNumber").value.trim(),
+      gopayName: $("#setGopayName").value.trim() || "Kopdesku Merah Putih",
+      enabledMethods,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.uid
+    };
+    await setDoc(doc(db, "settings", "payment"), data, { merge: true });
+    toast("Pengaturan pembayaran tersimpan ✓", "ok");
+  } catch (err) { toast("Gagal menyimpan: " + err.message, "err"); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-floppy-disk"></i> Simpan Pengaturan'; }
+}
+
+/* ================= ONGKIR SETTINGS ================= */
+function listenOngkirSettings() {
+  if (unsubOngkirSettings) return;
+  unsubOngkirSettings = onSnapshot(doc(db, "settings", "ongkir"), snap => {
+    if (snap.exists()) {
+      const d = snap.data();
+      ongkirSettings = {
+        enabled: d.enabled !== false,
+        baseFare: Number(d.baseFare) || 0,
+        perKmRate: Number(d.perKmRate) || 0,
+        maxDistance: Number(d.maxDistance) || 0,
+        freeShippingMin: Number(d.freeShippingMin) || 0,
+        rounding: Number(d.rounding) || 0
+      };
+    }
+    if ($("#aviewPengaturan")?.classList.contains("active")) fillOngkirForm();
+  }, err => console.warn("ongkir listener:", err));
+}
+function fillOngkirForm() {
+  const el = document.getElementById("setOngkirBaseFare");
+  if (!el) return;
+  document.getElementById("setOngkirEnabled").checked = !!ongkirSettings.enabled;
+  document.getElementById("setOngkirBaseFare").value = ongkirSettings.baseFare;
+  document.getElementById("setOngkirPerKm").value = ongkirSettings.perKmRate;
+  document.getElementById("setOngkirMaxDistance").value = ongkirSettings.maxDistance;
+  document.getElementById("setOngkirFreeMin").value = ongkirSettings.freeShippingMin;
+  document.getElementById("setOngkirRounding").value = ongkirSettings.rounding;
+}
+async function saveOngkirSettings() {
+  const btn = $("#btnSaveOngkir");
+  if (!btn) return;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    const data = {
+      enabled: !!$("#setOngkirEnabled").checked,
+      baseFare: Math.max(0, Number($("#setOngkirBaseFare").value) || 0),
+      perKmRate: Math.max(0, Number($("#setOngkirPerKm").value) || 0),
+      maxDistance: Math.max(0, Number($("#setOngkirMaxDistance").value) || 0),
+      freeShippingMin: Math.max(0, Number($("#setOngkirFreeMin").value) || 0),
+      rounding: Math.max(0, Number($("#setOngkirRounding").value) || 0),
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.uid
+    };
+    await setDoc(doc(db, "settings", "ongkir"), data, { merge: true });
+    toast("Pengaturan ongkir tersimpan ✓", "ok");
+  } catch (err) { toast("Gagal menyimpan: " + err.message, "err"); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-floppy-disk"></i> Simpan Pengaturan Ongkir'; }
+}
+
+/* ================= PROMO CARDS ================= */
+function detectGradientKey(gradient) {
+  for (const k in PROMO_GRADIENTS) if (PROMO_GRADIENTS[k] === gradient) return k;
+  return 'red';
+}
+function buildGradientOptions(selectedGradient) {
+  const key = detectGradientKey(selectedGradient);
+  return Object.keys(PROMO_GRADIENTS).map(k =>
+    `<option value="${k}" ${k === key ? 'selected' : ''}>${PROMO_GRADIENT_LABELS[k] || k}</option>`
+  ).join('');
+}
+function buildTargetOptions(selected, categories) {
+  const opts = [
+    { v:'promo', l:'🔥 Halaman Promo' },
+    { v:'umkm',  l:'🏪 Halaman UMKM' },
+    { v:'home',  l:'🏠 Beranda (Semua Produk)' }
+  ];
+  (categories || []).forEach(c => opts.push({ v:'home:'+c, l:'📦 Kategori: '+c }));
+  if (selected && !opts.find(o => o.v === selected)) opts.push({ v:selected, l:'📍 '+selected });
+  return opts.map(o => `<option value="${esc(o.v)}" ${o.v === selected ? 'selected' : ''}>${esc(o.l)}</option>`).join('');
+}
+function listenPromoCards() {
+  if (unsubPromoCards) return;
+  unsubPromoCards = onSnapshot(doc(db, "settings", "promoCards"), snap => {
+    if (snap.exists()) {
+      const d = snap.data();
+      if (Array.isArray(d.cards) && d.cards.length === 3) {
+        promoCards = d.cards.map((c, i) => ({ ...DEFAULT_PROMO_CARDS[i], ...c }));
+      } else { promoCards = DEFAULT_PROMO_CARDS.slice(); }
+    } else { promoCards = DEFAULT_PROMO_CARDS.slice(); }
+    if ($("#aviewPengaturan")?.classList.contains("active")) fillPromoCardsForm();
+  }, err => { console.warn("promo cards listener:", err); promoCards = DEFAULT_PROMO_CARDS.slice(); });
+}
+function fillPromoCardsForm() {
+  const container = document.getElementById("promoCardsAdminList");
+  if (!container) return;
+  const cards = (promoCards && promoCards.length === 3) ? promoCards : DEFAULT_PROMO_CARDS;
+  const cats = [...new Set(allProducts.map(p => p.kategori).filter(Boolean))];
+  container.innerHTML = cards.map((c, i) => `
+    <div class="promo-card-editor" data-card-idx="${i}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="font-size:12.5px;color:var(--text)"><i class="fas fa-image" style="color:var(--promo);margin-right:4px"></i> Kartu #${i + 1}</strong>
+        <span style="font-size:9.5px;color:var(--text-mute);background:#fff;padding:2px 8px;border-radius:6px;border:1px solid var(--border)">Preview</span>
+      </div>
+      <div class="pc-preview" style="background:${esc(c.bgGradient)}">
+        <div class="pc-prev-tag"><i class="fas ${esc(c.tagIcon || 'fa-fire')}"></i> <span class="prev-tag-text">${esc(c.tag)}</span></div>
+        <div class="pc-prev-title">${esc(c.title)}</div>
+        <div class="pc-prev-desc">${esc(c.desc)}</div>
+        <span class="pc-prev-btn"><i class="fas ${esc(c.buttonIcon || 'fa-shopping-cart')}"></i> ${esc(c.buttonText)}</span>
+      </div>
+      <div class="form-row"><label>Label Tag</label><div class="input-group"><i class="fas fa-tag"></i><input type="text" class="pc-tag" value="${esc(c.tag)}" placeholder="PROMO SPESIAL"></div></div>
+      <div class="form-row"><label>Ikon Tag</label><div class="input-group"><i class="fas fa-icons"></i><select class="pc-tag-icon">${PROMO_TAG_ICONS.map(o => `<option value="${o.v}" ${o.v === c.tagIcon ? 'selected' : ''}>${o.l}</option>`).join('')}</select></div></div>
+      <div class="form-row"><label>Judul Kartu</label><div class="input-group"><i class="fas fa-heading"></i><input type="text" class="pc-title" value="${esc(c.title)}" placeholder="Diskon Spesial..."></div></div>
+      <div class="form-row"><label>Isi / Deskripsi</label><div class="input-group auto-height"><i class="fas fa-align-left"></i><textarea class="pc-desc" rows="2" placeholder="Waktu terbatas...">${esc(c.desc)}</textarea></div></div>
+      <div class="form-row"><label>Teks Tombol</label><div class="input-group"><i class="fas fa-hand-pointer"></i><input type="text" class="pc-btn-text" value="${esc(c.buttonText)}" placeholder="Mulai Belanja"></div></div>
+      <div class="form-row"><label>Ikon Tombol</label><div class="input-group"><i class="fas fa-icons"></i><select class="pc-btn-icon">${PROMO_BTN_ICONS.map(o => `<option value="${o.v}" ${o.v === c.buttonIcon ? 'selected' : ''}>${o.l}</option>`).join('')}</select></div></div>
+      <div class="form-row"><label>Tombol Mengarah Ke</label><div class="input-group"><i class="fas fa-arrow-right"></i><select class="pc-btn-target">${buildTargetOptions(c.buttonTarget, cats)}</select></div><div class="hint-small" style="margin-top:3px">Pilih kategori produk yang akan ditampilkan.</div></div>
+      <div class="form-row"><label>Warna Kartu (Gradient)</label><div class="input-group"><i class="fas fa-palette"></i><select class="pc-gradient">${buildGradientOptions(c.bgGradient)}</select></div></div>
+      <div class="form-row"><label>Foto Kartu</label>
+        <div style="display:flex;gap:9px;align-items:flex-start">
+          <img class="pc-image-preview" src="${esc(c.imageUrl || PLACEHOLDER)}" onerror="this.src='${PLACEHOLDER}'" alt="Preview" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1.5px solid var(--border);flex-shrink:0;background:#fff">
+          <div style="flex:1;min-width:0">
+            <button type="button" class="btn-sm pc-upload-btn" style="width:100%;justify-content:center;padding:8px 10px;font-size:11px"><i class="fas fa-cloud-arrow-up"></i> Upload Cloudinary</button>
+            <input type="text" class="pc-image-url" value="${esc(c.imageUrl || '')}" placeholder="Atau URL foto manual" style="width:100%;margin-top:6px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:11px;outline:none;font-family:inherit;background:#fff;color:var(--text)">
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  container.querySelectorAll('.pc-upload-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const editor = btn.closest('.promo-card-editor');
+      openCloudinaryWidget((url) => {
+        editor.querySelector('.pc-image-url').value = url;
+        editor.querySelector('.pc-image-preview').src = url;
+        toast('Foto kartu berhasil diupload ✓', 'ok');
+      });
+    });
+  });
+  container.querySelectorAll('.pc-image-url').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const editor = inp.closest('.promo-card-editor');
+      editor.querySelector('.pc-image-preview').src = inp.value.trim() || PLACEHOLDER;
+    });
+  });
+  container.querySelectorAll('.promo-card-editor').forEach(editor => {
+    const refresh = () => updateCardPreview(editor);
+    editor.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', refresh);
+      el.addEventListener('change', refresh);
+    });
+  });
+}
+function updateCardPreview(editor) {
+  if (!editor) return;
+  const tag = editor.querySelector('.pc-tag').value || 'PROMO';
+  const tagIcon = editor.querySelector('.pc-tag-icon').value || 'fa-fire';
+  const title = editor.querySelector('.pc-title').value || 'Judul Kartu';
+  const desc = editor.querySelector('.pc-desc').value || 'Deskripsi...';
+  const btnText = editor.querySelector('.pc-btn-text').value || 'Tombol';
+  const btnIcon = editor.querySelector('.pc-btn-icon').value || 'fa-shopping-cart';
+  const gradKey = editor.querySelector('.pc-gradient').value;
+  const gradient = PROMO_GRADIENTS[gradKey] || PROMO_GRADIENTS.red;
+  const prev = editor.querySelector('.pc-preview');
+  prev.style.background = gradient;
+  prev.querySelector('.pc-prev-tag').innerHTML = `<i class="fas ${esc(tagIcon)}"></i> <span class="prev-tag-text">${esc(tag)}</span>`;
+  prev.querySelector('.pc-prev-title').textContent = title;
+  prev.querySelector('.pc-prev-desc').textContent = desc;
+  prev.querySelector('.pc-prev-btn').innerHTML = `<i class="fas ${esc(btnIcon)}"></i> ${esc(btnText)}`;
+}
+async function savePromoCards() {
+  const container = document.getElementById("promoCardsAdminList");
+  if (!container) return;
+  const cards = [];
+  const editors = container.querySelectorAll('.promo-card-editor');
+  for (const ed of editors) {
+    const gradKey = ed.querySelector('.pc-gradient').value;
+    cards.push({
+      tag: ed.querySelector('.pc-tag').value.trim(),
+      tagIcon: ed.querySelector('.pc-tag-icon').value,
+      title: ed.querySelector('.pc-title').value.trim(),
+      desc: ed.querySelector('.pc-desc').value.trim(),
+      buttonText: ed.querySelector('.pc-btn-text').value.trim(),
+      buttonIcon: ed.querySelector('.pc-btn-icon').value,
+      buttonTarget: ed.querySelector('.pc-btn-target').value,
+      imageUrl: ed.querySelector('.pc-image-url').value.trim(),
+      bgGradient: PROMO_GRADIENTS[gradKey] || PROMO_GRADIENTS.red
+    });
+  }
+  for (let i = 0; i < cards.length; i++) {
+    const c = cards[i];
+    if (!c.tag || !c.title || !c.desc || !c.buttonText) return toast(`Kartu #${i+1} belum lengkap`, "err");
+    if (!c.imageUrl) return toast(`Kartu #${i+1} belum ada foto`, "err");
+    if (!c.buttonTarget) return toast(`Kartu #${i+1} target tombol belum dipilih`, "err");
+  }
+  if (cards.length !== 3) return toast("Harus 3 kartu promo", "err");
+  const btn = document.getElementById("btnSavePromoCards");
+  const old = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+  try {
+    await setDoc(doc(db, "settings", "promoCards"), { cards, updatedAt: serverTimestamp(), updatedBy: currentUser.uid }, { merge: true });
+    promoCards = cards;
+    toast("Kartu promo berhasil disimpan ✓", "ok");
+  } catch (err) { toast("Gagal menyimpan: " + err.message, "err"); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+/* ================= COURIER MODE (ADMIN) ================= */
+function updateCourierUI(coords, accuracy, active) {
+  const dot = $("#courierStatusDot");
+  const txt = $("#courierStatusText");
+  const coordsTxt = $("#courierCoordsText");
+  const accTxt = $("#courierAccuracyText");
+  const btn = $("#btnToggleBroadcast");
+  if (active) {
+    dot.classList.add("active");
+    txt.textContent = "🟢 LIVE · Aktif";
+    txt.style.color = "#059669";
+    btn.innerHTML = '<i class="fas fa-stop"></i> Berhenti Bagikan';
+    btn.classList.add("running");
+  } else {
+    dot.classList.remove("active");
+    txt.textContent = "Tidak Aktif";
+    txt.style.color = "";
+    btn.innerHTML = '<i class="fas fa-play"></i> Mulai Bagikan Lokasi';
+    btn.classList.remove("running");
+  }
+  if (coords) coordsTxt.textContent = `${coords[0].toFixed(5)}, ${coords[1].toFixed(5)}`;
+  else coordsTxt.textContent = "-";
+  if (accuracy != null && !isNaN(accuracy)) {
+    accTxt.textContent = `±${Math.round(accuracy)} m`;
+    if (accuracy < 20) accTxt.style.color = "#059669";
+    else if (accuracy < 50) accTxt.style.color = "#D97706";
+    else accTxt.style.color = "#DC2626";
+  } else { accTxt.textContent = "-"; accTxt.style.color = ""; }
+  if (active) btn.disabled = false;
+}
+async function openCourierMode(orderId) {
+  courierOrderId = orderId;
+  const order = allOrders.find(o => o.id === orderId);
+  if (!order) return;
+  $("#courierOverlay").classList.add("show");
+  updateCourierUI(null, null, false);
+  if (courierWatchId != null && order.courierActive) {
+    updateCourierUI(order.currentLat != null ? [Number(order.currentLat), Number(order.currentLng)] : null, order.accuracy ?? null, true);
+    $("#courierLastUpdateText").textContent = timeAgoShort(order.locationUpdatedAt);
+  } else { $("#courierLastUpdateText").textContent = "-"; }
+  setTimeout(() => {
+    if (courierMapInstance) { courierMapInstance.remove(); courierMapInstance = null; }
+    const dest = getDestination(order);
+    const cur = (order.currentLat != null && order.currentLng != null) ? [Number(order.currentLat), Number(order.currentLng)] : [KOPERASI_LAT, KOPERASI_LNG];
+    courierMapInstance = L.map('courierMap').setView(cur, 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(courierMapInstance);
+    L.marker([KOPERASI_LAT, KOPERASI_LNG], { icon: L.divIcon({ html:'<div class="map-marker koperasi"><i class="fas fa-store"></i></div>', className:'custom-map-marker', iconSize:[32,32], iconAnchor:[16,32] }) }).addTo(courierMapInstance);
+    L.marker(dest, { icon: L.divIcon({ html:'<div class="map-marker dest"><i class="fas fa-location-dot"></i></div>', className:'custom-map-marker', iconSize:[32,32], iconAnchor:[16,32] }) }).addTo(courierMapInstance);
+    courierMarker = L.marker(cur, { icon: L.divIcon({ html:'<div class="map-marker courier"><i class="fas fa-motorcycle"></i></div>', className:'custom-map-marker', iconSize:[44,44], iconAnchor:[22,44] }) }).addTo(courierMapInstance);
+    courierAccuracyCircle = L.circle(cur, { radius: 20, color: '#3B82F6', fillColor: '#3B82F6', fillOpacity: 0.15, weight: 2 }).addTo(courierMapInstance);
+    setTimeout(() => courierMapInstance && courierMapInstance.invalidateSize(), 250);
+  }, 150);
+}
+function startCourierBroadcast() {
+  if (!courierOrderId) return;
+  if (!navigator.geolocation) { toast("Browser tidak mendukung GPS", "err"); return; }
+  const btn = $("#btnToggleBroadcast");
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghubungkan GPS...';
+  courierFirstFix = true; courierLastPos = null; courierLastWrite = 0;
+  updateDoc(doc(db, "orders", courierOrderId), { courierActive: true, locationUpdatedAt: serverTimestamp() }).then(() => { courierLastWrite = Date.now(); }).catch(e => console.warn(e));
+  courierWatchId = navigator.geolocation.watchPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude, lng = pos.coords.longitude, acc = pos.coords.accuracy;
+      if (courierMarker && courierMapInstance) {
+        const newPos = [lat, lng];
+        courierMarker.setLatLng(newPos);
+        if (courierAccuracyCircle) courierAccuracyCircle.setLatLng(newPos).setRadius(Math.max(10, acc));
+        if (courierFirstFix) { courierMapInstance.setView(newPos, 16); courierFirstFix = false; }
+      }
+      updateCourierUI([lat, lng], acc, true);
+      $("#courierLastUpdateText").textContent = "baru saja";
+      const now = Date.now();
+      const moved = courierLastPos ? haversineDistance(courierLastPos, [lat, lng]) : 99999;
+      if (now - courierLastWrite > COURIER_WRITE_INTERVAL_MS || moved > COURIER_WRITE_DISTANCE_M) {
+        courierLastWrite = now; courierLastPos = [lat, lng];
+        try { await updateDoc(doc(db, "orders", courierOrderId), { currentLat: lat, currentLng: lng, accuracy: acc, courierActive: true, locationUpdatedAt: serverTimestamp() }); } catch (e) {}
+      }
+      btn.disabled = false;
+    },
+    (err) => { toast("GPS error", "err"); stopCourierBroadcast(true); },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 3000 }
+  );
+  toast("🛰️ Broadcast GPS aktif", "ok");
+}
+async function stopCourierBroadcast(silent = false) {
+  if (courierWatchId != null) { navigator.geolocation.clearWatch(courierWatchId); courierWatchId = null; }
+  courierFirstFix = true;
+  if (courierOrderId) {
+    try { await updateDoc(doc(db, "orders", courierOrderId), { courierActive: false, locationUpdatedAt: serverTimestamp() }); } catch (e) {}
+  }
+  courierLastPos = null; courierLastWrite = 0;
+  updateCourierUI(null, null, false);
+  $("#courierLastUpdateText").textContent = "-";
+  if (!silent) toast("⏸ Broadcast GPS dihentikan");
+}
+function closeCourierMode() {
+  const wasActive = courierWatchId != null;
+  if (wasActive) {
+    if (!confirm("Broadcast GPS aktif. Hentikan dan tutup Mode Kurir?")) return;
+    stopCourierBroadcast();
+  }
+  courierOrderId = null;
+  $("#courierOverlay").classList.remove("show");
+  if (courierMapInstance) { courierMapInstance.remove(); courierMapInstance = null; }
+  courierMarker = null; courierAccuracyCircle = null;
+}
+
+/* ================= EVENT BINDINGS ================= */
+$("#courierClose")?.addEventListener("click", closeCourierMode);
+$("#courierOverlay")?.addEventListener("click", e => { if (e.target === $("#courierOverlay")) closeCourierMode(); });
+$("#btnToggleBroadcast")?.addEventListener("click", () => { if (courierWatchId != null) stopCourierBroadcast(); else startCourierBroadcast(); });
+$("#mapClose")?.addEventListener("click", () => {
+  currentTrackOrderId = null;
+  $("#mapOverlay").classList.remove("show");
+  if (trackingMapInstance) { trackingMapInstance.remove(); trackingMapInstance = null; }
+  packageMarkerRef = null; trackingRouteCoords = null; stopLiveTimer();
 });
-paint();
+$("#pickerClose")?.addEventListener("click", () => { currentPickerOrderId = null; $("#pickerOverlay").classList.remove("show"); if (pickerMapInstance) { pickerMapInstance.remove(); pickerMapInstance = null; } });
+$("#btnSaveLokasi")?.addEventListener("click", savePickerLocation);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") $$(".overlay").forEach(o => o.classList.remove("show"));
+});
+
+promoCards = DEFAULT_PROMO_CARDS.slice();
 </script>
 </body>
 </html>
