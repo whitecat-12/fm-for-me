@@ -724,7 +724,6 @@ h2.sec .btn.sm i{font-size:.64rem}
   <div class="locc">
     <div class="mapbox" id="mapbox"></div>
     <p class="maddr"><i class="fa-solid fa-location-dot"></i> <span id="ma"></span></p>
-    <p class="mnote" id="mn">Titik di peta OpenStreetMap berupa perkiraan. Untuk lokasi tepat, buka lewat Google Maps.</p>
     <div class="locb">
       <a class="btn fill" id="gm" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Buka di Google Maps</a>
     </div>
@@ -766,18 +765,18 @@ const DEFAULT_HERO="https://images.unsplash.com/photo-1490481651871-ab68de25d43d
 
 /* Nomor WhatsApp toko — dipakai bila settings.wa kosong */
 const DEFAULT_WA="6281116636893";
-/* ---- Lokasi toko ---- */
-const GMAPS_URL="https://maps.app.goo.gl/f951ppGZQBCWvQjn9",STORE_LAT=null,STORE_LNG=null; /* isi STORE_LAT/LNG jika ingin titik peta tepat */
+/* ---- Lokasi toko (peta OpenStreetMap) ---- */
+const GMAPS_URL="https://maps.app.goo.gl/f951ppGZQBCWvQjn9",STORE_LAT=null,STORE_LNG=null; /* isi STORE_LAT/LNG untuk titik OpenStreetMap yang tepat */
 const STORE_ADDR="Ruko Portobello, Jl. Taman Palem Raya No.5 Blok M, Wanakerta, Kec. Sindang Jaya, Kabupaten Tangerang, Banten 15560";
-const GEO_Q=["Ruko Portobello Talaga Bestari Sindang Jaya Tangerang","Talaga Bestari Sindang Jaya Tangerang","Wanakerta Sindang Jaya Tangerang"];
+const GEO_Q=["Ruko Portobello, Taman Palem Raya, Wanakerta, Sindang Jaya, Tangerang","Jalan Taman Palem Raya, Wanakerta, Sindang Jaya, Tangerang","Wanakerta, Sindang Jaya, Tangerang"];
 async function storeCoord(){
-  if(typeof STORE_LAT==="number"&&typeof STORE_LNG==="number")return{lat:STORE_LAT,lng:STORE_LNG,exact:true};
-  try{const c=JSON.parse(localStorage.getItem("to_geo")||"null");if(c&&c.lat)return c}catch(e){}
-  for(let i=0;i<GEO_Q.length;i++){
+  if(typeof STORE_LAT==="number"&&typeof STORE_LNG==="number")return{lat:STORE_LAT,lng:STORE_LNG};
+  try{const c=JSON.parse(localStorage.getItem("to_geo2")||"null");if(c&&c.lat)return c}catch(e){}
+  for(const q of GEO_Q){
     try{
-      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q="+encodeURIComponent(GEO_Q[i]));
+      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q="+encodeURIComponent(q));
       const j=await r.json();
-      if(j&&j[0]){const c={lat:+j[0].lat,lng:+j[0].lon,exact:i===0};try{localStorage.setItem("to_geo",JSON.stringify(c))}catch(e){}return c}
+      if(j&&j[0]){const c={lat:+j[0].lat,lng:+j[0].lon};try{localStorage.setItem("to_geo2",JSON.stringify(c))}catch(e){}return c}
     }catch(e){}
   }
   return null;
@@ -785,14 +784,12 @@ async function storeCoord(){
 async function initMap(){
   $("#gm").href=GMAPS_URL;$("#ma").textContent=STORE_ADDR;
   $("#mapbox").innerHTML=`<div class="mapph"><i class="fa-solid fa-map-location-dot"></i><p>Memuat peta...</p></div>`;
-  const c=await storeCoord();
-  if(!c){
-    $("#mapbox").innerHTML=`<div class="mapph"><i class="fa-solid fa-map-location-dot"></i><p>Klik tombol Google Maps untuk melihat lokasi toko.</p></div>`;
-    return;
-  }
-  const d=.004,bb=[c.lng-d,c.lat-d*.6,c.lng+d,c.lat+d*.6].join("%2C");
-  $("#mapbox").innerHTML=`<iframe title="Peta lokasi toko" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${bb}&layer=mapnik&marker=${c.lat}%2C${c.lng}"></iframe>`;
-  if(!c.exact)$("#mn").style.display="block";
+  const c=await storeCoord();let src;
+  if(c){
+    const d=.003,bb=[c.lng-d,c.lat-d*.6,c.lng+d,c.lat+d*.6].join("%2C");
+    src=`https://www.openstreetmap.org/export/embed.html?bbox=${bb}&layer=mapnik&marker=${c.lat}%2C${c.lng}`;
+  }else src="https://www.google.com/maps?output=embed&z=17&q="+encodeURIComponent("FOR ME ONLINE, "+STORE_ADDR);
+  $("#mapbox").innerHTML=`<iframe title="Peta lokasi toko" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="${src}"></iframe>`;
 }
 
 const $=s=>document.querySelector(s),rp=n=>"Rp"+(+n||0).toLocaleString("id-ID");
