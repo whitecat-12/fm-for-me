@@ -10,23 +10,24 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{
-  --bg:#fffafc;
+  --bg:#fff9fa;
   --fg:#2b1724;
   --fg2:#4a2a3d;
   --mut:#9a7d8c;
-  --pri:#ff4d94;
-  --pri2:#d92b74;
-  --pri-soft:#ffe4ef;
-  --pri-glow:rgba(255,77,148,.28);
+  --pri:#f28ba8;
+  --pri2:#d4567d;
+  --pri-soft:#ffe0e6;
+  --brand:#FFC0CB;
+  --pri-glow:rgba(242,139,168,.32);
   --card:#fff;
-  --card2:#fff4f9;
-  --bd:#f7dce8;
-  --bd2:#fbeef4;
+  --card2:#fff5f7;
+  --bd:#fadce3;
+  --bd2:#fdeef1;
   --ok:#16a34a;
   --shadow-sm:0 1px 2px rgba(58,31,45,.06);
-  --shadow-md:0 4px 14px rgba(255,77,148,.10),0 1px 4px rgba(58,31,45,.05);
-  --shadow-lg:0 12px 32px rgba(255,77,148,.14),0 4px 12px rgba(58,31,45,.05);
-  --shadow-xl:0 20px 50px rgba(255,77,148,.18),0 8px 20px rgba(58,31,45,.06);
+  --shadow-md:0 4px 14px rgba(242,139,168,.10),0 1px 4px rgba(58,31,45,.05);
+  --shadow-lg:0 12px 32px rgba(242,139,168,.14),0 4px 12px rgba(58,31,45,.05);
+  --shadow-xl:0 20px 50px rgba(242,139,168,.18),0 8px 20px rgba(58,31,45,.06);
   --r-sm:8px;
   --r-md:12px;
   --r-lg:16px;
@@ -37,7 +38,7 @@ html{scroll-behavior:smooth}
 body{
   font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
   background:
-    radial-gradient(ellipse 80% 45% at 50% -10%, #ffe4ef 0%, transparent 60%),
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255,192,203,.55) 0%, transparent 60%),
     var(--bg);
   background-attachment:fixed;
   color:var(--fg);
@@ -54,7 +55,7 @@ img{display:block;max-width:100%}
 /* ============ HEADER ============ */
 header{
   position:sticky;top:0;z-index:20;
-  background:rgba(255,250,252,.85);
+  background:rgba(255,249,250,.85);
   backdrop-filter:saturate(180%) blur(14px);
   -webkit-backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--bd2);
@@ -95,7 +96,7 @@ nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;bo
   isolation:isolate;
   background:
     radial-gradient(circle at 15% 20%, #ff85b8 0%, transparent 45%),
-    linear-gradient(135deg, #ff5ba3 0%, #ff4d94 25%, #d92b74 65%, #a3195c 100%);
+    linear-gradient(135deg, #ff5ba3 0%, #f28ba8 25%, #d4567d 65%, #b03a5f 100%);
   box-shadow:var(--shadow-xl);
 }
 .hero-bg{
@@ -109,7 +110,7 @@ nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;bo
 }
 .hero-bg::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg, #ff7fb2 0%, #ff4d94 45%, #a3195c 100%);
+  background:linear-gradient(135deg, #ff7fb2 0%, #f28ba8 45%, #b03a5f 100%);
   mix-blend-mode:multiply;
 }
 .hero::before{
@@ -123,7 +124,7 @@ nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;bo
       rgba(138,21,80,.15) 0%,
       transparent 30%,
       transparent 65%,
-      rgba(90,10,50,.35) 100%);
+      rgba(90,30,45,.35) 100%);
 }
 .hero::after{
   content:'';position:absolute;top:-110px;right:-90px;
@@ -164,7 +165,7 @@ nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;bo
 }
 .hero h1 em{
   font-style:normal;
-  background:linear-gradient(180deg, #ffffff 0%, #ffd6e6 100%);
+  background:linear-gradient(180deg, #ffffff 0%, #ffd0da 100%);
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
 }
@@ -191,7 +192,7 @@ nav a.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;bo
   font-weight:600;
 }
 .hero-badges span{display:inline-flex;align-items:center;gap:6px}
-.hero-badges i{color:#ffd6e6}
+.hero-badges i{color:#ffd0da}
 
 /* ============ BUTTONS ============ */
 .btn{
@@ -223,7 +224,7 @@ h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#
 .cat:hover{border-color:transparent;transform:translateY(-3px);box-shadow:var(--shadow-md);background:var(--pri-soft)}
 .cat i{
   display:grid;place-items:center;width:38px;height:38px;font-size:1.05rem;
-  color:var(--pri);background:linear-gradient(135deg,#ffe4ef,#ffc7de);border-radius:50%;
+  color:var(--pri);background:linear-gradient(135deg,#ffe0e6,#FFC0CB);border-radius:50%;
   transition:all .25s;
 }
 .cat:hover i{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;transform:rotate(-6deg) scale(1.05)}
@@ -255,7 +256,7 @@ h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#
     rgba(43,23,36,0) 28%,
     rgba(43,23,36,0) 52%,
     rgba(43,23,36,.28) 82%,
-    rgba(217,43,116,.55) 100%);
+    rgba(212,86,125,.55) 100%);
   opacity:.85;transition:opacity .4s;
 }
 .img img{
@@ -271,7 +272,7 @@ h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#
   position:absolute;top:8px;left:8px;z-index:4;
   background:linear-gradient(135deg,var(--pri2),#a8165a);
   color:#fff;font-size:.62rem;font-weight:800;padding:4px 8px;border-radius:999px;
-  box-shadow:0 3px 10px rgba(217,43,116,.35);
+  box-shadow:0 3px 10px rgba(212,86,125,.35);
   letter-spacing:.02em;
 }
 .tag.bundle{background:linear-gradient(135deg,#8b5cf6,#db2777);box-shadow:0 3px 10px rgba(139,92,246,.35)}
@@ -340,7 +341,7 @@ h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#
 .det>.img{
   border-radius:var(--r-lg);
   box-shadow:
-    0 20px 44px -16px rgba(217,43,116,.45),
+    0 20px 44px -16px rgba(212,86,125,.45),
     0 0 0 1px var(--bd);
 }
 .det>.img::after{
@@ -348,8 +349,8 @@ h2.sec a:hover{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#
     rgba(43,23,36,.18) 0%,
     rgba(43,23,36,0) 30%,
     rgba(43,23,36,0) 55%,
-    rgba(217,43,116,.35) 85%,
-    rgba(184,31,95,.65) 100%);
+    rgba(212,86,125,.35) 85%,
+    rgba(160,50,85,.65) 100%);
   opacity:1;
 }
 .det-info{display:grid;gap:12px;align-content:start}
@@ -610,7 +611,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-ite
 }
 .cat i,.cat:hover i{
   position:relative;z-index:1;width:36px;height:36px;font-size:.95rem;border-radius:12px;
-  background:linear-gradient(135deg,#ffe4ef,#ffc7de);color:var(--pri);
+  background:linear-gradient(135deg,#ffe0e6,#FFC0CB);color:var(--pri);
   box-shadow:0 3px 8px var(--pri-glow);transform:none;transition:all .25s;
 }
 .cat:hover{transform:translateY(-3px);border-color:var(--pri);box-shadow:var(--shadow-lg);background:#fff;color:var(--pri2)}
@@ -680,6 +681,20 @@ h2.sec .btn.sm i{font-size:.64rem}
 .ci img{width:100%;height:100%;object-fit:cover;display:block}
 .ib2{flex:1;min-width:0;display:grid;gap:8px;justify-items:start}
 .ib2 span{font-weight:600;line-height:1.35}
+
+/* ============ LOKASI TOKO ============ */
+.loc{margin-top:36px}
+.locc{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-xl);padding:12px;box-shadow:var(--shadow-md);display:grid;gap:12px}
+.mapbox{border-radius:var(--r-lg);overflow:hidden;background:var(--pri-soft);aspect-ratio:16/8;min-height:220px}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.mapph{height:100%;min-height:220px;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--pri2);text-align:center;padding:16px;font-size:.86rem}
+.mapph i{font-size:2rem}
+.locb{display:flex;gap:10px;flex-wrap:wrap}
+.locb .btn{flex:1;min-width:180px;justify-content:center;text-align:center}
+@media(max-width:600px){.mapbox{aspect-ratio:4/3}}
+.maddr{display:flex;gap:8px;font-size:.84rem;font-weight:600;color:var(--fg2);padding:0 4px;line-height:1.4}
+.maddr i{color:var(--pri2);margin-top:2px}
+.mnote{display:none;font-size:.74rem;color:var(--mut);padding:0 4px}
 </style>
 </head>
 <body>
@@ -703,6 +718,18 @@ h2.sec .btn.sm i{font-size:.64rem}
 </header>
 
 <main class="wrap" id="app"></main>
+
+<section class="wrap loc" id="lokasi">
+  <h2 class="sec">Lokasi Toko</h2>
+  <div class="locc">
+    <div class="mapbox" id="mapbox"></div>
+    <p class="maddr"><i class="fa-solid fa-location-dot"></i> <span id="ma"></span></p>
+    <p class="mnote" id="mn">Titik di peta OpenStreetMap berupa perkiraan. Untuk lokasi tepat, buka lewat Google Maps.</p>
+    <div class="locb">
+      <a class="btn fill" id="gm" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Buka di Google Maps</a>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -739,8 +766,37 @@ const DEFAULT_HERO="https://images.unsplash.com/photo-1490481651871-ab68de25d43d
 
 /* Nomor WhatsApp toko — dipakai bila settings.wa kosong */
 const DEFAULT_WA="6281116636893";
+/* ---- Lokasi toko ---- */
+const GMAPS_URL="https://maps.app.goo.gl/f951ppGZQBCWvQjn9",STORE_LAT=null,STORE_LNG=null; /* isi STORE_LAT/LNG jika ingin titik peta tepat */
+const STORE_ADDR="Ruko Portobello, Jl. Taman Palem Raya No.5 Blok M, Wanakerta, Kec. Sindang Jaya, Kabupaten Tangerang, Banten 15560";
+const GEO_Q=["Ruko Portobello Talaga Bestari Sindang Jaya Tangerang","Talaga Bestari Sindang Jaya Tangerang","Wanakerta Sindang Jaya Tangerang"];
+async function storeCoord(){
+  if(typeof STORE_LAT==="number"&&typeof STORE_LNG==="number")return{lat:STORE_LAT,lng:STORE_LNG,exact:true};
+  try{const c=JSON.parse(localStorage.getItem("to_geo")||"null");if(c&&c.lat)return c}catch(e){}
+  for(let i=0;i<GEO_Q.length;i++){
+    try{
+      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q="+encodeURIComponent(GEO_Q[i]));
+      const j=await r.json();
+      if(j&&j[0]){const c={lat:+j[0].lat,lng:+j[0].lon,exact:i===0};try{localStorage.setItem("to_geo",JSON.stringify(c))}catch(e){}return c}
+    }catch(e){}
+  }
+  return null;
+}
+async function initMap(){
+  $("#gm").href=GMAPS_URL;$("#ma").textContent=STORE_ADDR;
+  $("#mapbox").innerHTML=`<div class="mapph"><i class="fa-solid fa-map-location-dot"></i><p>Memuat peta...</p></div>`;
+  const c=await storeCoord();
+  if(!c){
+    $("#mapbox").innerHTML=`<div class="mapph"><i class="fa-solid fa-map-location-dot"></i><p>Klik tombol Google Maps untuk melihat lokasi toko.</p></div>`;
+    return;
+  }
+  const d=.004,bb=[c.lng-d,c.lat-d*.6,c.lng+d,c.lat+d*.6].join("%2C");
+  $("#mapbox").innerHTML=`<iframe title="Peta lokasi toko" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${bb}&layer=mapnik&marker=${c.lat}%2C${c.lng}"></iframe>`;
+  if(!c.exact)$("#mn").style.display="block";
+}
 
 const $=s=>document.querySelector(s),rp=n=>"Rp"+(+n||0).toLocaleString("id-ID");
+initMap();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const D={categories:{},products:{},discounts:{},promos:{},bundles:{},settings:{},orders:{}};
 const L=k=>Object.entries(D[k]||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ts||0)-(b.ts||0));
