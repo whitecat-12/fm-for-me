@@ -1141,6 +1141,14 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
 .oact{min-width:0;max-width:100%}
 header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!important}
 .adm-login{max-width:340px;margin:40px auto;display:grid;gap:12px;text-align:center}
+.mix{display:grid;gap:8px}
+.mx{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px}
+.mx .img{width:44px;height:44px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.mx .img img{width:100%;height:100%;object-fit:cover}
+.mx em{font-style:normal;font-weight:600;font-size:.85rem}
+.mx .qty{display:flex;align-items:center;gap:10px}
+.mx .qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--deep)}
+.mx .qty b{min-width:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -1290,7 +1298,7 @@ function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(
 /* ---- Skema form admin ---- */
 const S={
 categories:{t:"Kategori",f:[["name","Nama","text"],["icon","Ikon FA (mis. fa-shirt)","text"]]},
-products:{t:"Produk",f:[["name","Nama","text"],["cat","Kategori","sel:categories"],["price","Harga jual satuan","number"],["cost","Harga modal / HPP per pcs (rahasia, hanya admin)","cost"],["stock","Stok (pcs) — kosongkan bila tidak dilacak","numopt"],["sizes","Ukuran (pisah koma)","text"],["img","Foto utama (pilih file atau tempel URL)","text"],["video","Video produk (upload file ≤20 MB, atau tempel link YouTube / mp4)","video"],["variants","Varian warna — nama + foto per warna","variants"],["single","Boleh beli satuan (1 pcs)","chk"],["tiers","Bundel grosir — jumlah pcs & harga per paket","tiers"],["desc","Deskripsi","area"]]},
+products:{t:"Produk",f:[["name","Nama","text"],["cat","Kategori","sel:categories"],["price","Harga jual satuan","number"],["cost","Harga modal / HPP per pcs (rahasia, hanya admin)","cost"],["stock","Stok (pcs) — kosongkan bila tidak dilacak","numopt"],["sizes","Ukuran (pisah koma)","text"],["img","Foto utama (pilih file atau tempel URL)","text"],["video","Video produk (upload file ≤20 MB, atau tempel link YouTube / mp4)","video"],["variants","Varian warna — nama + foto per warna","variants"],["single","Boleh beli satuan","chk"],["minq","Minimal beli satuan (pcs) — kosongkan bila bebas","numopt"],["tiers","Bundel grosir — jumlah pcs & harga per paket","tiers"],["desc","Deskripsi","area"]]},
 discounts:{t:"Diskon",f:[["name","Nama","text"],["percent","Persen","number"],["target","Berlaku untuk","sel:categories+all"],["on","Aktif","chk"]]},
 promos:{t:"Promo",f:[["title","Judul","text"],["text","Isi","text"],["code","Kode promo","text"],["percent","Potongan %","number"]]},
 bundles:{t:"Bundle",f:[["name","Nama","text"],["items","Produk (tahan Ctrl/Cmd)","multi:products"],["price","Harga bundle","number"],["img","Foto (pilih file atau tempel URL)","text"]]},
@@ -1306,6 +1314,20 @@ const canSingle=p=>p.single!==false||!(p.tiers||[]).length;
 const tierPrice=(p,t)=>Math.round(t.price*(1-pct(p)/100));
 const opts=p=>[...(canSingle(p)?[{k:-1,name:"Satuan",qty:1,price:pr(p),orig:+p.price}]:[]),...(p.tiers||[]).map((t,k)=>({k,name:t.name||"Paket "+(k+1),qty:+t.qty,price:tierPrice(p,t),orig:+t.price}))];
 const perPcs=o=>Math.round(o.price/o.qty);
+const minQ=p=>Math.max(1,Math.round(+p.minq)||1);
+const needMix=p=>(p.variants||[]).length>0&&(pv.t>=0||minQ(p)>1);
+const mixSum=()=>Object.values(pv.mix||{}).reduce((a,n)=>a+n,0);
+const satuanDiKeranjang=id=>cart.reduce((n,c)=>n+(c.t==="p"&&c.id===id&&(c.k??-1)<0?c.q||1:0),0);
+const pcsDiKeranjang=id=>cart.reduce((n,c)=>n+(c.t==="p"&&c.id===id?(c.q||1)*((c.k??-1)>=0?+((D.products[id].tiers||[])[c.k]||{}).qty||1:1):0),0);
+const kurangMin=()=>[...new Set(cart.filter(c=>c.t==="p"&&(c.k??-1)<0).map(c=>c.id))].map(id=>{const x=D.products[id];if(!x)return"";const k=minQ(x)-satuanDiKeranjang(id);return k>0?`${x.name}: minimal ${minQ(x)} pcs, tambah ${k} pcs lagi`:""}).filter(Boolean);
+function colorHTML(p){
+  const vs=p.variants||[];if(!vs.length)return"";
+  const img=v=>`<span class="img" data-im="${esc(v.img||"")}"><i class="fa-solid fa-palette"></i></span>`;
+  if(!needMix(p)){const v=vs[pv.v];return `<div class="opt-blk vars"><b>Warna: <span id="vname">${v?esc(v.name):"pilih salah satu"}</span></b><div class="vsws">${vs.map((x,i)=>`<button type="button" class="vsw ${pv.v===i?"on":""}" data-a="pickv" data-i="${i}">${img(x)}<em>${esc(x.name)}</em></button>`).join("")}</div></div>`}
+  const t=pv.t>=0?(p.tiers||[])[pv.t]:null,n=mixSum();
+  return `<div class="opt-blk vars"><b>Pilih warna (boleh campur): <span>${t?`${n} dari ${+t.qty} pcs per paket`:`${n} pcs, minimal ${minQ(p)} pcs`}</span></b>
+  <div class="mix">${vs.map((x,i)=>`<div class="mx">${img(x)}<em>${esc(x.name)}</em><div class="qty"><button type="button" data-a="mix" data-i="${i}:-1" aria-label="Kurangi ${esc(x.name)}"><i class="fa-solid fa-minus"></i></button><b>${(pv.mix||{})[i]||0}</b><button type="button" data-a="mix" data-i="${i}:1" aria-label="Tambah ${esc(x.name)}"><i class="fa-solid fa-plus"></i></button></div></div>`).join("")}</div></div>`;
+}
 const minPcs=p=>Math.min(...opts(p).map(perPcs));
 function vidHTML(v){
   const m=String(v||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
@@ -1369,7 +1391,7 @@ async function upload(inp){
 }
 function hydrate(){
   document.querySelectorAll(".img[data-im]").forEach(async b=>{
-    if(!b.dataset.im)return;
+    if(!b.dataset.im||b.querySelector("img"))return;
     const u=await tgUrl(b.dataset.im);if(!u)return;
     const i=new Image();i.onload=()=>b.prepend(i);i.src=u;
   });
@@ -1495,7 +1517,7 @@ function ready(){
 function vProd(id){
   const p=D.products[id];if(!p)return `<div class="empty"><i class="fa-solid fa-circle-question"></i><p>Produk tidak ditemukan.</p></div>`;
   const d=pct(p),sz=(p.sizes||"").split(",").map(s=>s.trim()).filter(Boolean),vs=p.variants||[],os=opts(p);
-  if(pv.id!==id)pv={id,v:-1,t:os[0].k,m:"main"};
+  if(pv.id!==id)pv={id,v:-1,t:os[0].k,m:"main",mix:{}};
   if(!os.some(o=>o.k===pv.t))pv.t=os[0].k;
   if(pv.m==="video"&&!p.video)pv.m="main";
   const cur=os.find(o=>o.k===pv.t),vr=pv.v>=0?vs[pv.v]:null,key=(vr&&vr.img)||p.img;
@@ -1516,8 +1538,8 @@ function vProd(id){
       <div class="price big" id="tprice">${priceH(cur)}</div>
       ${tracked(p)?`<small class="stk-i ${soldOut(p)?"dn":""}">${soldOut(p)?"Stok habis":"Stok tersedia: "+(+p.stock)+" pcs"}</small>`:""}
       <p class="desc">${esc(p.desc)}</p>
-      ${vs.length?`<div class="opt-blk vars"><b>Warna: <span id="vname">${vr?esc(vr.name):"pilih salah satu"}</span></b>
-        <div class="vsws">${vs.map((v,i)=>`<button type="button" class="vsw ${pv.v===i?"on":""}" data-a="pickv" data-i="${i}"><span class="img" data-im="${esc(v.img||"")}"><i class="fa-solid fa-palette"></i></span><em>${esc(v.name)}</em></button>`).join("")}</div></div>`:""}
+      <div id="cblk">${colorHTML(p)}</div>
+      ${minQ(p)>1&&canSingle(p)?`<small class="stk-i">Pembelian satuan minimal ${minQ(p)} pcs</small>`:""}
       ${sz.length?`<label class="size-picker">Pilih ukuran<select id="sz">${sz.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>`:""}
       ${os.length>1?`<div class="opt-blk"><b>Pilihan pembelian</b>
         <div class="tiers">${os.map(o=>`<button type="button" class="tier ${o.k===pv.t?"on":""}" data-a="pickt" data-i="${o.k}"><b>${esc(o.name)}</b><span>${o.qty} pcs</span><em>${rp(o.price)}</em>${o.qty>1?`<small>${rp(perPcs(o))} / pcs</small>`:""}</button>`).join("")}</div></div>`:""}
@@ -1762,7 +1784,8 @@ addEventListener("hashchange",()=>{scrollTo(0,0);paint()});
 
 /* ---- Keranjang & checkout ---- */
 function lines(){return cart.map((c,i)=>{if(c.t==="b"){const b=D.bundles[c.id];return b&&{name:"Bundle: "+b.name,price:+b.price,q:c.q||1,img:b.img,bits:b.items||[],i}}const p=D.products[c.id];if(!p)return null;const k=c.k??-1,v=c.v??-1,t=k>=0?(p.tiers||[])[k]:null,vr=v>=0?(p.variants||[])[v]:null;if(k>=0&&!t)return null;
-  return {name:p.name+(vr?` — ${vr.name}`:"")+(c.s?` (${c.s})`:"")+(t?` · ${t.name||"Paket"} (${t.qty} pcs)`:""),price:t?tierPrice(p,t):pr(p),q:c.q||1,img:(vr&&vr.img)||p.img,pid:c.id,upc:t?+t.qty:1,i}}).filter(Boolean)}
+  const mx=c.mix||[],mv=mx.length?(p.variants||[]).find(x=>x.name===mx[0][0]):null;
+  return {name:p.name+(vr?` — ${vr.name}`:"")+(c.s?` (${c.s})`:"")+(t?` · ${t.name||"Paket"} (${t.qty} pcs)`:"")+(mx.length?` [${mx.map(x=>x[0]+" "+x[1]).join(", ")} per paket]`:""),price:t?tierPrice(p,t):pr(p),q:c.q||1,img:(vr&&vr.img)||(mv&&mv.img)||p.img,pid:c.id,upc:t?+t.qty:1,i}}).filter(Boolean)}
 function totals(){
   const l=lines(),sub=l.reduce((s,x)=>s+x.price*x.q,0),
   pm=L("promos").find(x=>code&&x.code&&x.code.toLowerCase()===code.toLowerCase()),
@@ -1815,7 +1838,7 @@ function renderCart(){
         <div class="qty"><button data-a="dec" data-i="${x.i}" aria-label="Kurangi"><i class="fa-solid fa-minus"></i></button><b>${x.q}</b><button data-a="inc" data-i="${x.i}" aria-label="Tambah"><i class="fa-solid fa-plus"></i></button></div></div>
         <button data-a="rm" data-i="${x.i}" aria-label="Hapus"><i class="fa-solid fa-trash"></i></button></div>`).join("")
       :`<div class="empty"><i class="fa-solid fa-bag-shopping"></i><p>Keranjang masih kosong.</p></div>`;
-    $("#df").innerHTML=`<input class="q" id="cd" placeholder="Kode promo" value="${esc(code)}"><div class="sum">${sum}</div>
+    $("#df").innerHTML=`<input class="q" id="cd" placeholder="Kode promo" value="${esc(code)}"><div class="sum">${sum}</div>${kurangMin().map(m=>`<small class="stk-i dn">${esc(m)}</small>`).join("")}
       <button class="btn fill" data-a="next" ${t.l.length?"":"disabled"}>Lanjutkan pemesanan <i class="fa-solid fa-arrow-right"></i></button>`;
     hydCart();return;
   }
@@ -1930,12 +1953,33 @@ add(i){
   const p=D.products[i];if(!p)return;
   if(soldOut(p)){toast("Stok habis");return}
   const onDetail=(location.hash.slice(1)||"").split("/")[0]==="p",vs=p.variants||[],ts=p.tiers||[];
-  if(!onDetail&&(vs.length||ts.length)){location.hash="#p/"+i;toast("Pilih warna / paket dulu");return}
+  if(!onDetail&&(ts.length||(vs.length))){location.hash="#p/"+i;toast("Pilih warna / paket dulu");return}
+  const min=minQ(p),perlu=n=>{if(tracked(p)&&pcsDiKeranjang(i)+n>+p.stock){toast("Stok tidak cukup, tersisa "+p.stock+" pcs");return true}return false};
+  if(onDetail&&needMix(p)){
+    const sz=($("#sz")||{}).value||"",n=mixSum(),t=pv.t>=0?ts[pv.t]:null,pilih=vs.map((v,j)=>[v.name,(pv.mix||{})[j]||0,j]).filter(x=>x[1]>0);
+    if(t&&n!==+t.qty)return toast("Pilih tepat "+t.qty+" pcs warna, baru "+n);
+    if(!t&&(!n||satuanDiKeranjang(i)+n<min))return toast("Minimal beli "+min+" pcs");
+    if(perlu(n))return;
+    if(t){
+      const mix=pilih.map(x=>[x[0],x[1]]),key=JSON.stringify(mix),ex=cart.find(c=>c.t==="p"&&c.id===i&&c.s===sz&&c.k===pv.t&&JSON.stringify(c.mix)===key);
+      if(ex)ex.q=(ex.q||1)+1;else cart.push({t:"p",id:i,s:sz,v:-1,k:pv.t,q:1,mix});
+    }else pilih.forEach(([,q,v])=>{const ex=cart.find(c=>c.t==="p"&&c.id===i&&c.s===sz&&c.v===v&&(c.k??-1)<0);if(ex)ex.q=(ex.q||1)+q;else cart.push({t:"p",id:i,s:sz,v,k:-1,q})});
+    pv.mix={};$("#cblk").innerHTML=colorHTML(p);hydrate();renderCart();return toast("Ditambahkan ke keranjang");
+  }
   if(vs.length&&pv.v<0){toast("Pilih warna dulu");const el=document.querySelector(".vars");if(el){el.classList.remove("need");void el.offsetWidth;el.classList.add("need");el.scrollIntoView({block:"center",behavior:"smooth"})}return}
   const sz=($("#sz")||{}).value||(p.sizes||"").split(",")[0].trim(),k=ts.length?pv.t:-1,v=vs.length?pv.v:-1;
   const ex=cart.find(c=>c.t==="p"&&c.id===i&&c.s===sz&&(c.v??-1)===v&&(c.k??-1)===k);
-  if(ex)ex.q=(ex.q||1)+1;else cart.push({t:"p",id:i,s:sz,v,k,q:1});
+  const add=k<0?Math.max(1,min-satuanDiKeranjang(i)):1;
+  if(perlu(add*(k<0?1:+ts[k].qty)))return;
+  if(ex)ex.q=(ex.q||1)+add;else cart.push({t:"p",id:i,s:sz,v,k,q:add});
   renderCart();toast("Ditambahkan ke keranjang");
+},
+mix(a){
+  const p=D.products[pv.id];if(!p)return;const [i,d]=a.split(":").map(Number),t=pv.t>=0?(p.tiers||[])[pv.t]:null;
+  if(d>0&&t&&mixSum()>=+t.qty)return toast("Paket ini isinya "+t.qty+" pcs");
+  pv.mix=pv.mix||{};pv.mix[i]=Math.max(0,(pv.mix[i]||0)+d);
+  $("#cblk").innerHTML=colorHTML(p);hydrate();
+  if(d>0)showImg((p.variants[i]||{}).img||p.img);
 },
 pickv(i){
   const p=D.products[pv.id];if(!p)return;pv.v=+i;const v=(p.variants||[])[pv.v];
@@ -1945,7 +1989,7 @@ pickv(i){
   showImg((v&&v.img)||p.img);
 },
 pickt(k){
-  const p=D.products[pv.id];if(!p)return;pv.t=+k;const os=opts(p),o=os.find(x=>x.k===pv.t);if(!o)return;
+  const p=D.products[pv.id];if(!p)return;pv.t=+k;pv.mix={};pv.v=-1;$("#cblk").innerHTML=colorHTML(p);hydrate();const os=opts(p),o=os.find(x=>x.k===pv.t);if(!o)return;
   document.querySelectorAll(".tier").forEach(b=>b.classList.toggle("on",+b.dataset.i===pv.t));
   const d=pct(p);$("#tprice").innerHTML=`${rp(o.price)}${d&&o.orig?`<s>${rp(o.orig)}</s>`:""}${o.qty>1?` <small class="pcs">${o.qty} pcs · ${rp(perPcs(o))}/pcs</small>`:""}`;
 },
@@ -1961,9 +2005,9 @@ addb(i){const ex=cart.find(c=>c.t==="b"&&c.id===i);if(ex)ex.q=(ex.q||1)+1;else c
 rm(i){cart.splice(+i,1);renderCart()},
 inc(i){const c=cart[+i];if(c){c.q=Math.min(999,(c.q||1)+1);renderCart()}},
 dec(i){const c=cart[+i];if(c){c.q=Math.max(1,(c.q||1)-1);renderCart()}},
-next(){if(!totals().l.length)return toast("Keranjang kosong");if(!uc)uc=100+Math.floor(Math.random()*900);if(user&&!ck.name)ck.name=user.displayName||"";step=2;renderCart();$("#items").scrollTop=0},
+next(){if(!totals().l.length)return toast("Keranjang kosong");if(kurangMin().length)return toast(kurangMin()[0]);if(!uc)uc=100+Math.floor(Math.random()*900);if(user&&!ck.name)ck.name=user.displayName||"";step=2;renderCart();$("#items").scrollTop=0},
 back(){step=1;renderCart()},
-checkout(){if(!totals().l.length)return toast("Keranjang kosong");if(!ckOk())return;placeOrder()},
+checkout(){if(!totals().l.length)return toast("Keranjang kosong");if(kurangMin().length)return toast(kurangMin()[0]);if(!ckOk())return;placeOrder()},
 async share(i){
   const p=D.products[i];if(!p)return;
   const d={title:p.name,text:`${p.name} - ${rp(pr(p))}`,url:location.href.split("#")[0]+"#p/"+i};
