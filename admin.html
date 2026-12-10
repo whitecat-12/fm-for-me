@@ -1196,6 +1196,8 @@ header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!imp
 }
 @media(min-width:900px) and (max-height:660px){.dmenu,.dmenu[popover]{position:static}}
 @media(max-width:899px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.toast:not(.show){opacity:0;visibility:hidden;pointer-events:none}
+.dstat p{grid-column:1/-1;margin:0;font-size:.76rem;color:var(--fg2)}
 @media(max-width:420px){.dmain{padding:12px}.dstat button{padding:10px}}
 </style>
 </head>
@@ -1621,16 +1623,12 @@ function vAdmin(){
     ["Promosi",[["discounts","Diskon","percent"],["promos","Promo","bullhorn"],["testimonials","Testimoni","star"]]],
     ["Pengaturan",[["settings","Kontak","address-book"],["admins","Admin","user-shield"]]]];
   const semua=groups.flatMap(g=>g[1]),aktif=semua.find(m=>m[0]===adm.tab)||["","",""],baru=L("orders").filter(o=>(o.status||"baru")==="baru").length;
-  const utama=["orders","inv","fin","products"],habis=L("products").filter(p=>tracked(p)&&soldOut(p)).length;
+  const utama=["orders","inv","fin","products"];
   const mbtn=([k,l,ic])=>`<button type="button" class="${k===adm.tab?"on":""}" data-a="tab" data-i="${k}" ${k===adm.tab?'aria-current="page"':""}><i class="fa-solid fa-${ic}"></i><em>${l}</em>${k==="orders"&&baru?`<u>${baru}</u>`:""}</button>`;
   return `<div class="dash">
   <div class="dhead"><div><b>Dashboard Admin</b><small>${esc(user.email)}</small></div><a class="chip" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i> Lihat toko</a>${keluar}</div>
   <div class="dmenu" id="dmenu" popover role="navigation" aria-label="Menu admin">${groups.map(([g,ms])=>`<div class="dgrp"><span>${g}</span><div>${ms.map(mbtn).join("")}</div></div>`).join("")}</div>
-  <div class="dstat">
-    <button type="button" data-a="tab" data-i="orders" class="${baru?"warn":""}"><b>${baru}</b>Pesanan baru</button>
-    <button type="button" data-a="tab" data-i="products"><b>${L("products").length}</b>Produk</button>
-    <button type="button" data-a="tab" data-i="inv" class="${habis?"warn":""}"><b>${habis}</b>Stok habis</button>
-  </div>
+  <div class="dstat">${statHTML()}</div>
   <div class="dbar" role="navigation" aria-label="Menu cepat">${utama.map(k=>mbtn(semua.find(m=>m[0]===k))).join("")}<button type="button" popovertarget="dmenu" class="${utama.includes(adm.tab)?"":"on"}"><i class="fa-solid fa-grip"></i><em>Semua</em></button></div>
   <section class="dmain"><h2><i class="fa-solid fa-${aktif[2]}"></i> ${aktif[1]}</h2><div id="af"></div><div id="al"></div></section>
   </div>`;
@@ -1733,14 +1731,15 @@ function ordList(el){
 
 function invList(el){
   const q=(adm.q||"").toLowerCase(),all=L("products"),ps=all.filter(p=>((p.name||"")+" "+kode(p.id)).toLowerCase().includes(q));
+  const terjual=soldMap();
   let pcs=0,nv=0,om=0,hab=0,low=0,nocost=0;
   all.forEach(p=>{const c=pcost(p.id);if(!c)nocost++;if(tracked(p)){const n=Math.max(0,+p.stock);pcs+=n;nv+=n*c;om+=n*(+p.price||0);if(+p.stock<=0)hab++;else if(+p.stock<=5)low++}});
-  el.innerHTML=`<div class="sumg">${scard("Jenis produk",all.length)}${scard("Total stok",pcs.toLocaleString("id-ID")+" pcs")}${scard("Nilai stok (modal)",rp(nv))}${scard("Potensi omzet",rp(om))}${scard("Potensi laba",rpS(om-nv),om-nv>=0?"up":"dn")}${scard("Habis / menipis (≤5)",hab+" / "+low,hab?"dn":"")}</div>`
+  el.innerHTML=`<div class="sumg">${scard("Jenis produk",all.length)}${scard("Total stok",pcs.toLocaleString("id-ID")+" pcs")}${scard("Total terjual",Object.values(terjual).reduce((z,q)=>z+q,0).toLocaleString("id-ID")+" pcs")}${scard("Nilai stok (modal)",rp(nv))}${scard("Potensi omzet",rp(om))}${scard("Potensi laba",rpS(om-nv),om-nv>=0?"up":"dn")}${scard("Habis / menipis (≤5)",hab+" / "+low,hab?"dn":"")}</div>`
   +(nocost?`<div class="note"><i class="fa-solid fa-circle-info"></i><div><b>${nocost} produk belum punya harga modal</b><p>Isi "Harga modal" di tab Produk supaya laba dihitung dengan benar.</p></div></div>`:"")
   +(ps.length?ps.map(p=>{
     const c=pcost(p.id),mg=(+p.price||0)-c,pc=+p.price?Math.round(mg/p.price*100):0,t=tracked(p),n=+p.stock;
     return `<div class="it inv"><span class="img ith" data-im="${esc(p.img||"")}"><i class="fa-solid fa-shirt"></i></span>
-      <span class="ii"><b>${esc(p.name)}</b><br><small style="color:var(--mut)">Modal ${rp(c)} · Jual ${rp(p.price)} · Margin <b class="${mg>=0?"up":"dn"}">${rpS(mg)}${c?` (${pc}%)`:""}</b></small>${t?`<br><small style="color:var(--mut)">Nilai stok ${rp(Math.max(0,n)*c)}</small>`:""}</span>
+      <span class="ii"><b>${esc(p.name)}</b><br><small class="stk-i">Terjual ${terjual[p.id]||0} pcs · Sisa ${t?Math.max(0,n)+" pcs":"belum diisi"}</small><br><small style="color:var(--mut)">Modal ${rp(c)} · Jual ${rp(p.price)} · Margin <b class="${mg>=0?"up":"dn"}">${rpS(mg)}${c?` (${pc}%)`:""}</b></small>${t?`<br><small style="color:var(--mut)">Nilai stok ${rp(Math.max(0,n)*c)}</small>`:""}</span>
       <span class="stk ${!t?"na":n<=0?"out":n<=5?"low":"ok"}">${!t?"Tak dilacak":n<=0?"Habis":"Stok "+n}</span>
       <span class="oact"><button class="chip on" data-a="rs" data-i="${p.id}"><i class="fa-solid fa-plus"></i> Stok</button><button class="chip" data-a="einv" data-i="${p.id}"><i class="fa-solid fa-pen"></i> Edit</button><button class="chip" data-a="qr" data-i="${p.id}"><i class="fa-solid fa-barcode"></i> Barcode</button></span></div>`}).join(""):`<div class="empty"><i class="fa-solid fa-boxes-stacked"></i><p>Belum ada barang.</p></div>`);
   hydrate();
@@ -1778,7 +1777,7 @@ function finCalc(a,b){
   rows.forEach(x=>{const m=+x.amount||0;
     if(x.type==="in"){ci+=m;if(x.cat==="penjualan"){S+=m;C+=+x.cogs||0}else O+=m}
     else{co+=m;if(x.cat==="stok")P+=m;else E+=m}});
-  const pp={},add=(k,n,q,r,c)=>{const o=pp[k]||(pp[k]={name:n,qty:0,rev:0,cogs:0});o.qty+=q;o.rev+=r;o.cogs+=c};
+  const pp={},add=(k,n,q,r,c)=>{const o=pp[k]||(pp[k]={id:k,name:n,qty:0,rev:0,cogs:0});o.qty+=q;o.rev+=r;o.cogs+=c};
   rows.filter(x=>x.cat==="penjualan").forEach(x=>{
     const od=x.orderId&&D.orders[x.orderId];
     if(od){const its=od.items||[],sum=its.reduce((z,i)=>z+(+i.price||0),0),ratio=sum?(+x.amount||0)/sum:1;
@@ -1787,6 +1786,17 @@ function finCalc(a,b){
     else add("_"+x.id,x.note||"Penjualan lain",1,+x.amount||0,+x.cogs||0)});
   return {rows,S,C,gp:S-C,O,E,P,net:S-C+O-E,ci,co,cash:ci-co,pp:Object.values(pp).sort((x,y)=>(y.rev-y.cogs)-(x.rev-x.cogs))};
 }
+const soldMap=()=>Object.fromEntries(finCalc(0,Infinity).pp.filter(x=>!String(x.id).startsWith("_")).map(x=>[x.id,x.qty]));
+function statHTML(){
+  const ps=L("products"),n=v=>v.toLocaleString("id-ID"),lacak=ps.filter(tracked);
+  const stok=lacak.reduce((z,p)=>z+Math.max(0,+p.stock),0),terjual=Object.values(soldMap()).reduce((z,q)=>z+q,0);
+  const habis=lacak.filter(soldOut).length,tipis=lacak.filter(p=>+p.stock>0&&+p.stock<=5).length,kosong=ps.length-lacak.length;
+  const baru=L("orders").filter(o=>(o.status||"baru")==="baru").length;
+  const c=(tab,v,l,w)=>`<button type="button" data-a="tab" data-i="${tab}" class="${w?"warn":""}"><b>${n(v)}</b>${l}</button>`;
+  return c("products",ps.length,"Produk diupload")+c("inv",stok,"Stok tersedia (pcs)")+c("fin",terjual,"Terjual (pcs)")+c("orders",baru,"Pesanan baru",baru)+c("inv",tipis,"Stok menipis",tipis)+c("inv",habis,"Stok habis",habis)
+    +(kosong?`<p>${kosong} produk belum diisi stoknya, jadi belum ikut dihitung. Isi lewat menu Barang, tombol Edit.</p>`:"");
+}
+const updStat=()=>{const el=$(".dstat");if(el)el.innerHTML=statHTML()};
 function finList(el){
   const [a,b]=finRange(),r=finCalc(a,b);
   const per=adm.from||adm.to?`${adm.from?dstr(sod(adm.from)):"awal"} – ${adm.to?dstr(sod(adm.to)):"sekarang"}`:"Semua waktu";
@@ -1861,7 +1871,7 @@ function paint(){
   renderCart();
   if(pendingGo){const g=pendingGo;pendingGo=null;setTimeout(()=>scrollToId(g),60)}
 }
-const refresh=()=>{const adminOpen=location.hash==="#admin"&&$("#al");adminOpen?adminList():paint()};
+const refresh=()=>{const adminOpen=location.hash==="#admin"&&$("#al");updStat();adminOpen?adminList():paint()};
 addEventListener("hashchange",()=>{scrollTo(0,0);paint()});
 
 /* ---- Keranjang & checkout ---- */
@@ -2349,6 +2359,7 @@ function watchOrders(){
     onSnapshot(collection(db,k),s=>{
       D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
       const hit=adm.tab===k||((k==="costs"||k==="ledger")&&["inv","fin","orders"].includes(adm.tab));
+      updStat();
       if(location.hash==="#admin"&&hit&&$("#al"))adminList();
     },()=>{});
   onSnapshot(collection(db,"orders"),s=>{
@@ -2362,6 +2373,7 @@ function watchOrders(){
     seen=new Set(ids);
     const n=ids.filter(i=>D.orders[i].status==="baru").length;
     $("#ob").textContent=n?`(${n})`:"";
+    updStat();
     if(location.hash==="#admin"&&adm.tab==="orders"&&$("#al"))adminList();
   });
 }
