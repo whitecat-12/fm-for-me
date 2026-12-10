@@ -1240,6 +1240,7 @@ header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!imp
 <div class="modal" id="md"><div class="mb" id="mb"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,signInAnonymously} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -1313,6 +1314,7 @@ let pv={id:"",v:-1,t:-1,m:"main"};
 const canSingle=p=>p.single!==false||!(p.tiers||[]).length;
 const tierPrice=(p,t)=>Math.round(t.price*(1-pct(p)/100));
 const opts=p=>[...(canSingle(p)?[{k:-1,name:"Satuan",qty:1,price:pr(p),orig:+p.price}]:[]),...(p.tiers||[]).map((t,k)=>({k,name:t.name||"Paket "+(k+1),qty:+t.qty,price:tierPrice(p,t),orig:+t.price}))];
+const kode=id=>"FM-"+String(id).slice(0,6).toUpperCase();
 const perPcs=o=>Math.round(o.price/o.qty);
 const minQ=p=>Math.max(1,Math.round(+p.minq)||1);
 const needMix=p=>(p.variants||[]).length>0&&(pv.t>=0||minQ(p)>1);
@@ -1507,7 +1509,7 @@ function vReady(c){
   <div class="grid" id="ls"></div>`;
 }
 function ready(){
-  const l=L("products").reverse().filter(p=>(flt.c==="all"||(flt.c==="sale"?pct(p)>0:p.cat===flt.c))&&(p.name||"").toLowerCase().includes(flt.q.toLowerCase()));
+  const l=L("products").reverse().filter(p=>(flt.c==="all"||(flt.c==="sale"?pct(p)>0:p.cat===flt.c))&&((p.name||"")+" "+kode(p.id)).toLowerCase().includes(flt.q.toLowerCase()));
   const bs=(flt.c==="all"&&!flt.q)?L("bundles").map(bcard).join(""):"";
   $("#ls").innerHTML=(l.length||bs)?bs+l.map(card).join(""):noP;
   document.querySelectorAll("#ch .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===flt.c));
@@ -1535,6 +1537,7 @@ function vProd(id){
     <div class="det-info">
       <span class="mu">${esc(catOf(p.cat).name||"")}</span>
       <h1>${esc(p.name)}</h1>
+      <small class="mu">Kode produk: ${esc(kode(id))}</small>
       <div class="price big" id="tprice">${priceH(cur)}</div>
       ${tracked(p)?`<small class="stk-i ${soldOut(p)?"dn":""}">${soldOut(p)?"Stok habis":"Stok tersedia: "+(+p.stock)+" pcs"}</small>`:""}
       <p class="desc">${esc(p.desc)}</p>
@@ -1622,7 +1625,7 @@ function adminList(){
     el.innerHTML=`<button class="btn fill" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button>`;
     return;
   }
-  el.innerHTML=L(t).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small style="color:var(--mut)">${t==="products"?prodSub(x):t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span><button data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join("")||`<div class="empty"><i class="fa-solid fa-inbox"></i><p>Belum ada data.</p></div>`;
+  el.innerHTML=L(t).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small style="color:var(--mut)">${t==="products"?prodSub(x):t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span>${t==="products"?`<button data-a="qr" data-i="${x.id}" aria-label="Kode QR"><i class="fa-solid fa-qrcode"></i></button>`:""}<button data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join("")||`<div class="empty"><i class="fa-solid fa-inbox"></i><p>Belum ada data.</p></div>`;
 }
 
 
@@ -1658,7 +1661,7 @@ function ordList(el){
 }
 
 function invList(el){
-  const q=(adm.q||"").toLowerCase(),all=L("products"),ps=all.filter(p=>(p.name||"").toLowerCase().includes(q));
+  const q=(adm.q||"").toLowerCase(),all=L("products"),ps=all.filter(p=>((p.name||"")+" "+kode(p.id)).toLowerCase().includes(q));
   let pcs=0,nv=0,om=0,hab=0,low=0,nocost=0;
   all.forEach(p=>{const c=pcost(p.id);if(!c)nocost++;if(tracked(p)){const n=Math.max(0,+p.stock);pcs+=n;nv+=n*c;om+=n*(+p.price||0);if(+p.stock<=0)hab++;else if(+p.stock<=5)low++}});
   el.innerHTML=`<div class="sumg">${scard("Jenis produk",all.length)}${scard("Total stok",pcs.toLocaleString("id-ID")+" pcs")}${scard("Nilai stok (modal)",rp(nv))}${scard("Potensi omzet",rp(om))}${scard("Potensi laba",rpS(om-nv),om-nv>=0?"up":"dn")}${scard("Habis / menipis (≤5)",hab+" / "+low,hab?"dn":"")}</div>`
@@ -1668,7 +1671,7 @@ function invList(el){
     return `<div class="it inv"><span class="img ith" data-im="${esc(p.img||"")}"><i class="fa-solid fa-shirt"></i></span>
       <span class="ii"><b>${esc(p.name)}</b><br><small style="color:var(--mut)">Modal ${rp(c)} · Jual ${rp(p.price)} · Margin <b class="${mg>=0?"up":"dn"}">${rpS(mg)}${c?` (${pc}%)`:""}</b></small>${t?`<br><small style="color:var(--mut)">Nilai stok ${rp(Math.max(0,n)*c)}</small>`:""}</span>
       <span class="stk ${!t?"na":n<=0?"out":n<=5?"low":"ok"}">${!t?"Tak dilacak":n<=0?"Habis":"Stok "+n}</span>
-      <span class="oact"><button class="chip on" data-a="rs" data-i="${p.id}"><i class="fa-solid fa-plus"></i> Stok</button><button class="chip" data-a="einv" data-i="${p.id}"><i class="fa-solid fa-pen"></i> Edit</button></span></div>`}).join(""):`<div class="empty"><i class="fa-solid fa-boxes-stacked"></i><p>Belum ada barang.</p></div>`);
+      <span class="oact"><button class="chip on" data-a="rs" data-i="${p.id}"><i class="fa-solid fa-plus"></i> Stok</button><button class="chip" data-a="einv" data-i="${p.id}"><i class="fa-solid fa-pen"></i> Edit</button><button class="chip" data-a="qr" data-i="${p.id}"><i class="fa-solid fa-qrcode"></i> QR</button></span></div>`}).join(""):`<div class="empty"><i class="fa-solid fa-boxes-stacked"></i><p>Belum ada barang.</p></div>`);
   hydrate();
 }
 
@@ -1942,6 +1945,22 @@ async function shareOrCopy(data,text,okMsg){
   else showCopyBox(text);
 }
 const A={
+qr(id){
+  const x=D.products[id];if(!x)return;
+  if(typeof qrcode!=="function")return toast("Pembuat QR gagal dimuat, cek internet lalu muat ulang");
+  const url=new URL("index.html#p/"+id,location.href).href,q=qrcode(0,"M");q.addData(url);q.make();
+  const c=document.createElement("canvas"),g=c.getContext("2d"),n=q.getModuleCount(),m=Math.floor(720/n),off=Math.round((900-n*m)/2);
+  c.width=900;c.height=1060;g.fillStyle="#fff";g.fillRect(0,0,900,1060);g.fillStyle="#000";
+  for(let y=0;y<n;y++)for(let z=0;z<n;z++)if(q.isDark(y,z))g.fillRect(off+z*m,off+y*m,m,m);
+  g.textAlign="center";g.font="bold 52px sans-serif";g.fillText(kode(id),450,940);
+  g.font="34px sans-serif";g.fillText(String(x.name||""),450,1000,820);
+  const png=c.toDataURL("image/png");
+  $("#md").classList.add("open");
+  $("#mb").innerHTML=`<img src="${png}" alt="Kode QR ${esc(x.name)}" style="display:block;width:min(100%,300px);margin:0 auto">
+    <small class="mu" style="word-break:break-all">${esc(url)}</small>
+    <a class="btn fill" href="${png}" download="QR_${kode(id)}.png" style="width:100%"><i class="fa-solid fa-download"></i> Unduh PNG</a>
+    <button class="chip" data-a="closem">Tutup</button>`;
+},
 go(i){const pg=(location.hash.slice(1)||"home").split("/")[0];if(["ready","p","admin"].includes(pg)){pendingGo=i;location.hash="#home"}else scrollToId(i)},
 cart(){$("#dr").classList.add("open")},
 cartx(){$("#dr").classList.remove("open")},
