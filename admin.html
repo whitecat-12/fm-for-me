@@ -1198,6 +1198,15 @@ header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!imp
 @media(max-width:899px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .toast:not(.show){opacity:0;visibility:hidden;pointer-events:none}
 .dstat p{grid-column:1/-1;margin:0;font-size:.76rem;color:var(--fg2)}
+.qact{grid-area:quick;display:flex;flex-wrap:wrap;gap:8px}
+.qact button,.addbtn{flex:1 1 150px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:.85rem;padding:10px 14px}
+.addbtn{width:100%;margin-bottom:10px}
+.qact button+button{background:var(--card);color:var(--deep);border:1.5px solid var(--bd)}
+.dhelp{margin:-6px 0 14px;font-size:.84rem;color:var(--fg2);line-height:1.5}
+.lfd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:10px;border-radius:14px;border:1.5px dashed var(--pri);color:var(--deep);font-weight:700;font-size:.85rem}
+.dmain #al .abtn{width:auto;height:auto;min-height:40px;display:inline-flex;align-items:center;gap:6px;margin:2px;padding:6px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--deep);font-size:.76rem;font-weight:700}
+.dash{grid-template-areas:"head" "quick" "stat" "main"}
+@media(min-width:900px){.dash{grid-template-areas:"head head" "menu quick" "menu stat" "menu main";grid-template-rows:auto auto auto 1fr}}
 @media(max-width:420px){.dmain{padding:12px}.dstat button{padding:10px}}
 </style>
 </head>
@@ -1628,9 +1637,14 @@ function vAdmin(){
   return `<div class="dash">
   <div class="dhead"><div><b>Dashboard Admin</b><small>${esc(user.email)}</small></div><a class="chip" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i> Lihat toko</a>${keluar}</div>
   <div class="dmenu" id="dmenu" popover role="navigation" aria-label="Menu admin">${groups.map(([g,ms])=>`<div class="dgrp"><span>${g}</span><div>${ms.map(mbtn).join("")}</div></div>`).join("")}</div>
+  <div class="qact">
+    <button type="button" data-a="qadd" data-i="products"><i class="fa-solid fa-plus"></i> Tambah produk</button>
+    <button type="button" data-a="tab" data-i="orders"><i class="fa-solid fa-receipt"></i> Cek pesanan</button>
+    <button type="button" data-a="tab" data-i="fin"><i class="fa-solid fa-wallet"></i> Catat keuangan</button>
+  </div>
   <div class="dstat">${statHTML()}</div>
   <div class="dbar" role="navigation" aria-label="Menu cepat">${utama.map(k=>mbtn(semua.find(m=>m[0]===k))).join("")}<button type="button" popovertarget="dmenu" class="${utama.includes(adm.tab)?"":"on"}"><i class="fa-solid fa-grip"></i><em>Semua</em></button></div>
-  <section class="dmain"><h2><i class="fa-solid fa-${aktif[2]}"></i> ${aktif[1]}</h2><div id="af"></div><div id="al"></div></section>
+  <section class="dmain"><h2><i class="fa-solid fa-${aktif[2]}"></i> ${aktif[1]}</h2><p class="dhelp">${BANTU[adm.tab]||""}</p><div id="af"></div><div id="al"></div></section>
   </div>`;
 }
 
@@ -1657,18 +1671,20 @@ function fld([k,l,t],v){
   return `<label>${l}<input ${n} type="${t}" value="${esc(v)}">${showUpload?`<input type="file" accept="image/*" data-up="1">`:""}</label>`;
 }
 
+const BANTU={orders:"Cek pesanan masuk, lalu tekan Konfirmasi terjual setelah dibayar. Stok berkurang otomatis.",inv:"Lihat sisa stok dan jumlah terjual. Tekan + Stok saat barang datang.",fin:"Lihat laba dan catat uang masuk atau keluar.",products:"Tambah produk baru, atau tekan Ubah untuk mengganti foto, harga, dan stok.",categories:"Kelompok produk yang tampil di toko.",bundles:"Gabungan beberapa produk dengan satu harga.",discounts:"Potongan harga untuk produk.",promos:"Kode promo untuk pembeli.",testimonials:"Setujui, sembunyikan, atau hapus ulasan pembeli.",settings:"Kontak dan info toko yang dilihat pembeli.",admins:"Atur siapa yang boleh membuka dashboard ini."};
 function adminForm(){
   const t=adm.tab,el=$("#af");if(!el)return;
   if(t==="inv"){el.innerHTML=`<label class="srch"><input id="iq" class="q" placeholder="Cari barang..." value="${esc(adm.q)}"></label>`;return}
   if(t==="fin"){finTools(el);return}
   if(t==="orders"||t==="testimonials"||t==="admins"){el.innerHTML="";return}
+  if(t!=="settings"&&!adm.edit&&!adm.add){el.innerHTML=`<button type="button" class="addbtn" data-a="qadd" data-i="${t}"><i class="fa-solid fa-plus"></i> Tambah ${S[t].t}</button><label class="srch"><input id="lq" class="q" placeholder="Cari ${S[t].t.toLowerCase()}..." value="${esc(adm.lq||"")}"></label>`;return}
   let v=t==="settings"?D.settings:(adm.edit?D[t][adm.edit]:{})||{};
   if(t==="products"&&adm.edit)v={...v,cost:(D.costs[adm.edit]||{}).cost};
   el.innerHTML=`<form class="f" id="fm">
     <b>${adm.edit?"Edit":"Tambah"} ${S[t].t}</b>
     ${S[t].f.map(f=>fld(f,v[f[0]])).join("")}
     <button class="btn fill">Simpan</button>
-    ${adm.edit?`<button type="button" class="chip" data-a="cancel">Batal</button>`:""}
+    ${t!=="settings"?`<button type="button" class="chip" data-a="cancel">Batal</button>`:""}
   </form>`;
 }
 
@@ -1694,7 +1710,8 @@ function adminList(){
     el.innerHTML=`<button class="btn fill" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button>`;
     return;
   }
-  el.innerHTML=L(t).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small style="color:var(--mut)">${t==="products"?prodSub(x):t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span>${t==="products"?`<button data-a="qr" data-i="${x.id}" aria-label="Barcode"><i class="fa-solid fa-barcode"></i></button>`:""}<button data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i></button><button data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i></button></span></div>`).join("")||`<div class="empty"><i class="fa-solid fa-inbox"></i><p>Belum ada data.</p></div>`;
+  const cari=(adm.lq||"").toLowerCase();
+  el.innerHTML=L(t).filter(x=>String(x.name||x.title||x.code||"").toLowerCase().includes(cari)).map(x=>`<div class="it"><span><b>${esc(x.name||x.title)}</b><br><small style="color:var(--mut)">${t==="products"?prodSub(x):t==="bundles"?rp(x.price):t==="discounts"?(+x.percent||0)+"%":t==="promos"?esc(x.code):""}</small></span><span>${t==="products"?`<button class="abtn" data-a="qr" data-i="${x.id}"><i class="fa-solid fa-barcode"></i> Barcode</button>`:""}<button class="abtn" data-a="edit" data-i="${x.id}"><i class="fa-solid fa-pen"></i> Ubah</button><button class="abtn" data-a="del" data-i="${x.id}"><i class="fa-solid fa-trash"></i> Hapus</button></span></div>`).join("")||`<div class="empty"><i class="fa-solid fa-inbox"></i><p>Belum ada data.</p></div>`;
 }
 
 
@@ -1754,7 +1771,7 @@ function finTools(el){
   const pre=[["today","Hari ini"],["7","7 hari"],["month","Bulan ini"],["year","Tahun ini"],["all","Semua"]];
   el.innerHTML=`<div class="chips fp">${pre.map(([k,l])=>`<button class="chip ${adm.pre===k?"on":""}" data-a="fpre" data-i="${k}">${l}</button>`).join("")}</div>
   <div class="fdates"><label>Dari<input type="date" id="ff" value="${esc(adm.from)}"></label><label>Sampai<input type="date" id="ft" value="${esc(adm.to)}"></label></div>
-  <form class="f" id="lf"><b>Catat pemasukan / pengeluaran</b>
+  <details class="lfd"><summary><i class="fa-solid fa-plus"></i> Catat pemasukan / pengeluaran</summary><form class="f" id="lf">
     <label>Jenis<select name="type"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></label>
     <label>Kategori<select name="cat"></select></label>
     <label class="lp">Produk (opsional, mengurangi stok)<select name="pid"><option value="">— tanpa produk —</option>${L("products").map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
@@ -1763,7 +1780,7 @@ function finTools(el){
     <label>Tanggal<input type="date" name="date" value="${ymd(Date.now())}"></label>
     <label>Catatan<input name="note" maxlength="120" placeholder="Opsional"></label>
     <button class="btn fill">Simpan catatan</button>
-  </form>`;
+  </form></details>`;
   lfSync();
 }
 function lfSync(){
@@ -2186,7 +2203,7 @@ async ucfm(id){
   try{await b.commit();toast("Konfirmasi dibatalkan")}catch(e){toast("Gagal: "+e.code)}
 },
 ofl(i){adm.of=i;adminList()},
-einv(i){adm.tab="products";adm.edit=i;paint();scrollTo(0,0)},
+einv(i){adm.tab="products";adm.edit=i;adm.add=false;paint();scrollTo(0,0)},
 rs(i){
   const p=D.products[i];if(!p)return;
   $("#md").classList.add("open");
@@ -2219,9 +2236,10 @@ async dled(i){
 },
 tphx(){tph="";const pe=$("#tpv");if(pe){pe.style.backgroundImage="";pe.classList.remove("has")};const i=$("#tph");if(i)i.value=""},
 zoom(i){const x=D.testimonials[i];if(!x||!phOk(x.img))return;$("#md").classList.add("open");$("#mb").innerHTML=`<img class="zoomimg" src="${esc(x.img)}" alt="Foto testimoni"><button class="chip" data-a="closem">Tutup</button>`},
-tab(i){adm.tab=i;adm.edit=null;paint();if(innerWidth<900){const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})}},
+tab(i){adm.tab=i;adm.edit=null;adm.add=false;adm.lq="";paint();if(innerWidth<900){const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})}},
 edit(i){adm.edit=i;adminForm();scrollTo(0,0)},
-cancel(){adm.edit=null;adminForm()},
+cancel(){adm.edit=null;adm.add=false;adminForm()},
+qadd(i){adm.tab=i;adm.edit=null;adm.add=true;adm.lq="";paint();const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})},
 tw(){
   tph="";
   $("#md").classList.add("open");
@@ -2324,7 +2342,7 @@ document.addEventListener("submit",async e=>{
       await setDoc(ref,t==="settings"?o:{...o,ts:((adm.edit&&D[t][adm.edit])||{}).ts||Date.now()});
       if(t==="products")await setDoc(doc(db,"costs",ref.id),{cost:costVal});
       if(old!==null&&o.stock!==old){const d=o.stock-old,now=Date.now();await addDoc(collection(db,"ledger"),{type:"out",cat:"stok",label:d>0?"Stok awal / koreksi tambah":"Koreksi kurang",amount:0,date:now,note:o.name,productId:ref.id,pcs:d,ts:now})}
-      adm.edit=null;adminForm();
+      adm.edit=null;adm.add=false;adminForm();
       if(t==="settings")updateHeroBg();
       toast("Tersimpan");
     }catch(err){toast("Gagal: "+err.code)}
@@ -2343,6 +2361,8 @@ document.addEventListener("submit",async e=>{
     }catch(err){f.querySelector("#er").textContent={"auth/invalid-credential":"Email atau password salah.","auth/email-already-in-use":"Email sudah terdaftar, silakan Masuk.","auth/operation-not-allowed":"Aktifkan Email/Password di Firebase Authentication.","auth/too-many-requests":"Terlalu banyak percobaan, coba lagi nanti.","auth/network-request-failed":"Tidak ada koneksi internet."}[err.code]||err.code}
   }
 });
+
+addEventListener("input",e=>{if(e.target.id==="lq"){adm.lq=e.target.value;adminList()}});
 
 /* ---- Firebase listeners ---- */
 for(const k of ["categories","products","discounts","promos","bundles","settings","testimonials"])
