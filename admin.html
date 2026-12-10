@@ -1150,6 +1150,53 @@ header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!imp
 .mx .qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--deep)}
 .mx .qty b{min-width:20px;text-align:center}
 .prv{position:absolute;left:8px;bottom:8px;z-index:2;background:#333;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.dash{display:grid;gap:16px;padding:16px 0 40px;grid-template-areas:"head" "stat" "main";grid-template-columns:minmax(0,1fr)}
+.dhead{grid-area:head;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(120deg,#5c1740,#a8286b);color:#fff;border-radius:20px;padding:18px 20px}
+.dhead>div{flex:1;min-width:180px}.dhead b{display:block;font-size:1.25rem}.dhead small{font-size:.78rem;opacity:.85;overflow-wrap:anywhere}
+.dhead .chip{background:#fff;border-color:#fff;color:#5c1740;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.dstat{grid-area:stat;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dstat button{display:grid;gap:2px;text-align:left;background:var(--card);border:1px solid var(--bd2);border-radius:16px;padding:12px 14px;color:var(--fg2);font-size:.76rem;line-height:1.35}
+.dstat b{font-size:1.5rem;color:var(--deep)}.dstat .warn b{color:#c2410c}
+.dmain{grid-area:main;min-width:0;scroll-margin-top:90px;background:var(--card);border:1px solid var(--bd2);border-radius:20px;padding:16px}
+.dmain h2{display:flex;align-items:center;gap:12px;font-size:1.2rem;color:var(--deep);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--bd2)}
+.dmain h2 i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--pri-soft);font-size:1rem}
+.dmain #al .it{border-radius:14px;flex-wrap:wrap}
+.dmain input,.dmain select,.dmain textarea{max-width:100%;min-width:0}
+.dmenu button,.dbar button{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;color:var(--fg);font-weight:600;line-height:1.25;text-align:center}
+.dmenu em,.dbar em{font-style:normal;overflow-wrap:anywhere}
+.dmenu i,.dbar i{color:var(--deep)}
+.dmenu u,.dbar u{text-decoration:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#d92d20;color:#fff;font-size:.65rem;display:grid;place-items:center}
+.dgrp>span{display:block;font-size:.74rem;font-weight:700;color:var(--mut);margin:0 6px 4px}
+.dmenu button.on{background:var(--deep);color:#fff}.dmenu button.on i{color:#fff}
+@media(max-width:899px){
+  .dash{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .dbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--bd2);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(92,23,64,.10)}
+  .dbar button{flex-direction:column;gap:4px;min-height:54px;font-size:.68rem;border-radius:12px}
+  .dbar button i{font-size:1.15rem}
+  .dbar button.on{background:var(--pri-soft);color:var(--deep)}
+  .dbar u{position:absolute;top:3px;left:calc(50% + 6px)}
+  .dmenu{display:none}
+  .dmenu:popover-open{display:grid;gap:14px;position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:85dvh;overflow-y:auto;border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--fg);padding:20px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+  .dmenu::backdrop{background:rgba(61,26,46,.45)}
+  .dgrp>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dmenu button{flex-direction:column;gap:6px;min-height:72px;padding:8px 4px;border-radius:14px;border:1px solid var(--bd2);font-size:.78rem}
+  .dmenu button i{font-size:1.15rem}
+  .dmenu u{position:absolute;top:6px;right:6px}
+}
+@media(min-width:900px){
+  .dash{grid-template-columns:230px minmax(0,1fr);grid-template-areas:"head head" "menu stat" "menu main";grid-template-rows:auto auto 1fr;align-items:start}
+  .dbar{display:none}
+  .dmenu,.dmenu[popover]{grid-area:menu;display:grid;gap:10px;position:sticky;top:88px;inset:auto;margin:0;width:auto;height:auto;overflow:visible;background:var(--card);color:var(--fg);border:1px solid var(--bd2);border-radius:20px;padding:12px 10px}
+  .dmenu[popover]{position:sticky;top:88px}
+  .dgrp>div{display:grid;gap:2px}
+  .dmenu button{justify-content:flex-start;gap:12px;min-height:36px;padding:6px 12px;border-radius:10px;font-size:.85rem;text-align:left}
+  .dmenu button i{width:20px;text-align:center}
+  .dmenu button:not(.on):hover{background:var(--pri-soft)}
+  .dmenu u{margin-left:auto}
+}
+@media(min-width:900px) and (max-height:660px){.dmenu,.dmenu[popover]{position:static}}
+@media(max-width:899px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:420px){.dmain{padding:12px}.dstat button{padding:10px}}
 </style>
 </head>
 <body>
@@ -1569,9 +1616,24 @@ function vAdmin(){
     <form class="au" id="au"><input name="email" type="email" placeholder="Email" autocomplete="username" required><input name="pw" type="password" placeholder="Password" autocomplete="current-password" minlength="6" required><div id="er"></div><button class="btn fill" style="width:100%">Masuk</button></form>
     <button class="chip" data-a="mode" data-i="up">Belum punya akun? Daftar</button></div>`;
   if(!isAdmin)return `<div class="empty"><i class="fa-solid fa-shield-halved"></i><p>${esc(user.email)} belum terdaftar sebagai admin.<br><small>UID: <b style="user-select:all">${user.uid}</b></small></p>${ownerExists?"":`<button class="btn fill" data-a="claim">Jadikan saya admin pertama</button>`} ${keluar}</div>`;
-  return `<h2 class="sec">Dashboard Admin</h2>${keluar}
-  <div class="tabs">${["orders","inv","fin","testimonials","admins",...Object.keys(S)].map(t=>`<button class="chip ${t===adm.tab?"on":""}" data-a="tab" data-i="${t}">${t==="orders"?"Pesanan":t==="inv"?"Barang":t==="fin"?"Keuangan":t==="testimonials"?"Testimoni":t==="admins"?"Admin":S[t].t}</button>`).join("")}</div>
-  <div id="af"></div><div id="al"></div>`;
+  const groups=[["Penjualan",[["orders","Pesanan","receipt"],["inv","Barang","boxes-stacked"],["fin","Keuangan","wallet"]]],
+    ["Katalog",[["products","Produk","shirt"],["categories","Kategori","tags"],["bundles","Bundle","gift"]]],
+    ["Promosi",[["discounts","Diskon","percent"],["promos","Promo","bullhorn"],["testimonials","Testimoni","star"]]],
+    ["Pengaturan",[["settings","Kontak","address-book"],["admins","Admin","user-shield"]]]];
+  const semua=groups.flatMap(g=>g[1]),aktif=semua.find(m=>m[0]===adm.tab)||["","",""],baru=L("orders").filter(o=>(o.status||"baru")==="baru").length;
+  const utama=["orders","inv","fin","products"],habis=L("products").filter(p=>tracked(p)&&soldOut(p)).length;
+  const mbtn=([k,l,ic])=>`<button type="button" class="${k===adm.tab?"on":""}" data-a="tab" data-i="${k}" ${k===adm.tab?'aria-current="page"':""}><i class="fa-solid fa-${ic}"></i><em>${l}</em>${k==="orders"&&baru?`<u>${baru}</u>`:""}</button>`;
+  return `<div class="dash">
+  <div class="dhead"><div><b>Dashboard Admin</b><small>${esc(user.email)}</small></div><a class="chip" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i> Lihat toko</a>${keluar}</div>
+  <div class="dmenu" id="dmenu" popover role="navigation" aria-label="Menu admin">${groups.map(([g,ms])=>`<div class="dgrp"><span>${g}</span><div>${ms.map(mbtn).join("")}</div></div>`).join("")}</div>
+  <div class="dstat">
+    <button type="button" data-a="tab" data-i="orders" class="${baru?"warn":""}"><b>${baru}</b>Pesanan baru</button>
+    <button type="button" data-a="tab" data-i="products"><b>${L("products").length}</b>Produk</button>
+    <button type="button" data-a="tab" data-i="inv" class="${habis?"warn":""}"><b>${habis}</b>Stok habis</button>
+  </div>
+  <div class="dbar" role="navigation" aria-label="Menu cepat">${utama.map(k=>mbtn(semua.find(m=>m[0]===k))).join("")}<button type="button" popovertarget="dmenu" class="${utama.includes(adm.tab)?"":"on"}"><i class="fa-solid fa-grip"></i><em>Semua</em></button></div>
+  <section class="dmain"><h2><i class="fa-solid fa-${aktif[2]}"></i> ${aktif[1]}</h2><div id="af"></div><div id="al"></div></section>
+  </div>`;
 }
 
 const tierRow=(x={})=>`<div class="rw"><input data-f="name" placeholder="Nama paket (mis. Paket 1)" value="${esc(x.name||"")}"><input data-f="qty" type="number" min="1" inputmode="numeric" placeholder="Isi (pcs)" value="${esc(x.qty||"")}"><input data-f="price" type="number" min="0" inputmode="numeric" placeholder="Harga paket (Rp)" value="${esc(x.price||"")}"><button type="button" class="rx" data-a="rmrow" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`;
@@ -2147,7 +2209,7 @@ async dled(i){
 },
 tphx(){tph="";const pe=$("#tpv");if(pe){pe.style.backgroundImage="";pe.classList.remove("has")};const i=$("#tph");if(i)i.value=""},
 zoom(i){const x=D.testimonials[i];if(!x||!phOk(x.img))return;$("#md").classList.add("open");$("#mb").innerHTML=`<img class="zoomimg" src="${esc(x.img)}" alt="Foto testimoni"><button class="chip" data-a="closem">Tutup</button>`},
-tab(i){adm.tab=i;adm.edit=null;paint()},
+tab(i){adm.tab=i;adm.edit=null;paint();if(innerWidth<900){const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})}},
 edit(i){adm.edit=i;adminForm();scrollTo(0,0)},
 cancel(){adm.edit=null;adminForm()},
 tw(){
