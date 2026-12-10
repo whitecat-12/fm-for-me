@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff4f9a">
-<title>For Me Online — Knitwear &amp; Women’s Fashion Wholesale</title>
+<title>Admin · For Me Online — Knitwear &amp; Women’s Fashion Wholesale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -991,17 +991,14 @@ main,.wrap>*,.grid>*,.best>*,.cats2>*,.tms>*,.why>*{min-width:0}
 .hours{padding:16px 20px 18px;background:rgba(255,255,255,.75);border-top:1px solid var(--bd)}
 .hours-t{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--deep);margin-bottom:10px}
 .hours-t i{color:var(--pri)}
-.hours ul{list-style:none;margin:0;padding:0}
-.hours li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:8px 12px;font-size:.85rem;border-bottom:1px solid var(--bd)}
-.hours li:last-child{border-bottom:0}
-.hours li span{font-weight:600;color:var(--fg2)}
-.hours li em{font-style:normal;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hours li.today{background:var(--pri-soft);border-radius:10px;border-bottom-color:transparent}
-.hours li.today span,.hours li.today em{color:var(--deep);font-weight:800}
-.hours li.today span::after{content:" (hari ini)";font-weight:500;font-size:.75rem}
-.hours-s{margin-left:auto;font-size:.72rem;padding:3px 10px;border-radius:999px;background:#fde4e4;color:#a11d2b}
-.hours-s.buka{background:#dcf5e3;color:#146c2e}
-@media(max-width:760px){.hours{padding:14px 14px 16px}}
+.hours ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 22px}
+.hours li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;font-size:.84rem}
+.hours li span{font-weight:700;color:var(--fg2)}
+.hours li em{font-style:normal;font-weight:600;color:var(--fg)}
+.hours li.today{background:var(--pri-soft);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.hours li.today span{color:var(--deep)}
+.hours li.today::after{content:'Hari ini';font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--pri);padding:2px 8px;border-radius:999px;order:3}
+@media(max-width:760px){.hours{padding:14px 14px 16px}.hours ul{grid-template-columns:1fr}}
 
 /* =====================================================================
    Produk: galeri, varian warna, bundel grosir, video
@@ -1142,6 +1139,8 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
   .oact .chip,.oact select{flex:1 1 auto;text-align:center;justify-content:center}
 }
 .oact{min-width:0;max-width:100%}
+header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!important}
+.adm-login{max-width:340px;margin:40px auto;display:grid;gap:12px;text-align:center}
 .mix{display:grid;gap:8px}
 .mx{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px}
 .mx .img{width:44px;height:44px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
@@ -1150,7 +1149,6 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
 .mx .qty{display:flex;align-items:center;gap:10px}
 .mx .qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--deep)}
 .mx .qty b{min-width:20px;text-align:center}
-#n-ready{display:none!important}
 .prv{position:absolute;left:8px;bottom:8px;z-index:2;background:#333;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
 </style>
 </head>
@@ -1158,7 +1156,7 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
 
 <header>
   <div class="wrap bar">
-    <a href="#home" class="logo">
+    <a href="index.html" class="logo">
       <img src="logo.jpg" alt="For Me Online">
       <div class="lw"><b>For Me Online</b><em>For you, from us.</em></div>
     </a>
@@ -1191,7 +1189,7 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
     <div class="loc-map">
       <div class="mapbox" id="mapbox"></div>
       <div class="hours">
-        <b class="hours-t"><i class="fa-regular fa-clock"></i> Jam Buka<span class="hours-s" id="hs"></span></b>
+        <b class="hours-t"><i class="fa-regular fa-clock"></i> Jam Buka</b>
         <ul id="hours">
           <li data-d="1"><span>Senin</span><em>09.00 – 21.00</em></li>
           <li data-d="2"><span>Selasa</span><em>09.00 – 21.00</em></li>
@@ -1287,7 +1285,8 @@ async function initMap(){
 }
 
 const $=s=>document.querySelector(s),rp=n=>"Rp"+(+n||0).toLocaleString("id-ID");
-initMap();
+if(location.hash!=="#admin")history.replaceState(null,"","#admin");
+let authReady=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const D={categories:{},products:{},discounts:{},promos:{},bundles:{},settings:{},orders:{},costs:{},ledger:{}};
 const L=k=>Object.entries(D[k]||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ts||0)-(b.ts||0));
@@ -1564,9 +1563,13 @@ function vProd(id){
 }
 
 function vAdmin(){
-  if(!user)return `<div class="empty"><i class="fa-solid fa-lock"></i><p>Masuk dulu sebagai admin.</p><button class="btn fill" data-a="acct">Masuk</button></div>`;
-  if(!isAdmin)return `<div class="empty"><i class="fa-solid fa-shield-halved"></i><p>Akun ini bukan admin.${ownerExists?`<br>Minta admin lain menambahkan akunmu di tab Admin.`:`<br>Belum ada admin. Klaim sekarang:`}</p>${ownerExists?"":`<button class="btn fill" data-a="claim">Jadikan saya admin pertama</button>`}</div>`;
-  return `<h2 class="sec">Dashboard Admin</h2>
+  const keluar=`<button class="chip" data-a="out"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>`;
+  if(!authReady)return `<div class="empty"><p>Memeriksa akun...</p></div>`;
+  if(!user)return `<div class="adm-login"><h2 class="sec">Masuk Admin</h2>
+    <form class="au" id="au"><input name="email" type="email" placeholder="Email" autocomplete="username" required><input name="pw" type="password" placeholder="Password" autocomplete="current-password" minlength="6" required><div id="er"></div><button class="btn fill" style="width:100%">Masuk</button></form>
+    <button class="chip" data-a="mode" data-i="up">Belum punya akun? Daftar</button></div>`;
+  if(!isAdmin)return `<div class="empty"><i class="fa-solid fa-shield-halved"></i><p>${esc(user.email)} belum terdaftar sebagai admin.<br><small>UID: <b style="user-select:all">${user.uid}</b></small></p>${ownerExists?"":`<button class="btn fill" data-a="claim">Jadikan saya admin pertama</button>`} ${keluar}</div>`;
+  return `<h2 class="sec">Dashboard Admin</h2>${keluar}
   <div class="tabs">${["orders","inv","fin","testimonials","admins",...Object.keys(S)].map(t=>`<button class="chip ${t===adm.tab?"on":""}" data-a="tab" data-i="${t}">${t==="orders"?"Pesanan":t==="inv"?"Barang":t==="fin"?"Keuangan":t==="testimonials"?"Testimoni":t==="admins"?"Admin":S[t].t}</button>`).join("")}</div>
   <div id="af"></div><div id="al"></div>`;
 }
@@ -1770,14 +1773,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q")bu
 let pendingGo=null;
 const scrollToId=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
 function paint(){
-  if(location.hash.startsWith("#admin"))return location.replace("admin.html");
-  const [pg,sub]=(location.hash.slice(1)||"home").split("/"),a=$("#app");
+  const pg="admin",sub="",a=$("#app");
   const home=!["ready","p","admin"].includes(pg);
   document.body.classList.toggle("is-home",home);
   document.body.classList.toggle("is-admin",pg==="admin");
   $("#lokasi").hidden=!home;$("#cta").hidden=!home;
-  const wib=new Date(Date.now()+7*36e5),dow=wib.getUTCDay(),buka=wib.getUTCHours()>=9&&wib.getUTCHours()<21,hs=$("#hs");
-  if(hs){hs.textContent=buka?"Buka sekarang":"Sedang tutup";hs.classList.toggle("buka",buka)}document.querySelectorAll("#hours li").forEach(li=>li.classList.toggle("today",+li.dataset.d===dow));
+  const dow=new Date().getDay();document.querySelectorAll("#hours li").forEach(li=>li.classList.toggle("today",+li.dataset.d===dow));
   $("#n-home").classList.toggle("on",home);
   $("#n-ready").classList.toggle("on",pg==="ready");
   $("#n-admin").classList.toggle("on",pg==="admin");
@@ -1786,7 +1787,7 @@ function paint(){
   if(pg==="admin"&&isAdmin){adminForm();adminList()}
   hydrate();
   updateHeroBg();
-  const s={...D.settings,ig:D.settings.ig||"formeonline.id",tt:D.settings.tt||"formeonline.id"};
+  const s=D.settings;
   const wa=s.wa||DEFAULT_WA;
   $("#chatadm").href=`https://wa.me/${wa}?text=${encodeURIComponent("Halo admin For Me Online, saya mau tanya soal grosir")}`;
   $("#shop").textContent=s.shop||"For Me Online";
@@ -1995,7 +1996,7 @@ cartx(){$("#dr").classList.remove("open")},
 acct(){authModal()},
 closem(){pend=false;$("#md").classList.remove("open")},
 mode(i){mode=i;authModal()},
-async out(){await signOut(auth);$("#md").classList.remove("open")},
+async out(){mode="in";await signOut(auth);$("#md").classList.remove("open")},
 add(i){
   const p=D.products[i];if(!p)return;
   if(soldOut(p)){toast("Stok habis");return}
@@ -2061,10 +2062,9 @@ async share(i){
   await shareOrCopy(d,d.url,"Link produk disalin");
 },
 async shareC(){
-  const s={...D.settings,ig:D.settings.ig||"formeonline.id",tt:D.settings.tt||"formeonline.id"},wa=s.wa||DEFAULT_WA,tx=`${s.shop||"For Me Online"}\n`
+  const s=D.settings,wa=s.wa||DEFAULT_WA,tx=`${s.shop||"For Me Online"}\n`
     +(wa?`WhatsApp: https://wa.me/${wa}\n`:"")
     +(s.ig?`Instagram: https://instagram.com/${s.ig}\n`:"")
-    +(s.tt?`TikTok: https://tiktok.com/@${String(s.tt).replace(/^@/,"")}\n`:"")
     +(s.tg?`Telegram: https://t.me/${s.tg}`:"");
   await shareOrCopy({title:s.shop||"For Me Online",text:tx},tx.trim(),"Kontak disalin");
 },
@@ -2258,6 +2258,7 @@ document.addEventListener("submit",async e=>{
     }catch(err){toast("Gagal: "+err.code)}
   }
   if(f.id==="au"){
+    mode=f.querySelector('[name="phone"]')?"up":"in";
     const v=Object.fromEntries(new FormData(f));
     try{
       if(mode==="up"){
@@ -2267,7 +2268,7 @@ document.addEventListener("submit",async e=>{
       }else await signInWithEmailAndPassword(auth,v.email,v.pw);
       user=auth.currentUser;$("#md").classList.remove("open");
       if(pend){pend=false;placeOrder()}
-    }catch(err){$("#er").textContent=err.code}
+    }catch(err){f.querySelector("#er").textContent={"auth/invalid-credential":"Email atau password salah.","auth/email-already-in-use":"Email sudah terdaftar, silakan Masuk.","auth/operation-not-allowed":"Aktifkan Email/Password di Firebase Authentication.","auth/too-many-requests":"Terlalu banyak percobaan, coba lagi nanti.","auth/network-request-failed":"Tidak ada koneksi internet."}[err.code]||err.code}
   }
 });
 
@@ -2309,7 +2310,7 @@ onAuthStateChanged(auth,async u=>{
     try{isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(e){}
     if(isAdmin)watchOrders();
   }
-  $("#n-admin").hidden=!isAdmin;
+  authReady=true;
   paint();
 });
 paint();
