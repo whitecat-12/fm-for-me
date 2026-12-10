@@ -991,14 +991,17 @@ main,.wrap>*,.grid>*,.best>*,.cats2>*,.tms>*,.why>*{min-width:0}
 .hours{padding:16px 20px 18px;background:rgba(255,255,255,.75);border-top:1px solid var(--bd)}
 .hours-t{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--deep);margin-bottom:10px}
 .hours-t i{color:var(--pri)}
-.hours ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 22px}
-.hours li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;font-size:.84rem}
-.hours li span{font-weight:700;color:var(--fg2)}
-.hours li em{font-style:normal;font-weight:600;color:var(--fg)}
-.hours li.today{background:var(--pri-soft);box-shadow:inset 0 0 0 1.5px var(--pri)}
-.hours li.today span{color:var(--deep)}
-.hours li.today::after{content:'Hari ini';font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--pri);padding:2px 8px;border-radius:999px;order:3}
-@media(max-width:760px){.hours{padding:14px 14px 16px}.hours ul{grid-template-columns:1fr}}
+.hours ul{list-style:none;margin:0;padding:0}
+.hours li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:8px 12px;font-size:.85rem;border-bottom:1px solid var(--bd)}
+.hours li:last-child{border-bottom:0}
+.hours li span{font-weight:600;color:var(--fg2)}
+.hours li em{font-style:normal;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours li.today{background:var(--pri-soft);border-radius:10px;border-bottom-color:transparent}
+.hours li.today span,.hours li.today em{color:var(--deep);font-weight:800}
+.hours li.today span::after{content:" (hari ini)";font-weight:500;font-size:.75rem}
+.hours-s{margin-left:auto;font-size:.72rem;padding:3px 10px;border-radius:999px;background:#fde4e4;color:#a11d2b}
+.hours-s.buka{background:#dcf5e3;color:#146c2e}
+@media(max-width:760px){.hours{padding:14px 14px 16px}}
 
 /* =====================================================================
    Produk: galeri, varian warna, bundel grosir, video
@@ -1178,7 +1181,7 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
     <div class="loc-map">
       <div class="mapbox" id="mapbox"></div>
       <div class="hours">
-        <b class="hours-t"><i class="fa-regular fa-clock"></i> Jam Buka</b>
+        <b class="hours-t"><i class="fa-regular fa-clock"></i> Jam Buka<span class="hours-s" id="hs"></span></b>
         <ul id="hours">
           <li data-d="1"><span>Senin</span><em>09.00 – 21.00</em></li>
           <li data-d="2"><span>Selasa</span><em>09.00 – 21.00</em></li>
@@ -1730,7 +1733,8 @@ function paint(){
   document.body.classList.toggle("is-home",home);
   document.body.classList.toggle("is-admin",pg==="admin");
   $("#lokasi").hidden=!home;$("#cta").hidden=!home;
-  const dow=new Date().getDay();document.querySelectorAll("#hours li").forEach(li=>li.classList.toggle("today",+li.dataset.d===dow));
+  const wib=new Date(Date.now()+7*36e5),dow=wib.getUTCDay(),buka=wib.getUTCHours()>=9&&wib.getUTCHours()<21,hs=$("#hs");
+  if(hs){hs.textContent=buka?"Buka sekarang":"Sedang tutup";hs.classList.toggle("buka",buka)}document.querySelectorAll("#hours li").forEach(li=>li.classList.toggle("today",+li.dataset.d===dow));
   $("#n-home").classList.toggle("on",home);
   $("#n-ready").classList.toggle("on",pg==="ready");
   $("#n-admin").classList.toggle("on",pg==="admin");
