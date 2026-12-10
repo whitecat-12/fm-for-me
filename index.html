@@ -1211,7 +1211,6 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
       <a href="#ready">Katalog</a>
       <button data-a="go" data-i="produk">Produk</button>
       <button data-a="go" data-i="lokasi">Lokasi Toko</button>
-      <a href="#admin">Masuk admin</a>
     </div>
     <div class="soc" id="soc"></div>
     <div class="ft-copy"><span>© 2026 For Me Online</span><button class="btn" data-a="shareC"><i class="fa-solid fa-share-nodes"></i> Bagikan kontak</button></div>
@@ -1725,6 +1724,7 @@ function dailyHTML(rows){
 let pendingGo=null;
 const scrollToId=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
 function paint(){
+  if(location.hash.startsWith("#admin"))return location.replace("admin.html");
   const [pg,sub]=(location.hash.slice(1)||"home").split("/"),a=$("#app");
   const home=!["ready","p","admin"].includes(pg);
   document.body.classList.toggle("is-home",home);
