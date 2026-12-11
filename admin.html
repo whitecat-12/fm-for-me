@@ -1208,6 +1208,38 @@ header nav,header .ib,header .chat-adm,#lokasi,#cta,.ft,.drawer{display:none!imp
 .dash{grid-template-areas:"head" "quick" "stat" "main"}
 @media(min-width:900px){.dash{grid-template-areas:"head head" "menu quick" "menu stat" "menu main";grid-template-rows:auto auto auto 1fr}}
 @media(max-width:420px){.dmain{padding:12px}.dstat button{padding:10px}}
+/* ---- isi dashboard ringkas ---- */
+.dash{gap:10px;padding-top:10px}
+.dhead{padding:12px 14px;border-radius:14px;gap:8px}.dhead b{font-size:1rem}.dhead small{font-size:.7rem}.dhead .chip{min-height:34px;padding:5px 12px;font-size:.74rem}
+.qact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qact button{min-height:40px;padding:6px;gap:5px;font-size:.72rem;border-radius:10px;line-height:1.2}
+.dstat{gap:6px}.dstat button{padding:8px 10px;border-radius:10px;font-size:.66rem;min-width:0;gap:0}.dstat b{font-size:1.1rem;overflow-wrap:anywhere}.dstat p{font-size:.68rem}
+.dmain{padding:12px;border-radius:14px}
+.dmain h2{font-size:1rem;gap:8px;margin-bottom:10px;padding-bottom:8px}.dmain h2 i{width:30px;height:30px;font-size:.8rem;border-radius:9px}
+.dhelp{font-size:.74rem;margin:-4px 0 10px}
+.addbtn,.lfd summary{min-height:40px;padding:8px 12px;font-size:.78rem;border-radius:10px;margin-bottom:8px}
+.dmain .chips{flex-wrap:wrap;overflow:visible;margin:8px 0;padding:0;gap:5px}.dmain .chips .chip{padding:5px 10px;font-size:.72rem}
+.dmain .f{padding:10px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.dmain .f input,.dmain .f select,.dmain .f textarea,.dmain .q{font-size:.84rem;padding-top:8px;padding-bottom:8px;width:100%;box-sizing:border-box}
+.dmain .f input[type=checkbox],.dmain .f input[type=radio]{width:auto}
+.dmain .fdates{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dmain .fdates label{min-width:0}.dmain .fdates input{width:100%;box-sizing:border-box;padding:7px 8px;font-size:.8rem}
+.dmain .sumg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.dmain .sc{padding:8px 10px;border-radius:10px;box-shadow:none}.dmain .sc small{font-size:.6rem}.dmain .sc b{font-size:.9rem}.dmain .sc.big b{font-size:1.2rem}
+.dmain .subh{font-size:.86rem;margin:12px 0 6px}
+.dmain #al{display:block;min-width:0}
+.dmain #al .it{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;margin-bottom:6px;font-size:.76rem;border-radius:10px;overflow-wrap:anywhere}
+.dmain #al .it>span:not(.stk),.dmain #al .inv .ii{flex:1 1 150px;min-width:0}
+.dmain .ith{width:38px}
+.dmain #al .abtn{min-height:34px;padding:4px 10px;margin:0;font-size:.7rem}
+.dmain .tblw{max-width:100%}.dmain .tbl{font-size:.74rem}.dmain .tbl th,.dmain .tbl td{padding:7px 8px}
+@media(max-width:599px){
+  .dmain .tbl,.dmain .tbl tbody,.dmain .tbl tfoot,.dmain .tbl tr{display:block;width:100%}
+  .dmain .tbl thead{display:none}
+  .dmain .tbl tr{padding:6px 0;border-top:1px solid var(--bd2)}
+  .dmain .tbl td,.dmain .tbl th{display:flex;justify-content:space-between;gap:10px;padding:2px 10px;white-space:normal;border:0!important;min-width:0!important;text-align:right}
+  .dmain .tbl td[data-l]::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}
+  .dmain .tbl td:first-child{font-weight:800;text-align:left}.dmain .tbl td:first-child::before{content:none}
+}
 </style>
 </head>
 <body>
@@ -1722,13 +1754,43 @@ const INCAT=[["penjualan","Penjualan produk (offline)"],["lain","Pemasukan lain"
 const OUTCAT=[["Operasional umum","Operasional umum"],["Ongkir","Ongkir"],["Iklan / promosi","Iklan / promosi"],["Gaji","Gaji"],["Sewa","Sewa"],["Packing","Packing"],["Lainnya","Lainnya"]];
 const scard=(l,v,c="")=>`<div class="sc"><small>${l}</small><b class="${c}">${v}</b></div>`;
 
+/* ---- printer struk (ESC/POS, 58 mm) ---- */
+let pOut=null,pNama="Belum tersambung";
+const BLE_SVC=["000018f0-0000-1000-8000-00805f9b34fb","0000ff00-0000-1000-8000-00805f9b34fb","0000ffe0-0000-1000-8000-00805f9b34fb","49535343-fe7d-4ae5-8fa9-9fafd205e455","e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
+const pStat=t=>{pNama=t;const el=$("#pst");if(el)el.textContent=t};
+async function sambungSPP(){
+  if(!navigator.serial)return toast("Browser ini belum mendukung Web Serial");
+  const port=await navigator.serial.requestPort();
+  if(!port.writable)await port.open({baudRate:9600});
+  pOut=async data=>{const w=port.writable.getWriter();try{await w.write(data)}finally{w.releaseLock()}};
+  pStat("Tersambung (SPP)");
+}
+async function sambungBLE(){
+  if(!navigator.bluetooth)return toast("Browser ini belum mendukung Web Bluetooth");
+  const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BLE_SVC});
+  const gatt=await dev.gatt.connect();let ch;
+  for(const sv of await gatt.getPrimaryServices()){ch=(await sv.getCharacteristics()).find(c=>c.properties.write||c.properties.writeWithoutResponse);if(ch)break}
+  if(!ch)throw new Error("Saluran cetak tidak ditemukan");
+  pOut=async data=>{if(!dev.gatt.connected)throw new Error("Printer terputus, sambungkan lagi");
+    for(let i=0;i<data.length;i+=20){const c=data.slice(i,i+20);await(ch.properties.write?ch.writeValueWithResponse(c):ch.writeValueWithoutResponse(c))}};
+  pStat("Tersambung (BLE) "+(dev.name||""));
+}
+async function cetak(teks){
+  if(!pOut)return toast("Sambungkan printer dulu");
+  const bersih=teks.replace(/\u00a0/g," ").replace(/[^\x0a\x20-\x7e]/g,"");
+  await pOut(new Uint8Array([27,64,...new TextEncoder().encode(bersih),10,10,10]));
+}
+const pAman=f=>f().catch(e=>{if(e.name!=="NotFoundError")toast("Printer: "+e.message)});
+const struk=x=>["STRUK PESANAN","-".repeat(32),new Date(x.ts).toLocaleString("id-ID"),"Nama: "+(x.name||""),x.code?"Kode: "+x.code:"","-".repeat(32),
+  ...(x.items||[]).map(i=>i.name+"\n  "+rp(i.price)),"-".repeat(32),"TOTAL: "+rp(x.total),"","Terima kasih"].filter((v,i)=>v!==""||i>5).join("\n");
+
 function ordList(el){
   const f=adm.of||"all",all=L("orders").sort((a,b)=>b.ts-a.ts);
   const isB=x=>!x.confirmed&&x.status!=="dibatalkan",isX=x=>x.status==="dibatalkan";
   const cnt={all:all.length,baru:all.filter(isB).length,terjual:all.filter(x=>x.confirmed).length,batal:all.filter(isX).length};
   const o=all.filter(x=>f==="all"||(f==="baru"&&isB(x))||(f==="terjual"&&x.confirmed)||(f==="batal"&&isX(x)));
   const ch=[["all","Semua"],["baru","Belum dikonfirmasi"],["terjual","Terjual"],["batal","Tidak terjual"]].map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-a="ofl" data-i="${k}">${l} (${cnt[k]})</button>`).join("");
-  el.innerHTML=`<div class="chips ofl">${ch}</div>`+(o.length?o.map(x=>{
+  el.innerHTML=`<details class="lfd"><summary><i class="fa-solid fa-print"></i> Printer struk</summary><p class="dhelp">Status: <b id="pst">${esc(pNama)}</b></p><div class="chips"><button class="chip" data-a="pspp">Sambung SPP</button><button class="chip" data-a="pble">Sambung BLE</button><button class="chip" data-a="ptes">Tes cetak</button></div></details><div class="chips ofl">${ch}</div>`+(o.length?o.map(x=>{
     const st=x.confirmed?"terjual":(x.status||"baru"),pf=+x.profit||0;
     const opt=["baru","diproses","dikirim","dibatalkan"];if(!opt.includes(st)&&st!=="terjual")opt.push(st);
     return `<div class="it ord ${x.confirmed?"done":""}">
@@ -1741,6 +1803,7 @@ function ordList(el){
         ${x.confirmed?`<button class="chip" data-a="ucfm" data-i="${x.id}"><i class="fa-solid fa-rotate-left"></i> Batalkan konfirmasi</button>`
         :`<select data-s="${x.id}">${opt.map(s=>`<option ${s===st?"selected":""}>${esc(s)}</option>`).join("")}</select>
         <button class="chip on" data-a="cfm" data-i="${x.id}"><i class="fa-solid fa-circle-check"></i> Konfirmasi terjual</button>${st==="dibatalkan"?"":`<button class="chip" data-a="nosale" data-i="${x.id}"><i class="fa-solid fa-ban"></i> Tidak terjual</button>`}`}
+        <button class="chip" data-a="pstruk" data-i="${x.id}"><i class="fa-solid fa-print"></i> Struk</button>
         <a class="chip" href="https://wa.me/${waNum(x.phone)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat</a>
         ${x.confirmed?"":`<button class="rx" data-a="del" data-i="${x.id}" aria-label="Hapus"><i class="fa-solid fa-trash"></i></button>`}
       </span></div>`}).join(""):`<div class="empty"><i class="fa-solid fa-receipt"></i><p>Belum ada pesanan.</p></div>`);
@@ -2238,6 +2301,10 @@ tphx(){tph="";const pe=$("#tpv");if(pe){pe.style.backgroundImage="";pe.classList
 zoom(i){const x=D.testimonials[i];if(!x||!phOk(x.img))return;$("#md").classList.add("open");$("#mb").innerHTML=`<img class="zoomimg" src="${esc(x.img)}" alt="Foto testimoni"><button class="chip" data-a="closem">Tutup</button>`},
 tab(i){adm.tab=i;adm.edit=null;adm.add=false;adm.lq="";paint();if(innerWidth<900){const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})}},
 edit(i){adm.edit=i;adminForm();scrollTo(0,0)},
+pspp(){pAman(sambungSPP)},
+pble(){pAman(sambungBLE)},
+ptes(){pAman(()=>cetak("TES CETAK\nPrinter siap dipakai."))},
+pstruk(i){const x=D.orders[i];if(x)pAman(()=>cetak(struk(x)))},
 cancel(){adm.edit=null;adm.add=false;adminForm()},
 qadd(i){adm.tab=i;adm.edit=null;adm.add=true;adm.lq="";paint();const m=$(".dmain");if(m)m.scrollIntoView({behavior:"smooth"})},
 tw(){
@@ -2363,6 +2430,9 @@ document.addEventListener("submit",async e=>{
 });
 
 addEventListener("input",e=>{if(e.target.id==="lq"){adm.lq=e.target.value;adminList()}});
+
+/* label kolom untuk tabel di layar HP */
+new MutationObserver(()=>document.querySelectorAll(".dmain .tbl:not([data-ok])").forEach(t=>{t.dataset.ok=1;const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());t.querySelectorAll("tbody tr,tfoot tr").forEach(r=>[...r.children].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]}))})).observe(document.body,{childList:true,subtree:true});
 
 /* ---- Firebase listeners ---- */
 for(const k of ["categories","products","discounts","promos","bundles","settings","testimonials"])
