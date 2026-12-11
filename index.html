@@ -1548,6 +1548,7 @@ function vProd(id){
       ${p.private?'<small class="stk-i dn"><i class="fa-solid fa-lock"></i> Private: hanya terlihat oleh admin</small>':""}
       <small class="mu">Kode produk: ${esc(kode(id))}</small>
       <div class="price big" id="tprice">${priceH(cur)}</div>
+      ${(p.promo||[]).map(r=>`<small class="pcs" style="display:block;color:#15803d;font-weight:700">${promoTeks(r)}</small>`).join("")}
       ${tracked(p)?`<small class="stk-i ${soldOut(p)?"dn":""}">${soldOut(p)?"Stok habis":"Stok tersedia: "+(+p.stock)+" pcs"}</small>`:""}
       <p class="desc">${esc(p.desc)}</p>
       <div id="cblk">${colorHTML(p)}</div>
@@ -1805,11 +1806,21 @@ addEventListener("hashchange",()=>{scrollTo(0,0);paint()});
 function lines(){return cart.map((c,i)=>{if(c.t==="b"){const b=D.bundles[c.id];return b&&bundleTampil(b)&&{name:"Bundle: "+b.name,price:+b.price,q:c.q||1,img:b.img,bits:b.items||[],i}}const p=D.products[c.id];if(!tampil(p))return null;const k=c.k??-1,v=c.v??-1,t=k>=0?(p.tiers||[])[k]:null,vr=v>=0?(p.variants||[])[v]:null;if(k>=0&&!t)return null;
   const mx=c.mix||[],mv=mx.length?(p.variants||[]).find(x=>x.name===mx[0][0]):null;
   return {name:p.name+(vr?` — ${vr.name}`:"")+(c.s?` (${c.s})`:"")+(t?` · ${t.name||"Paket"} (${t.qty} pcs)`:"")+(mx.length?` [${mx.map(x=>x[0]+" "+x[1]).join(", ")} per paket]`:""),price:t?tierPrice(p,t):pr(p),q:c.q||1,img:(vr&&vr.img)||(mv&&mv.img)||p.img,pid:c.id,upc:t?+t.qty:1,i}}).filter(Boolean)}
+const promoTeks=r=>`Beli min. ${(+r.min).toLocaleString("id-ID")} pcs: ${r.type==="rp"?"potongan "+rp(r.val):"diskon "+r.val+"%"}`;
+function promoProduk(l){
+  const g={};l.forEach(x=>{x.off=0;if(x.pid)(g[x.pid]=g[x.pid]||[]).push(x)});
+  for(const [id,xs] of Object.entries(g)){
+    const pcs=xs.reduce((n,x)=>n+x.q*(x.upc||1),0),s=xs.reduce((n,x)=>n+x.price*x.q,0);
+    const off=Math.max(0,...((D.products[id]||{}).promo||[]).filter(r=>pcs>=r.min).map(r=>Math.min(s,r.type==="rp"?+r.val:Math.round(s*r.val/100))));
+    let sisa=off;xs.forEach((x,i)=>{x.off=i===xs.length-1?sisa:Math.round(off*x.price*x.q/(s||1));sisa-=x.off});
+  }
+  return l.reduce((n,x)=>n+x.off,0);
+}
 function totals(){
-  const l=lines(),sub=l.reduce((s,x)=>s+x.price*x.q,0),
+  const l=lines(),sub=l.reduce((s,x)=>s+x.price*x.q,0),off=promoProduk(l),
   pm=L("promos").find(x=>code&&x.code&&x.code.toLowerCase()===code.toLowerCase()),
-  dc=pm?Math.round(sub*(+pm.percent||0)/100):0;
-  return {l,sub,dc,total:sub-dc,pm};
+  dc=pm?Math.round((sub-off)*(+pm.percent||0)/100):0;
+  return {l,sub,off,dc,total:sub-off-dc,pm};
 }
 const GEO="https://emsifa.github.io/api-wilayah-indonesia/api/";
 const tc=x=>String(x).toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
@@ -1848,6 +1859,7 @@ function renderCart(){
   if(!t.l.length)step=1;
   $("#stp").innerHTML=`<span class="${step===1?"on":"ok"}"><b>${step===1?1:'<i class="fa-solid fa-check"></i>'}</b>Keranjang</span><u></u><span class="${step===2?"on":""}"><b>2</b>Checkout</span>`;
   const sum=`<div class="srow"><span>Subtotal</span><span>${rp(t.sub)}</span></div>`
+    +(t.off?`<div class="srow"><span>Diskon produk</span><span>-${rp(t.off)}</span></div>`:"")
     +(t.dc?`<div class="srow"><span>Promo ${esc(t.pm.code)}</span><span>-${rp(t.dc)}</span></div>`:"")
     +`<div class="srow big"><span>Total</span><span>${rp(t.total)}</span></div>`;
   if(step===1){
@@ -1889,7 +1901,7 @@ async function placeOrder(){
   const t=totals();if(!t.l.length||!ckOk())return;
   const pay=t.total+uc,addr=`${ck.addr.trim()}, Kec. ${ck.kec}, ${ck.kab}, ${ck.prov}`;
   const o={uid:(auth.currentUser&&auth.currentUser.uid)||"guest",name:ck.name.trim(),phone:ck.phone.trim(),email:user?user.email:"",address:addr,
-    items:t.l.map(x=>({name:x.q>1?`${x.name} ×${x.q}`:x.name,price:x.price*x.q,pid:x.pid||"",upc:x.upc||1,q:x.q,bits:x.bits||[]})),total:t.total,uniqueCode:uc,payTotal:pay,
+    items:t.l.map(x=>({name:x.q>1?`${x.name} ×${x.q}`:x.name,price:x.price*x.q-(x.off||0),pid:x.pid||"",upc:x.upc||1,q:x.q,bits:x.bits||[]})),total:t.total,uniqueCode:uc,payTotal:pay,
     code:t.pm?t.pm.code:"",status:"baru",ts:Date.now()};
   const win=open("","_blank"); /* dibuka dulu agar tidak diblokir popup */
   let saved=true;
