@@ -1152,6 +1152,9 @@ body.is-admin #lokasi,body.is-admin .ft,body.is-admin nav [data-i="lokasi"]{disp
 .mx .qty b{min-width:20px;text-align:center}
 #n-ready{display:none!important}
 .prv{position:absolute;left:8px;bottom:8px;z-index:2;background:#333;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
+i[data-ic] img{width:100%;height:100%;object-fit:contain;display:block}
+.h2-checks i[data-ic]{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+.why-i>i[data-ic]{overflow:hidden;padding:6px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1398,6 +1401,10 @@ async function upload(inp){
   }catch(e){toast("Gagal: "+e.message)}
 }
 function hydrate(){
+  document.querySelectorAll("i[data-ic]:not([data-ok])").forEach(async b=>{
+    b.dataset.ok=1;const u=await tgUrl(b.dataset.ic);if(!u)return;
+    const i=new Image();i.alt="";i.onload=()=>{b.className="";b.innerHTML="";b.append(i)};i.src=u;
+  });
   document.querySelectorAll(".img[data-im]").forEach(async b=>{
     if(!b.dataset.im||b.querySelector("img"))return;
     const u=await tgUrl(b.dataset.im);if(!u)return;
@@ -1405,6 +1412,9 @@ function hydrate(){
   });
 }
 
+const HDEF={h_script:"For You, From Us.",h_title:"For Me Online",h_tag:"Knitwear & Women’s Fashion Wholesale",h_c1:"Grosir Only",h_c2:"Ready Stock",h_c3:"Harga Grosir",w_title:"Kenapa Pilih For Me Online\nsebagai Supplier Bisnis Fashion Kamu?",w1_t:"Koleksi Lengkap",w1_d:"Beragam model pakaian wanita, terutama koleksi rajut.",w2_t:"Harga Grosir",w2_d:"Semakin banyak belanja, semakin hemat.",w3_t:"Ready Stock",w3_d:"Stok tersedia dan siap dipesan."};
+const T=k=>(D.settings&&D.settings[k])||HDEF[k]||"";
+const ico=(cls,k)=>`<i class="${cls}" ${D.settings&&D.settings[k]?`data-ic="${esc(D.settings[k])}"`:""}></i>`;
 /* ---- Set foto samar hero (dipanggil tiap paint) ---- */
 async function updateHeroBg(){
   const v=(D.settings&&D.settings.hero)||DEFAULT_HERO;
@@ -1460,13 +1470,11 @@ function vHome(){
   <section class="hero2">
     <i class="fa-regular fa-heart deco d1"></i><i class="fa-solid fa-heart deco d2"></i><i class="fa-regular fa-heart deco d3"></i>
     <div class="h2-txt">
-      <span class="h2-script">For You, From Us.</span>
-      <h1 class="h2-title">For Me Online</h1>
-      <span class="h2-tag">Knitwear &amp; Women’s Fashion Wholesale</span>
+      <span class="h2-script">${esc(T("h_script"))}</span>
+      <h1 class="h2-title">${esc(T("h_title"))}</h1>
+      <span class="h2-tag">${esc(T("h_tag"))}</span>
       <div class="h2-checks">
-        <span><i class="fa-solid fa-circle-check"></i>Grosir Only</span>
-        <span><i class="fa-solid fa-circle-check"></i>Ready Stock</span>
-        <span><i class="fa-solid fa-circle-check"></i>Harga Grosir</span>
+        ${[1,2,3].map(n=>`<span>${ico("fa-solid fa-circle-check","hi"+n)}${esc(T("h_c"+n))}</span>`).join("")}
       </div>
     </div>
     <div class="h2-photo" role="img" aria-label="Koleksi For Me Online"></div>
@@ -1474,11 +1482,9 @@ function vHome(){
 
   ${pm.length?`<div class="promos">${pm.map(x=>`<div class="pm"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${x.code?`<span class="pm-c">Kode: <code>${esc(x.code)}</code> (${+x.percent||0}%)</span>`:""}</div>`).join("")}</div>`:""}
 
-  <div class="sec2" id="tentang">${hd}<h2>Kenapa Pilih For Me Online<br>sebagai Supplier Bisnis Fashion Kamu?</h2>${hd}</div>
+  <div class="sec2" id="tentang">${hd}<h2>${esc(T("w_title")).replace(/\n/g,"<br>")}</h2>${hd}</div>
   <div class="why">
-    <div class="why-i"><i class="fa-solid fa-shirt"></i><div><b>Koleksi Lengkap</b><p>Beragam model pakaian wanita, terutama koleksi rajut.</p></div></div>
-    <div class="why-i"><i class="fa-solid fa-tags"></i><div><b>Harga Grosir</b><p>Semakin banyak belanja, semakin hemat.</p></div></div>
-    <div class="why-i"><i class="fa-solid fa-box-open"></i><div><b>Ready Stock</b><p>Stok tersedia dan siap dipesan.</p></div></div>
+    ${[["shirt",1],["tags",2],["box-open",3]].map(([c,n])=>`<div class="why-i">${ico("fa-solid fa-"+c,"wi"+n)}<div><b>${esc(T("w"+n+"_t"))}</b><p>${esc(T("w"+n+"_d"))}</p></div></div>`).join("")}
   </div>
 
   <div class="sec2" id="produk">${hd}<h2>Produk Best Seller</h2>${hd}</div>
