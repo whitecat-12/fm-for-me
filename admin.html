@@ -1415,7 +1415,7 @@ products:{t:"Produk",f:[["name","Nama","text"],["cat","Kategori","sel:categories
 discounts:{t:"Diskon",f:[["name","Nama","text"],["percent","Persen","number"],["target","Berlaku untuk","sel:categories+all"],["on","Aktif","chk"]]},
 promos:{t:"Promo",f:[["title","Judul","text"],["text","Isi","text"],["code","Kode promo","text"],["percent","Potongan %","number"]]},
 bundles:{t:"Bundle",f:[["name","Nama","text"],["items","Produk (tahan Ctrl/Cmd)","multi:products"],["price","Harga bundle","number"],["img","Foto (pilih file atau tempel URL)","text"]]},
-settings:{t:"Kontak",f:[["shop","Nama toko","text"],["wa","WhatsApp (62...)","text"],["ig","Instagram (username)","text"],["tg","Telegram (username)","text"],["tt","TikTok (username tanpa @)","text"],["yt","YouTube (link atau @nama)","text"],["hero","Foto hero (URL atau upload) — otomatis di-tint pink","text"]]}
+settings:{t:"Toko & Banner",f:[["h_script","Tulisan kecil di atas judul","text"],["h_title","Judul besar","text"],["h_tag","Tulisan di bawah judul","text"],["h_c1","Poin 1","text"],["hi1","Ikon poin 1 — upload gambar / URL (kosong = ikon bawaan)","text"],["h_c2","Poin 2","text"],["hi2","Ikon poin 2 — upload gambar / URL","text"],["h_c3","Poin 3","text"],["hi3","Ikon poin 3 — upload gambar / URL","text"],["w_title","Judul bagian keunggulan (Enter = baris baru)","area"],["w1_t","Keunggulan 1 — judul","text"],["w1_d","Keunggulan 1 — keterangan","text"],["wi1","Ikon keunggulan 1 — upload gambar / URL","text"],["w2_t","Keunggulan 2 — judul","text"],["w2_d","Keunggulan 2 — keterangan","text"],["wi2","Ikon keunggulan 2 — upload gambar / URL","text"],["w3_t","Keunggulan 3 — judul","text"],["w3_d","Keunggulan 3 — keterangan","text"],["wi3","Ikon keunggulan 3 — upload gambar / URL","text"],["shop","Nama toko","text"],["wa","WhatsApp (62...)","text"],["ig","Instagram (username)","text"],["tg","Telegram (username)","text"],["tt","TikTok (username tanpa @)","text"],["yt","YouTube (link atau @nama)","text"],["hero","Foto banner (URL atau upload) — otomatis di-tint pink","text"]]}
 };
 
 /* ---- Harga & diskon ---- */
@@ -1682,7 +1682,7 @@ function vAdmin(){
   const groups=[["Penjualan",[["orders","Pesanan","receipt"],["inv","Barang","boxes-stacked"],["fin","Keuangan","wallet"]]],
     ["Katalog",[["products","Produk","shirt"],["categories","Kategori","tags"],["bundles","Bundle","gift"]]],
     ["Promosi",[["discounts","Diskon","percent"],["promos","Promo","bullhorn"],["testimonials","Testimoni","star"]]],
-    ["Pengaturan",[["settings","Kontak","address-book"],["admins","Admin","user-shield"]]]];
+    ["Pengaturan",[["settings","Toko & Banner","store"],["admins","Admin","user-shield"]]]];
   const semua=groups.flatMap(g=>g[1]),aktif=semua.find(m=>m[0]===adm.tab)||["","",""],baru=L("orders").filter(o=>(o.status||"baru")==="baru").length;
   const utama=["orders","inv","fin","products"];
   const mbtn=([k,l,ic])=>`<button type="button" class="${k===adm.tab?"on":""}" data-a="tab" data-i="${k}" ${k===adm.tab?'aria-current="page"':""}><i class="fa-solid fa-${ic}"></i><em>${l}</em>${k==="orders"&&baru?`<u>${baru}</u>`:""}</button>`;
@@ -1703,8 +1703,10 @@ function vAdmin(){
 const tierRow=(x={})=>`<div class="rw"><input data-f="name" placeholder="Nama paket (mis. Paket 1)" value="${esc(x.name||"")}"><input data-f="qty" type="number" min="1" inputmode="numeric" placeholder="Isi (pcs)" value="${esc(x.qty||"")}"><input data-f="price" type="number" min="0" inputmode="numeric" placeholder="Harga paket (Rp)" value="${esc(x.price||"")}"><button type="button" class="rx" data-a="rmrow" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`;
 const varRow=(x={})=>`<div class="rw vr"><input data-f="name" placeholder="Warna (mis. Pink)" value="${esc(x.name||"")}"><input data-f="img" placeholder="Foto warna (upload / URL)" value="${esc(x.img||"")}"><input type="file" accept="image/*" data-up="1"><button type="button" class="rx" data-a="rmrow" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`;
 const promoRow=(x={})=>`<div class="rw pr3"><label>Beli minimal (pcs)<input data-f="min" type="number" min="1" inputmode="numeric" placeholder="2000" value="${esc(x.min||"")}"></label><label>Jenis<select data-f="type"><option value="pct">Diskon %</option><option value="rp" ${x.type==="rp"?"selected":""}>Potongan Rp</option></select></label><label>Nilai<input data-f="val" type="number" min="1" inputmode="numeric" placeholder="20" value="${esc(x.val||"")}"></label><button type="button" class="rx" data-a="rmrow" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`;
+const HDEF={h_script:"For You, From Us.",h_title:"For Me Online",h_tag:"Knitwear & Women’s Fashion Wholesale",h_c1:"Grosir Only",h_c2:"Ready Stock",h_c3:"Harga Grosir",w_title:"Kenapa Pilih For Me Online\nsebagai Supplier Bisnis Fashion Kamu?",w1_t:"Koleksi Lengkap",w1_d:"Beragam model pakaian wanita, terutama koleksi rajut.",w2_t:"Harga Grosir",w2_d:"Semakin banyak belanja, semakin hemat.",w3_t:"Ready Stock",w3_d:"Stok tersedia dan siap dipesan."};
+const GRUPS=[["Kontak toko",["shop","wa","ig","tg","tt","yt"]],["Banner atas",["hero","h_script","h_title","h_tag","h_c1","hi1","h_c2","hi2","h_c3","hi3"]],["Keunggulan toko",["w_title","w1_t","w1_d","wi1","w2_t","w2_d","wi2","w3_t","w3_d","wi3"]]];
 const GRUP=[["Informasi produk",["name","cat","desc"]],["Harga dan stok",["price","cost","stock","minq","single"]],["Foto, video, dan varian",["img","video","sizes","variants"]],["Diskon dan promo",["promo"]],["Bundel grosir",["tiers"]],["Tampilan",["private"]]];
-const formFields=(t,v)=>t!=="products"?S[t].f.map(f=>fld(f,v[f[0]])).join(""):GRUP.map(([j,ks])=>`<fieldset class="fsec"><legend>${j}</legend>${ks.map(k=>S[t].f.find(f=>f[0]===k)).filter(Boolean).map(f=>fld(f,v[f[0]])).join("")}</fieldset>`).join("");
+const formFields=(t,v)=>{if(t==="settings"){const w={...HDEF};for(const k in v)if(v[k])w[k]=v[k];v=w}const G=t==="products"?GRUP:t==="settings"?GRUPS:null;return !G?S[t].f.map(f=>fld(f,v[f[0]])).join(""):G.map(([j,ks])=>`<fieldset class="fsec"><legend>${j}</legend>${ks.map(k=>S[t].f.find(f=>f[0]===k)).filter(Boolean).map(f=>fld(f,v[f[0]])).join("")}</fieldset>`).join("")};
 function fld([k,l,t],v){
   if(t==="promo")return `<div class="lst" data-list="promo"><small class="hint">Contoh: minimal 2000 pcs, diskon 20%. Atau potongan Rp 100000. Isi minimal 1 pcs untuk diskon langsung. Jika beberapa aturan cocok, pembeli mendapat potongan terbesar.</small><div class="rows">${(v||[]).map(promoRow).join("")}</div><button type="button" class="chip" data-a="addrow" data-i="promo"><i class="fa-solid fa-plus"></i> Tambah diskon</button></div>`;
   const n=`name="${k}"`;
@@ -1723,7 +1725,7 @@ function fld([k,l,t],v){
     const vs=v||[];
     return `<label>${l}<select ${n} multiple size="4">${L(t.slice(6)).map(x=>`<option value="${x.id}" ${vs.includes(x.id)?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
   }
-  const showUpload = k==="img" || k==="hero";
+  const showUpload = k==="img" || k==="hero" || /^(hi|wi)\d$/.test(k);
   return `<label>${l}<input ${n} type="${t}" value="${esc(v)}">${showUpload?`<input type="file" accept="image/*" data-up="1">`:""}</label>`;
 }
 
